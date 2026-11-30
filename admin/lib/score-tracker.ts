@@ -34,68 +34,55 @@ interface ScoresData {
   entries: ScoreEntry[];
 }
 
-function classify(score: number | null, hasScore: boolean, isAccepted: boolean): "positive" | "negative" | "neutral" {
-  if (hasScore && score != null) {
-    if (score >= 7) return "positive";
-    if (score >= 4) return "neutral";
-    return "negative";
+interface Counts { positive: number; negative: number; neutral: number }
+
+/**
+ * Positive / neutral / negative counts per source and publication date, from
+ * one grouped query per table (it used to be two queries per source per date,
+ * about 11,000 a run). A score of 7-10 is positive, 4-6 neutral, 1-3 negative;
+ * an article without a score counts as positive if it was accepted and as
+ * negative if it was rejected (legacy data).
+ */
+async function countsBySourceAndDate(cutoffStr: string): Promise<Map<string, Counts>> {
+  const counts = new Map<string, Counts>();
+  const tables: Array<{ table: string; unscored: "positive" | "negative" }> = [
+    { table: "raw_articles", unscored: "positive" },
+    { table: "rejected_articles", unscored: "negative" },
+  ];
+
+  for (const { table, unscored } of tables) {
+    const result = await db.execute({
+      sql: `SELECT source_id, source_pub_date AS d,
+              SUM(CASE WHEN positivity_score IS NULL THEN 1 ELSE 0 END)                         AS unscored,
+              SUM(CASE WHEN positivity_score >= 7 THEN 1 ELSE 0 END)                            AS positive,
+              SUM(CASE WHEN positivity_score >= 4 AND positivity_score < 7 THEN 1 ELSE 0 END)   AS neutral,
+              SUM(CASE WHEN positivity_score < 4 THEN 1 ELSE 0 END)                             AS negative
+            FROM ${table}
+            WHERE source_id IS NOT NULL AND source_pub_date IS NOT NULL AND source_pub_date >= ?
+            GROUP BY source_id, source_pub_date`,
+      args: [cutoffStr],
+    });
+
+    for (const row of result.rows) {
+      const key = `${Number(row.source_id)}|${String(row.d)}`;
+      const c = counts.get(key) ?? { positive: 0, negative: 0, neutral: 0 };
+      c.positive += Number(row.positive);
+      c.neutral += Number(row.neutral);
+      c.negative += Number(row.negative);
+      c[unscored] += Number(row.unscored);
+      counts.set(key, c);
+    }
   }
-  return isAccepted ? "positive" : "negative";
+  return counts;
 }
 
-async function scoreSourceForDate(source: { id: number; name: string; url: string }, date: string): Promise<ScoreEntry | null> {
-  const accepted = await db.execute({
-    sql: `SELECT positivity_score FROM raw_articles
-          WHERE source_id = ? AND source_pub_date = ?`,
-    args: [source.id, date],
-  });
-
-  const rejected = await db.execute({
-    sql: `SELECT positivity_score FROM rejected_articles
-          WHERE source_id = ? AND source_pub_date = ?`,
-    args: [source.id, date],
-  });
-
-  const total = accepted.rows.length + rejected.rows.length;
-  if (total === 0) return null;
-
-  let positive = 0;
-  let negative = 0;
-  let neutral = 0;
-
-  for (const row of accepted.rows) {
-    const score = row.positivity_score != null ? Number(row.positivity_score) : null;
-    const cat = classify(score, score != null, true);
-    if (cat === "positive") positive++;
-    else if (cat === "neutral") neutral++;
-    else negative++;
-  }
-
-  for (const row of rejected.rows) {
-    const score = row.positivity_score != null ? Number(row.positivity_score) : null;
-    const cat = classify(score, score != null, false);
-    if (cat === "positive") positive++;
-    else if (cat === "neutral") neutral++;
-    else negative++;
-  }
-
-  const pct = Math.round((positive / total) * 100);
-
-  return {
-    date,
-    source: source.name,
-    url: source.url,
-    score: pct,
-    total,
-    breakdown: { positive, negative, neutral },
-  };
-}
-
-async function getAvailableDates(): Promise<string[]> {
+function cutoffDate(): string {
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - MAX_DAYS);
-  const cutoffStr = cutoff.toISOString().slice(0, 10);
+  return cutoff.toISOString().slice(0, 10);
+}
 
+async function getAvailableDates(cutoffStr: string): Promise<string[]> {
   const result = await db.execute({
     sql: `
       SELECT DISTINCT source_pub_date as d FROM raw_articles
@@ -112,18 +99,19 @@ async function getAvailableDates(): Promise<string[]> {
 
 async function fetchExistingScores(): Promise<ScoresData> {
   const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/${DATA_PATH}`;
+  // The raw media type returns the file itself. The default JSON response
+  // leaves `content` empty for files over 1 MB, which made every run treat the
+  // scores as missing and recompute all of them.
   const headers = {
     Authorization: `Bearer ${GITHUB_TOKEN}`,
-    Accept: "application/vnd.github+json",
+    Accept: "application/vnd.github.raw+json",
   };
 
   try {
     const res = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
     if (!res.ok) return { updated_at: "", entries: [] };
 
-    const json = await res.json();
-    const content = Buffer.from(json.content, "base64").toString("utf-8");
-    return JSON.parse(content) as ScoresData;
+    return JSON.parse(await res.text()) as ScoresData;
   } catch (err) {
     console.warn("[score-tracker] Could not fetch existing scores:", err instanceof Error ? err.message : err);
     return { updated_at: "", entries: [] };
@@ -131,9 +119,7 @@ async function fetchExistingScores(): Promise<ScoresData> {
 }
 
 function pruneOldEntries(entries: ScoreEntry[]): ScoreEntry[] {
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - MAX_DAYS);
-  const cutoffStr = cutoff.toISOString().slice(0, 10);
+  const cutoffStr = cutoffDate();
   return entries.filter((e) => e.date >= cutoffStr);
 }
 
@@ -161,7 +147,8 @@ export async function runScoreTracker(opts: { stage?: StagedFile[] } = {}): Prom
   );
 
   // Score all available dates, not just today
-  const dates = await getAvailableDates();
+  const cutoffStr = cutoffDate();
+  const dates = await getAvailableDates(cutoffStr);
   console.log(`[score-tracker] ${allSources.length} sources, ${dates.length} dates in DB, ${existingKeys.size} existing entries`);
   if (dates.length > 0) {
     console.log(`[score-tracker] Date range: ${dates[0]} → ${dates[dates.length - 1]}`);
@@ -171,15 +158,22 @@ export async function runScoreTracker(opts: { stage?: StagedFile[] } = {}): Prom
   let skipped = 0;
   let deduped = 0;
 
+  const counts = await countsBySourceAndDate(cutoffStr);
+
   for (const date of dates) {
     for (const source of allSources) {
       if (existingKeys.has(`${date}|${source.name}`)) { deduped++; continue; }
-      const entry = await scoreSourceForDate(source, date);
-      if (entry) {
-        results.push(entry);
-      } else {
-        skipped++;
-      }
+      const c = counts.get(`${source.id}|${date}`);
+      const total = c ? c.positive + c.neutral + c.negative : 0;
+      if (!c || total === 0) { skipped++; continue; }
+      results.push({
+        date,
+        source: source.name,
+        url: source.url,
+        score: Math.round((c.positive / total) * 100),
+        total,
+        breakdown: { positive: c.positive, negative: c.negative, neutral: c.neutral },
+      });
     }
   }
 
@@ -197,7 +191,9 @@ export async function runScoreTracker(opts: { stage?: StagedFile[] } = {}): Prom
     entries: allEntries,
   };
 
-  const content = JSON.stringify(data, null, 2);
+  // No indentation: pretty-printing made the file a third larger and pushed it
+  // past GitHub's 1 MB limit for the contents API.
+  const content = JSON.stringify(data);
   console.log(`[score-tracker] Committing ${allEntries.length} entries (${Math.round(content.length / 1024)} KB)…`);
 
   const message = `Update positivity scores (${now.slice(0, 10)})`;

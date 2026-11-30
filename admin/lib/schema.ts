@@ -298,6 +298,11 @@ export async function initSchema() {
   try { await db.execute("ALTER TABLE raw_articles ADD COLUMN fold_reason TEXT"); } catch { /* already applied */ }
   try { await db.execute("CREATE INDEX IF NOT EXISTS idx_raw_articles_story_id ON raw_articles(story_id)"); } catch { /* already applied */ }
 
+  // v4.13: the score tracker groups by source and publication date; without
+  // these indexes each run scanned both tables thousands of times.
+  try { await db.execute("CREATE INDEX IF NOT EXISTS idx_raw_articles_source_pub ON raw_articles(source_id, source_pub_date)"); } catch { /* already applied */ }
+  try { await db.execute("CREATE INDEX IF NOT EXISTS idx_rejected_articles_source_pub ON rejected_articles(source_id, source_pub_date)"); } catch { /* already applied */ }
+
   // v4.4: failed classifications are retried on later runs instead of deleted
   try { await db.execute("ALTER TABLE pending_items ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0"); } catch { /* already applied */ }
 
