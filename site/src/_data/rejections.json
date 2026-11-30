@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-11-30T09:26:51.480Z",
-  "total_rejected": 225322,
+  "exported_at": "2026-11-30T09:43:45.593Z",
+  "total_rejected": 225323,
   "sources_count": 66,
   "category_breakdown": [
     {
@@ -57,7 +57,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 3954
+      "count": 3955
     },
     {
       "category": "divisive-racism",
@@ -171,8 +171,8 @@
     },
     {
       "source": "DR (Danish Public broadcaster)",
-      "negative": 4189,
-      "total": 4223
+      "negative": 4190,
+      "total": 4224
     },
     {
       "source": "The Verge",
@@ -401,6 +401,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "DR (Danish Public broadcaster)",
+      "title": "Første udlænding fuldfører besøg på kinesisk rumstation",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.dr.dk/nyheder/seneste/foerste-udlaending-fuldfoerer-besoeg-paa-kinesisk-rumstation",
+      "date": "2026-11-30 10:43",
+      "positivity_score": null
+    },
     {
       "source": "AllAfrica",
       "title": "Sudan: Sudan - Horror and Outrage After Rape of Five-Year-Old Girl in Sennar",
@@ -9391,15 +9400,6 @@
       "url": "https://www.faz.net/aktuell/feuilleton/kunst-und-architektur/nach-seaworld-venice-holzingers-performerinnen-ueber-ihre-koerper-accg-201709172.html",
       "date": "2026-11-29 10:25",
       "positivity_score": 3
-    },
-    {
-      "source": "Frankfurter Allgemeine Zeitung",
-      "title": "Wahlkampf in Spanien: Es ist die Migration, Dummkopf!",
-      "reason": "Political debate on immigration.",
-      "category": "political-conflict",
-      "url": "https://www.faz.net/aktuell/politik/ausland/migration-auf-el-hierro-befeuert-den-wahlkampf-in-spanien-accg-201709135.html",
-      "date": "2026-11-29 10:25",
-      "positivity_score": 2
     }
   ]
 }
