@@ -21,7 +21,9 @@ export async function checkSubstackHealth(): Promise<{ ok: boolean; error?: stri
   const sid = process.env.SUBSTACK_SID;
   if (!sid) return { ok: false, error: "SUBSTACK_SID env var is not set" };
   try {
-    const res = await fetch(`${PUBLICATION_URL}/api/v1/drafts?offset=0&limit=1`, {
+    // Substack now rejects the drafts list without `filter` (400 "Invalid value")
+    // and wraps the result as { posts: [...] } instead of a bare array.
+    const res = await fetch(`${PUBLICATION_URL}/api/v1/drafts?offset=0&limit=1&filter=draft`, {
       headers: { Cookie: `substack.sid=${sid}` },
       redirect: "manual",
     });
@@ -30,7 +32,8 @@ export async function checkSubstackHealth(): Promise<{ ok: boolean; error?: stri
     }
     if (!res.ok) return { ok: false, error: `Substack drafts API returned ${res.status}` };
     const body = await res.json().catch(() => null);
-    if (!Array.isArray(body)) {
+    const drafts = Array.isArray(body) ? body : body?.posts;
+    if (!Array.isArray(drafts)) {
       return { ok: false, error: "Substack drafts API did not return a draft list — the cookie may not be a valid login" };
     }
     return { ok: true };
