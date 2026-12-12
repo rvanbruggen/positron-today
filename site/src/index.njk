@@ -410,10 +410,17 @@ title: Home
   {% set mainFeedLimit = 58 %}
   {% set mainFeedPosts = collections.homeMainFeedItems | limit(mainFeedLimit) %}
 
+  {# Desktop right rail: featured #3 onward. Capped because trimRailToFeed()
+     only ever leaves ~15 visible (it trims the rail to the feed's height);
+     rendering every featured post ever made the homepage 6+ MB and froze
+     the page while the trim ran. 30 leaves headroom to fill the column. #}
+  {% set railFeaturedLimit = 30 %}
+  {% set railFeaturedPosts = collections.homeRestFeatured | limit(railFeaturedLimit) %}
+
   {# Tags shown in the filter picker: union across all three regions on the
      current page (top-featured + rail-featured + main-feed shown items). #}
   {% set seenTags = [] %}
-  {% for post in (collections.homeTopFeatured.concat(collections.homeRestFeatured).concat(mainFeedPosts)) %}
+  {% for post in (collections.homeTopFeatured.concat(railFeaturedPosts).concat(mainFeedPosts)) %}
     {% if post.data.tags and post.data.tags.length > 0 %}
       {% for tag in post.data.tags %}
         {% if tag and tag != "" and tag not in seenTags %}
@@ -553,7 +560,7 @@ title: Home
     </section>
 
     <section class="home-rail-featured">
-      {% for post in collections.homeRestFeatured %}
+      {% for post in railFeaturedPosts %}
         {{ card(post, 'card-featured-display') }}
       {% endfor %}
     </section>
@@ -811,10 +818,30 @@ title: Home
     updateSearchResultCount(results.length);
   }
 
+  // Fuse.js is only needed once someone searches, so load it on demand
+  // instead of blocking every homepage load on it.
+  var fuseScriptPromise = null;
+  function loadFuseScript() {
+    if (window.Fuse) return Promise.resolve();
+    if (!fuseScriptPromise) {
+      fuseScriptPromise = new Promise(function(resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://unpkg.com/fuse.js@7.0.0/dist/fuse.min.js';
+        s.onload = resolve;
+        s.onerror = function() { fuseScriptPromise = null; reject(); };
+        document.head.appendChild(s);
+      });
+    }
+    return fuseScriptPromise;
+  }
+
   function initFuse(callback) {
     if (fuseInstance) { callback(); return; }
-    fetch('/search-index.json')
-      .then(function(r) { return r.json(); })
+    Promise.all([
+      fetch('/search-index.json').then(function(r) { return r.json(); }),
+      loadFuseScript()
+    ])
+      .then(function(res) { return res[0]; })
       .then(function(data) {
         searchIndex = data;
         fuseInstance = new Fuse(data, {
@@ -881,15 +908,16 @@ title: Home
   })();
 </script>
 
-<script src="https://unpkg.com/fuse.js@7.0.0/dist/fuse.min.js"></script>
-<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-<script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+<script defer src="https://unpkg.com/masonry-layout@4.2.2/dist/masonry.pkgd.min.js"></script>
+<script defer src="https://unpkg.com/imagesloaded@5.0.0/imagesloaded.pkgd.min.js"></script>
 <script>
   // Initialize Masonry on the main feed only. The top-featured and
   // rail-featured regions are simple flex stacks — they don't need Masonry
-  // because every card in them is the same width.
+  // because every card in them is the same width. The libraries load with
+  // `defer`, which runs them just before DOMContentLoaded, so wait for that.
+  document.addEventListener('DOMContentLoaded', function() {
   var grid = document.getElementById('card-grid');
-  if (grid) {
+  if (grid && window.Masonry) {
     var msnry = new Masonry(grid, {
       itemSelector: '.card',
       columnWidth: '.grid-sizer',
@@ -913,6 +941,7 @@ title: Home
     // Expose for manual re-layout if needed
     window.msnry = msnry;
   }
+  });
 
   // Trim the desktop featured rail so it ends at roughly the same vertical
   // position as the main feed — prevents a very tall rail leaving a big
@@ -931,16 +960,19 @@ title: Home
 
     if (window.innerWidth < 1100) return;
 
-    // Hide any rail card that would extend past the main feed's bottom —
-    // check the card's *bottom*, not its top, so the rail never pokes below
-    // the feed (user preference: both columns end roughly together). Each
-    // display:none triggers a reflow, so the next card's measured position
-    // reflects the new layout — the loop compounds correctly.
-    var feedBottom = feed.getBoundingClientRect().bottom + window.scrollY;
-    cards.forEach(function(card) {
-      var bottom = card.getBoundingClientRect().bottom + window.scrollY;
-      if (bottom > feedBottom + 8) card.style.display = 'none';
-    });
+    // Hide every rail card whose *bottom* extends past the main feed's
+    // bottom, so both columns end roughly together. The rail is a single
+    // flex column, so once one card overflows, every card after it does too.
+    // Measure everything first (one layout pass), then hide in a separate
+    // write loop. Interleaving reads and writes would force a full re-layout
+    // per card (layout thrashing), which used to freeze the page for seconds.
+    var feedBottom = feed.getBoundingClientRect().bottom;
+    var firstOverflow = -1;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getBoundingClientRect().bottom > feedBottom + 8) { firstOverflow = i; break; }
+    }
+    if (firstOverflow === -1) return;
+    for (var j = firstOverflow; j < cards.length; j++) cards[j].style.display = 'none';
   }
 
   // Re-run trim on resize (debounced). Keeps the rail in step when the user
