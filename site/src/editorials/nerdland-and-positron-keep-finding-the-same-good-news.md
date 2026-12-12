@@ -1,165 +1,166 @@
 ---
 title: "Nerdland and Positron keep finding the same good news"
 title_nl: "Nerdland en Positron vinden steeds hetzelfde goede nieuws"
-title_fr: "Nerdland et Positron trouvent sans cesse les mêmes bonnes nouvelles"
-date: 2026-12-12T16:00:00
-emoji: "📊"
-summary: "I compared nine months of Nerdland, the Flemish science podcast, with the Positron archive. For upbeat news from science, space, nature and health, Positron had almost every second story they discussed, usually about two weeks before the episode was recorded. The gap is mostly AI and tech-industry news, which is exactly what our filter leaves out. And Nerdland's own sources gave me four new feeds to add."
-summary_nl: "Ik vergeleek negen maanden Nerdland, de Vlaamse wetenschapspodcast, met het Positron-archief. Bij opgewekt nieuws uit wetenschap, ruimtevaart, natuur en gezondheid had Positron bijna elk tweede verhaal dat ze bespraken, meestal zo'n twee weken voor de opname. Het verschil zit vooral in AI- en technieuws, precies wat onze filter weglaat. En de bronnen van Nerdland leverden me vier nieuwe feeds op."
-summary_fr: "J'ai comparé neuf mois de Nerdland, le podcast scientifique flamand, avec les archives de Positron. Pour les bonnes nouvelles de la science, de l'espace, de la nature et de la santé, Positron avait presque une histoire sur deux dont ils ont parlé, généralement environ deux semaines avant l'enregistrement. L'écart concerne surtout l'IA et l'industrie tech, exactement ce que notre filtre écarte. Et les sources de Nerdland m'ont donné quatre nouveaux flux à ajouter."
+title_fr: "Nerdland et Positron découvrent toujours les mêmes bonnes nouvelles"
+date: 2026-12-12T14:56:48
+emoji: "✍️"
+summary: "I compared the nine Nerdland episodes from April to December 2026 - 325 topics in all - with Positron.Today, and from May to December the two shared 45 of Nerdland’s 190 news topics. Among 115 positive topics, Positron covered 44 (38%); for upbeat science, space, nature, health and climate, it matched 39 of 81 (48%). Positron published 41 of the 46 shared stories before Nerdland recorded its episode, with a median head start of 13 days, and I’m adding Scientias.nl, New Scientist, ScienceAlert and Smithsonian Magazine as sources. To me, this shows how closely wonder and good news go together - and offers a lovely confirmation that Positron is on the right track."
+summary_nl: "Ik vergeleek de negen afleveringen van Nerdland van April tot December 2026 - samen 325 onderwerpen - met Positron.Today, en van mei tot december kwamen de twee overeen over 45 van Nerdlands 190 nieuwsonderwerpen. Van de 115 positieve onderwerpen behandelde Positron er 44 (38%); bij positief nieuws over wetenschap, ruimte, natuur, gezondheid en klimaat ging het om 39 van de 81 (48%). Positron publiceerde 41 van de 46 gedeelde verhalen voordat Nerdland de aflevering opnam, met een mediane voorsprong van 13 dagen, en ik voeg Scientias.nl, New Scientist, ScienceAlert en Smithsonian Magazine toe als bronnen. Voor mij toont dit hoe nauw verwondering en goed nieuws met elkaar verbonden zijn - en bevestigt het mooi dat Positron op de goede weg zit."
+summary_fr: "J’ai comparé les neuf épisodes de Nerdland d’April à December 2026 - soit 325 sujets - avec Positron.Today, et de mai à décembre, les deux médias ont partagé 45 des 190 sujets d’actualité de Nerdland. Parmi les 115 sujets positifs, Positron en a couvert 44 (38%) ; pour les bonnes nouvelles sur la science, l’espace, la nature, la santé et le climat, le chiffre est de 39 sur 81 (48%). Positron avait publié 41 des 46 sujets communs avant l’enregistrement de l’épisode de Nerdland, avec une avance médiane de 13 jours, et j’ajoute Scientias.nl, New Scientist, ScienceAlert et Smithsonian Magazine à nos sources. À mes yeux, cela montre combien l’émerveillement et les bonnes nouvelles sont proches - et confirme joliment que Positron est sur la bonne voie."
 image_url: "/assets/editorials/illo_nerdland-hero.png"
 content_nl: |
-  # Nerdland en Positron vinden steeds hetzelfde goede nieuws
+  # Nerdland en Positron blijven hetzelfde goede nieuws vinden
   
-  Als je in Vlaanderen woont en van wetenschap houdt, ken je waarschijnlijk [Nerdland](https://podcast.nerdland.be/). Eén keer per maand schuift Lieven Scheire aan tafel met een bende wetenschappers en nerds om het *Maandoverzicht* op te nemen: een paar uur over alles wat hen die maand opviel in wetenschap en technologie. Dinosaurussen, raketten, rare beesten, een beetje AI-drama en heel veel gelach. Het is een van de populairste podcasts van België, en terecht.
+  Als je in Vlaanderen woont en van wetenschap houdt, ken je [Nerdland](https://podcast.nerdland.be/) waarschijnlijk wel. Eén keer per maand schuift Lieven Scheire aan bij een tafel vol wetenschappers en nerds om de *Maandoverzicht* op te nemen: een paar uur lang alles wat die maand hun aandacht trok op het gebied van wetenschap en technologie. Dinosaurussen, raketten, vreemde dieren, een beetje AI-drama en heel veel gelach. Het is een van de populairste podcasts in België, en daar is een goede reden voor.
   
-  Ik heb Lieven een beetje leren kennen tijdens een reis naar Silicon Valley, en ik ben een grote fan van de show. De voorbije maanden overkwam me steeds hetzelfde. Lieven begon aan een prachtig verhaal over bijen, of oude boekrollen, of Voyager, en ik dacht: hé, dat stond op Positron! Soms al weken eerder.
+  Ik heb Lieven een beetje leren kennen tijdens een reis naar Silicon Valley, en ik ben een grote fan van de show. En de afgelopen maanden gebeurde er steeds iets. Lieven begon dan over een prachtig verhaal over bijen, of oude boekrollen, of Voyager, en ik dacht: hé, dat hadden we op Positron ook! Soms al weken eerder.
   
-  Dus moest ik natuurlijk gaan tellen.
+  Dus natuurlijk moest ik het gaan tellen.
   
   ## Hoe ik telde
   
-  Nerdland publiceert bij elke aflevering degelijke shownotes: een lijst met onderwerpen en tijdcodes, plus links naar de artikels waar ze over praten. Ik nam de negen afleveringen van april tot december 2026 - in totaal 325 onderwerpen - en legde elk onderwerp naast het archief van Positron.Today, in een venster van enkele weken rond elke opnamedatum. Per onderwerp was de vraag eenvoudig: had Positron hetzelfde verhaal, een verwant verhaal, of helemaal niets?
+  Nerdland publiceert voor elke aflevering uitgebreide shownotities: een lijst met onderwerpen en tijdcodes, plus links naar de artikelen waar ze het over hebben. Ik nam de negen afleveringen van april tot december 2026 - in totaal 325 onderwerpen - en vergeleek ze stuk voor stuk met het archief van Positron.Today, binnen een periode van een paar weken rond de opnamedatum. Voor elk onderwerp was de vraag simpel: had Positron hetzelfde verhaal gepubliceerd, een verwant verhaal, of helemaal niets?
   
-  Voor de eerste ronde kreeg ik hulp van AI-agents, en daarna controleerde ik hun werk met een tweede, onafhankelijke zoektocht en met de hand. Die tweede controle vond nog een handvol matches die de agents gemist hadden. Vertrouwen is goed, controle is beter!
+  Voor een eerste ronde kreeg ik wat hulp van AI-agenten. Daarna controleerde ik hun werk met een tweede, onafhankelijke zoekronde en met de hand. Die tweede controle vond een handvol overeenkomsten die de agenten hadden gemist. Vertrouwen is goed, controleren is beter!
   
-  Twee dingen om in gedachten te houden. Ten eerste praat Nerdland over alles, ook over veel nieuws dat helemaal niet vrolijk is: AI-bedrijven die elkaar in de haren vliegen, techmiljardairs, klimaatzorgen. Positron publiceert alleen verhalen die ons model duidelijk positief vindt, dus een volledige overlap zou je nooit verwachten. Ten tweede dekt het Positron-archief pas vanaf mei het volledige venster rond elke opname, dus april telt mee voor de timing, maar niet voor de percentages.
+  Twee dingen om in gedachten te houden. Ten eerste heeft Nerdland het over van alles, waaronder heel wat nieuws dat helemaal niet vrolijk stemt: AI-bedrijven die met elkaar vechten, techmiljardairs, zorgen over het klimaat. Positron publiceert alleen verhalen die ons model als duidelijk positief beoordeelt, dus je zou nooit verwachten dat alles overeenkomt. Ten tweede beslaat het Positron-archief de volledige periode rond elke opname vanaf mei, dus april telt mee voor de timing, maar niet voor de percentages.
   
   ## Ongeveer elk tweede goed wetenschapsverhaal
   
-  Van mei tot december behandelde Nerdland 190 nieuwsonderwerpen. Voor 45 daarvan had Positron precies hetzelfde verhaal: ongeveer een op de vier. Mooi, maar niet spectaculair.
+  Van mei tot december behandelde Nerdland 190 nieuwsonderwerpen. Voor 45 daarvan had Positron precies hetzelfde verhaal: ongeveer één op de vier. Mooi, maar niet spectaculair.
   
-  Dan kijk je naar de vrolijke onderwerpen. Van de 115 positieve nieuwsonderwerpen stonden er 44 op Positron (38%). En als je inzoomt op waar Positron echt om draait - opgewekt nieuws uit wetenschap, ruimtevaart, natuur, gezondheid en klimaat - dan zijn het er 39 op 81. Dat is 48%. Bijna elk tweede verhaal!
+  Maar kijk je naar de positieve verhalen, dan wordt het interessant. Van de 115 positieve nieuwsonderwerpen stonden er 44 op Positron (38%). En als je inzoomt op waar Positron echt om draait - opgewekt nieuws uit de wetenschap, ruimtevaart, natuur, gezondheid en klimaat - zijn het er 39 van de 81. Dat is 48%. Bijna elk tweede verhaal!
   
-  ![Een raster van 81 stippen, één voor elk opgewekt onderwerp over wetenschap, ruimtevaart, natuur, gezondheid en klimaat dat Nerdland tussen mei en december 2026 besprak. 39 stippen zijn groen gevuld: Positron publiceerde hetzelfde verhaal, meestal zo'n twee weken eerder. 5 stippen zijn groene ringen: Positron had een verwant verhaal. De overige 37 stippen zijn beige: niet op Positron. Dat is 48%, ongeveer elk tweede verhaal.](/assets/editorials/illo_nerdland-hero.png)
+  ![Een raster van 81 stippen, één voor elk opgewekt onderwerp over wetenschap, ruimtevaart, natuur, gezondheid en klimaat dat Nerdland tussen mei en december 2026 besprak. 39 stippen zijn groen ingevuld: Positron publiceerde hetzelfde verhaal, meestal ongeveer twee weken eerder. 5 stippen zijn groene ringen: Positron had een verwant verhaal. De overige 37 stippen zijn beige: niet op Positron. Dat maakt 48%, ongeveer elk tweede verhaal.](/assets/editorials/illo_nerdland-hero.png)
   
-  Het verschil zit bijna volledig in tech. Nerdland besteedde 46 onderwerpen aan AI en de techindustrie, en Positron had er precies één van. Dat is geen mislukking, dat is de filter die zijn werk doet: een verhaal over welk AI-bedrijf hoeveel miljard ophaalde, maakt niemands dag beter. Robots deden het iets beter, maar niet veel (2 op 29).
+  Het verschil zit bijna helemaal bij technologie. Nerdland besteedde 46 onderwerpen aan AI en de techsector, en Positron had er precies één van. Dat is geen tekortkoming, dat is het filter dat zijn werk doet: een verhaal over welk AI-bedrijf hoeveel miljarden heeft opgehaald, maakt niemands dag beter. Robots deden het iets beter, maar niet veel (2 van de 29).
   
-  Het werd ook beter naarmate het jaar vorderde. In de aflevering van oktober waren 10 van de 21 nieuwsonderwerpen Positron-verhalen. In oktober en november stond ongeveer twee derde van de opgewekte wetenschapsonderwerpen al op de site.
+  Ook werd het beter naarmate het jaar vorderde. In de aflevering van oktober waren 10 van de 21 nieuwsonderwerpen verhalen van Positron. In oktober en november stond ongeveer twee derde van de opgewekte wetenschapsonderwerpen al op de site.
   
-  ## Enkele favorieten
+  ## Een paar favorieten
   
-  Wat ik het leukst vind aan de lijst met gedeelde verhalen, is hoe heerlijk vreemd ze is. Een paar die we allebei niet konden laten liggen:
+  Wat ik het leukst vind aan de lijst met gedeelde verhalen, is hoe heerlijk vreemd die is. Een paar verhalen waar geen van ons aan kon weerstaan:
   
   - [Voor het eerst dinosaurusbloed gevonden in fossielen](https://positron.today/posts/2026-11-03-dinosaur-blood-found-in-fossils-for-the-first-time/) (Popular Science)
-  - [Zuurdesembrood gebakken met 5.300 jaar oude gist van ijsmummie Ötzi](https://positron.today/posts/2026-06-04-ancient-yeast-from-the-body-of-ice-mummy-tzi-makes-sourdough/) (De Morgen)
-  - [De eerste volledige lezing van een boekrol uit Herculaneum](https://positron.today/posts/2026-06-27-first-complete-reading-of-a-scroll-from-herculaneum-breakthr/), dankzij AI
-  - [DNA uit de ijstijd in 700.000 jaar oude eekhoornkak](https://positron.today/posts/2026-06-10-to-reconstruct-an-ancient-ecosystem-the-proof-is-in-the-squi/) (Popular Science)
-  - ['Cellofaanbijen' die hun nest bouwen uit biologisch afbreekbaar plastic](https://positron.today/posts/2026-11-03-cellophane-bees-build-nests-from-biodegradable-plastic/) (Science.org)
-  - [Hommels die puzzels oplossen](https://positron.today/posts/2026-06-16-scientists-tried-to-fool-bumblebees-into-avoiding-a-flower-t/), net als zoogdieren met grote hersenen
-  - [Dolfijn Bubbles, die een erg slimme (en een beetje vieze) manier heeft om aan zijn eten te komen](https://positron.today/posts/2026-09-22-this-dolphin-has-a-very-clever-way-of-getting-his-dinner/) (NRC)
-  - [SpudCell, een kunstmatige cel met de meeste kenmerken van leven](https://positron.today/posts/2026-07-02-spudcell-scientists-made-a-cell-with-most-of-the-hallmarks-o/) (The New York Times)
+  - [Zuurdesembrood gebakken met 5,300 jaar oude gist van Ötzi, de ijsmummie](https://positron.today/posts/2026-06-04-ancient-yeast-from-the-body-of-ice-mummy-tzi-makes-sourdough/) (De Morgen)
+  - [De eerste volledige ontcijfering van een boekrol uit Herculaneum](https://positron.today/posts/2026-06-27-first-complete-reading-of-a-scroll-from-herculaneum-breakthr/), dankzij AI
+  - [DNA uit de ijstijd in de 700,000 jaar oude keutels van een eekhoorn](https://positron.today/posts/2026-06-10-to-reconstruct-an-ancient-ecosystem-the-proof-is-in-the-squi/) (Popular Science)
+  - [‘Cellofaanbijen’ die hun nesten bouwen van biologisch afbreekbaar plastic](https://positron.today/posts/2026-11-03-cellophane-bees-build-nests-from-biodegradable-plastic/) (Science.org)
+  - [Hommels die puzzels oplossen](https://positron.today/posts/2026-06-16-scientists-tried-to-fool-bumblebees-into-avoiding-a-flower-t/) als zoogdieren met grote hersenen
+  - [Bubbles de dolfijn, die een heel slimme (en een beetje vieze) manier heeft om aan zijn avondeten te komen](https://positron.today/posts/2026-09-22-this-dolphin-has-a-very-clever-way-of-getting-his-dinner/) (NRC)
+  - [SpudCell, een door mensen gemaakte cel met de meeste kenmerken van leven](https://positron.today/posts/2026-07-02-spudcell-scientists-made-a-cell-with-most-of-the-hallmarks-o/) (The New York Times)
   - [Een 3D-geprint duikpak voor reddingskakkerlakken](https://positron.today/posts/2026-07-03-scientists-create-3d-printed-diving-suit-for-cockroaches-on/) (VRT)
-  - [Eetbare koekjes, 3D-geprint uit plastic](https://positron.today/posts/2026-08-24-engineers-3d-printed-edible-cookies-from-plastic/) (Popular Science)
-  - [De Ig Nobelprijzen](https://positron.today/posts/2026-09-09-cockroach-milk-how-to-blow-your-nose-and-mosquito-printers-t/), kakkerlakkenmelk inbegrepen (Wired)
-  - [Voyager 1, bijna één lichtdag van huis](https://positron.today/posts/2026-11-10-voyager-1-is-almost-one-light-day-away-from-earth/) (Popular Science)
+  - [Eetbare koekjes, 3D-geprint van plastic](https://positron.today/posts/2026-08-24-engineers-3d-printed-edible-cookies-from-plastic/) (Popular Science)
+  - [De Ig Nobelprijzen](https://positron.today/posts/2026-09-09-cockroach-milk-how-to-blow-your-nose-and-mosquito-printers-t/), inclusief kakkerlakkenmelk (Wired)
+  - [Voyager 1, bijna één lichtdag van huis verwijderd](https://positron.today/posts/2026-11-10-voyager-1-is-almost-one-light-day-away-from-earth/) (Popular Science)
   
-  En dan zijn er nog de Belgische verhalen, waar ik extra trots op was: [de Antwerpse onderzoeker Rosa Rademakers die de "Oscar van de wetenschap" won](https://positron.today/posts/2026-04-19-antwerp-researcher-rosa-rademakers-wins-prestigious-oscar-of/), [Francis Halzen die de twaalfde Belgische Nobelprijswinnaar werd](https://positron.today/posts/2026-10-06-halzen-is-belgiums-12th-nobel-laureate-the-11-others/), en [een Belgisch robotje dat over de maan zal rijden, 75 jaar na Kuifje](https://positron.today/posts/2026-09-24-75-years-after-tintin-a-belgian-robot-will-roll-on-the-moon/).
+  En dan is er nog het Belgische nieuws, waar ik extra trots op was: [Antwerpse onderzoeker Rosa Rademakers wint de ‘Oscar van de wetenschap’](https://positron.today/posts/2026-04-19-antwerp-researcher-rosa-rademakers-wins-prestigious-oscar-of/), [Francis Halzen wordt de 12e Belgische Nobelprijswinnaar](https://positron.today/posts/2026-10-06-halzen-is-belgiums-12th-nobel-laureate-the-11-others/), en [een Belgische robot die op de maan gaat rondrijden, 75 jaar na Kuifje](https://positron.today/posts/2026-09-24-75-years-after-tintin-a-belgian-robot-will-roll-on-the-moon/).
   
-  ## Je las het waarschijnlijk eerst hier
+  ## Waarschijnlijk las je het hier als eerste
   
-  Nu komt het leuke stuk. Voor de 46 verhalen die we allebei brachten, keek ik ook naar de datums. Bij 41 daarvan had Positron het verhaal al vóór Nerdland de aflevering opnam. De mediane voorsprong is 13 dagen.
+  En nu komt het leuke gedeelte. Voor de 46 verhalen die we allebei behandelden, bekeek ik ook de datums. Bij 41 daarvan had Positron het verhaal al gepubliceerd voordat Nerdland de aflevering opnam. De mediane voorsprong is 13 dagen.
   
-  ![Een stippengrafiek van de 46 verhalen die zowel Nerdland als Positron brachten, geplaatst volgens wanneer Positron ze publiceerde ten opzichte van de dag waarop Nerdland de aflevering opnam. 41 groene stippen liggen vóór de opnamedag, 5 grijze erna. De mediaan is 13 dagen eerder. Gelabelde voorbeelden: hommels die puzzels oplossen, 44 dagen ervoor; de boekrol uit Herculaneum, ongeveer een maand ervoor; Ötzi-zuurdesem, dinosaurusbloed en de Ig Nobelprijzen, twee tot vier weken ervoor.](/assets/editorials/illo_nerdland-first.png)
+  ![Een stippenplot van de 46 verhalen die zowel Nerdland als Positron behandelden, uitgezet op basis van wanneer Positron ze publiceerde ten opzichte van de dag waarop Nerdland de aflevering opnam. 41 groene stippen staan vóór de opnamedag, 5 grijze stippen erna. De mediaan is 13 dagen eerder. Voorbeelden met labels: hommels die puzzels oplossen, 44 dagen eerder; de boekrol uit Herculaneum, ongeveer een maand eerder; zuurdesem van Ötzi, dinosaurusbloed en de Ig Nobelprijzen, twee tot vier weken eerder.](/assets/editorials/illo_nerdland-first.png)
   
-  Maar voor iemand het verkeerd begrijpt: dit zegt niets over wie slimmer of sneller is. Nerdland is een maandelijkse show. Ze verzamelen een maand nieuws en praten er dan uitgebreid over, met veel meer diepgang (en veel meer grappen) dan wij ooit zullen halen. Positron publiceert elke dag, zodra de artikels binnenkomen. Natuurlijk zijn wij meestal vroeger. Het hommelverhaal stond 44 dagen voor de aflevering op Positron, en het was nog altijd meer dan de moeite om te bespreken.
+  Voordat iemand daar nu het verkeerde uit opmaakt: dit zegt niets over wie slimmer of sneller is. Nerdland is een maandelijkse show. Ze verzamelen een maand lang nieuws en praten er vervolgens uitgebreid over, met veel meer diepgang (en veel meer grappen) dan wij ooit zullen kunnen. Positron publiceert elke dag, zodra de artikelen binnenkomen. Natuurlijk zijn we meestal eerder. Het verhaal over de hommels stond 44 dagen vóór de aflevering op Positron, en was nog steeds absoluut de moeite waard om te bespreken.
   
-  Wat het wel toont, is dat de goede verhalen er zijn, vroeg, en dat je er niet op hoeft te wachten. Zie Positron als je dagelijkse hapje Nerdland-verwondering, en de podcast als het grote maandelijkse feestmaal.
+  Wat het wel laat zien, is dat de goede verhalen er al vroeg zijn en dat je er niet op hoeft te wachten. Zie Positron als je dagelijkse portie Nerdland-achtige verwondering, en de podcast als het grote maandelijkse feestmaal.
   
-  ## En het kan nog beter
+  ## En we kunnen beter worden
   
-  Ik leerde nog iets uit de shownotes. Nerdland linkt naar zijn bronnen, dus ik kon nagaan welke nieuwssites ze lezen. Van de sites waar ze het vaakst naar linken, is ongeveer de helft al een Positron-bron. De andere helft leverde me een heel mooi boodschappenlijstje op. [Scientias.nl](https://scientias.nl/) dook in elke aflevering op, en [New Scientist](https://www.newscientist.com/), [ScienceAlert](https://www.sciencealert.com/) en [Smithsonian Magazine](https://www.smithsonianmag.com/) kwamen ook vaak terug.
+  Er is nog iets wat ik uit de shownotities heb geleerd. Nerdland linkt naar zijn bronnen, dus ik kon nagaan welke nieuwsmedia ze lezen. Van de media waarnaar ze het vaakst linken, zijn ongeveer de helft al bronnen van Positron. De andere helft leverde me een heel mooi boodschappenlijstje op. [Scientias.nl](https://scientias.nl/) dook in elke aflevering op, en ook [New Scientist](https://www.newscientist.com/), [ScienceAlert](https://www.sciencealert.com/) en [Smithsonian Magazine](https://www.smithsonianmag.com/) kwamen vaak voorbij.
   
-  Dus voeg ik die vier toe aan de bronnen van Positron. Ze moeten natuurlijk door dezelfde positiviteitsfilter als iedereen. Maar mijn ruwe schatting is dat we, als ze het hele jaar al meegedaan hadden, ongeveer twee derde van Nerdlands opgewekte wetenschapsonderwerpen hadden gehad in plaats van de helft.
+  Ik voeg die vier dus toe aan de bronnen van Positron. Natuurlijk moeten ze hetzelfde positiviteitsfilter doorstaan als alle andere. Maar mijn ruwe schatting is dat we, als ze er het hele jaar bij waren geweest, ongeveer twee derde van Nerdlands opgewekte wetenschapsonderwerpen hadden opgepikt in plaats van de helft.
   
-  ## Wat leert dit ons?
+  ## Dus wat vertelt dit ons?
   
-  In juli schreef ik dat [je de wetenschapspagina's moet lezen als je goed nieuws wilt](https://positron.today/editorials/if-you-want-good-news-read-the-science-pages/). Dit is een tweede, volledig onafhankelijk bewijs daarvoor. Een groep heel nieuwsgierige mensen die uit een maand wetenschap kiest wat zij het boeiendst vinden, komt uit bij een lijst die sterk lijkt op wat onze positiviteitsfilter eruit pikt. Verwondering en goed nieuws blijken nauw verwant.
+  In juli schreef ik dat [je de wetenschapspagina's moet lezen als je goed nieuws wilt](https://positron.today/editorials/if-you-want-good-news-read-the-science-pages/). Dit is een tweede, volledig onafhankelijk bewijs daarvoor. Een groep heel nieuwsgierige mensen kiest wat ze het interessantst vinden uit een maand wetenschap, en komt uit op een lijst die veel lijkt op wat ons positiviteitsfilter eruit pikt. Verwondering en goed nieuws blijken naaste verwanten.
   
-  En eerlijk, daar word ik heel blij van. Positron bestaat om te tonen dat goed nieuws echt nieuws is, als je weet waar je moet kijken. Dat zo mooi zien samenvallen met een van mijn favoriete podcasts voelt als een kleine bevestiging dat we op de goede weg zitten.
+  En eerlijk gezegd word ik daar heel blij van. Positron bestaat om te laten zien dat goed nieuws écht nieuws is, als je maar weet waar je moet zoeken. Dat het zo mooi overeenkomt met een van mijn favoriete podcasts voelt als een kleine bevestiging dat we op de goede weg zijn.
   
-  Dus Lieven, en de hele Nerdland-bende: bedankt voor de vele uren verwondering. Doe zo voort. Wij houden de volgende dinosaurus alvast in het oog.
+  Dus Lieven, en de hele Nerdland-ploeg: bedankt voor de vele uren verwondering. Blijf vooral doorgaan. Wij houden onze ogen open voor de volgende dinosaurus.
   
-  Groetjes
+  Groeten
   
   Rik
 content_fr: |
-  # Nerdland et Positron trouvent sans cesse les mêmes bonnes nouvelles
+  # Nerdland et Positron ne cessent de trouver les mêmes bonnes nouvelles
   
-  Si vous vivez en Flandre et que vous aimez la science, vous connaissez sans doute [Nerdland](https://podcast.nerdland.be/). Une fois par mois, Lieven Scheire s'installe autour d'une table avec une bande de scientifiques et de passionnés pour enregistrer le *Maandoverzicht*, la revue du mois : quelques heures consacrées à tout ce qui les a marqués en science et en technologie ce mois-là. Des dinosaures, des fusées, des animaux étranges, un peu de drame autour de l'IA et beaucoup de rires. C'est l'un des podcasts les plus populaires de Belgique, et à juste titre.
+  Si vous vivez en Flandre et que vous aimez les sciences, vous connaissez probablement [Nerdland](https://podcast.nerdland.be/). Une fois par mois, Lieven Scheire s’installe autour d’une table avec des scientifiques et des nerds pour enregistrer le *Maandoverzicht* : quelques heures consacrées à tout ce qui a retenu leur attention dans les sciences et la technologie au cours du mois. Des dinosaures, des fusées, des animaux étranges, un peu de drama autour de l’IA et beaucoup de rires. C’est l’un des podcasts les plus populaires de Belgique, et pour cause.
   
-  J'ai appris à connaître un peu Lieven lors d'un voyage dans la Silicon Valley, et je suis un grand fan de l'émission. Ces derniers mois, la même chose m'arrivait sans cesse. Lieven se lançait dans une histoire formidable sur des abeilles, d'anciens rouleaux ou Voyager, et je me disais : tiens, on l'avait sur Positron ! Parfois des semaines plus tôt.
+  J’ai eu l’occasion de faire un peu connaissance avec Lieven lors d’un voyage dans la Silicon Valley, et je suis un grand fan de l’émission. Et ces derniers mois, quelque chose n’arrêtait pas de se produire. Lieven commençait à raconter une merveilleuse histoire sur les abeilles, ou des parchemins anciens, ou Voyager, et je me disais : tiens, on en a parlé sur Positron ! Parfois plusieurs semaines plus tôt.
   
-  Alors, bien sûr, il fallait que je compte.
+  Alors, évidemment, j’ai dû compter.
   
-  ## Comment j'ai compté
+  ## Comment j’ai compté
   
-  Nerdland publie de vraies notes d'épisode : une liste de sujets avec leurs minutages, et des liens vers les articles dont ils parlent. J'ai pris les neuf épisodes d'avril à décembre 2026 - 325 sujets au total - et j'ai comparé chacun d'eux aux archives de Positron.Today, dans une fenêtre de quelques semaines autour de chaque date d'enregistrement. Pour chaque sujet, la question était simple : Positron avait-il publié la même histoire, une histoire proche, ou rien du tout ?
+  Nerdland publie de vraies notes d’émission pour chaque épisode : une liste de sujets avec leurs minutages, ainsi que des liens vers les articles dont ils parlent. J’ai pris les neuf épisodes d’avril à décembre 2026 — 325 sujets en tout — et j’ai comparé chacun d’eux aux archives de Positron.Today, dans une fenêtre de quelques semaines autour de chaque date d’enregistrement. Pour chaque sujet, la question était simple : Positron avait-il publié la même histoire, une histoire apparentée, ou rien du tout ?
   
-  Pour un premier passage, je me suis fait aider par des agents d'IA, puis j'ai vérifié leur travail avec une deuxième recherche indépendante et à la main. Cette deuxième vérification a trouvé une poignée de correspondances que les agents avaient manquées. La confiance n'exclut pas le contrôle !
+  J’ai eu un peu d’aide d’agents d’IA pour le premier passage, puis j’ai vérifié leur travail avec une deuxième recherche indépendante et à la main. Cette deuxième vérification a permis de repérer une poignée de correspondances qui avaient échappé aux agents. Faire confiance, mais vérifier !
   
-  Deux choses à garder en tête. D'abord, Nerdland parle de tout, y compris de beaucoup d'actualités qui n'ont rien de joyeux : des entreprises d'IA qui s'affrontent, des milliardaires de la tech, des inquiétudes climatiques. Positron ne publie que des articles que notre modèle juge clairement positifs, donc on ne s'attendrait jamais à un recoupement complet. Ensuite, les archives de Positron ne couvrent toute la fenêtre autour de chaque enregistrement qu'à partir de mai : avril compte pour le calendrier, mais pas pour les pourcentages.
+  Deux choses à garder à l’esprit. D’abord, Nerdland parle de tout, y compris de beaucoup d’actualités qui ne sont pas du tout réjouissantes : des entreprises d’IA qui se battent entre elles, des milliardaires de la tech, des inquiétudes liées au climat. Positron ne publie que des histoires que notre modèle juge clairement positives ; il ne faut donc pas s’attendre à un chevauchement total. Ensuite, les archives de Positron couvrent toute la période autour de chaque enregistrement à partir de mai ; avril compte donc pour le calendrier, mais pas pour les pourcentages.
   
-  ## Environ une bonne nouvelle scientifique sur deux
+  ## Près d’une bonne histoire scientifique sur deux
   
-  De mai à décembre, Nerdland a abordé 190 sujets d'actualité. Pour 45 d'entre eux, Positron avait exactement la même histoire : environ un sur quatre. Pas mal, mais pas spectaculaire.
+  De mai à décembre, Nerdland a abordé 190 sujets d’actualité. Positron avait exactement la même histoire pour 45 d’entre eux : environ un sur quatre. Pas mal, mais pas spectaculaire.
   
-  Puis on regarde les sujets joyeux. Sur les 115 sujets d'actualité positifs, 44 étaient sur Positron (38 %). Et si l'on se concentre sur ce qui fait vraiment Positron - les bonnes nouvelles de la science, de l'espace, de la nature, de la santé et du climat - on arrive à 39 sur 81. Soit 48 %. Presque une histoire sur deux !
+  Puis on regarde les nouvelles réjouissantes. Sur les 115 sujets d’actualité positifs, 44 figuraient sur Positron (38%). Et si l’on se concentre sur ce qui fait vraiment l’essence de Positron — les bonnes nouvelles des sciences, de l’espace, de la nature, de la santé et du climat —, on en trouve 39 sur 81. Cela fait 48%. Presque une histoire sur deux !
   
-  ![Une grille de 81 points, un pour chaque sujet réjouissant sur la science, l'espace, la nature, la santé et le climat dont Nerdland a parlé entre mai et décembre 2026. 39 points sont remplis de vert : Positron a publié la même histoire, généralement environ deux semaines plus tôt. 5 points sont des anneaux verts : Positron avait une histoire proche. Les 37 points restants sont beiges : pas sur Positron. Cela fait 48 %, environ une histoire sur deux.](/assets/editorials/illo_nerdland-hero.png)
+  ![Une grille de 81 points, un pour chaque sujet réjouissant lié aux sciences, à l’espace, à la nature, à la santé et au climat abordé par Nerdland entre mai et décembre 2026. 39 points sont remplis en vert : Positron a publié la même histoire, généralement environ deux semaines plus tôt. 5 points sont cerclés de vert : Positron avait publié une histoire apparentée. Les 37 points restants sont beiges : ils ne figuraient pas sur Positron. Cela fait 48%, soit environ une histoire sur deux.](/assets/editorials/illo_nerdland-hero.png)
   
-  L'écart se situe presque entièrement dans la tech. Nerdland a consacré 46 sujets à l'IA et à l'industrie technologique, et Positron n'en avait qu'un seul. Ce n'est pas un échec, c'est le filtre qui fait son travail : savoir quelle entreprise d'IA a levé combien de milliards n'illumine la journée de personne. Les robots s'en sortent un peu mieux, mais pas beaucoup (2 sur 29).
+  L’écart concerne presque entièrement la tech. Nerdland a consacré 46 sujets à l’IA et au secteur technologique, et Positron n’en avait qu’un seul. Ce n’est pas un échec, c’est le filtre qui fait son travail : une histoire sur le nombre de milliards levés par telle ou telle entreprise d’IA n’améliore la journée de personne. Les robots s’en sont un peu mieux sortis, mais pas beaucoup (2 sur 29).
   
-  Et cela s'est amélioré au fil de l'année. Dans l'épisode d'octobre, 10 des 21 sujets d'actualité étaient des histoires de Positron. En octobre et en novembre, environ deux tiers des sujets scientifiques réjouissants figuraient déjà sur le site.
+  Les résultats se sont aussi améliorés au fil de l’année. Dans l’épisode d’octobre, 10 des 21 sujets d’actualité étaient des histoires de Positron. En octobre et en novembre, environ deux tiers des sujets scientifiques réjouissants figuraient déjà sur le site.
   
   ## Quelques coups de cœur
   
-  Ce que j'aime le plus dans la liste des histoires communes, c'est à quel point elle est merveilleusement bizarre. Quelques-unes auxquelles aucun de nous n'a pu résister :
+  Ce que j’aime le plus dans la liste des histoires que nous avons en commun, c’est à quel point elles sont délicieusement bizarres. En voici quelques-unes auxquelles aucun de nous n’a pu résister :
   
-  - [Du sang de dinosaure trouvé dans des fossiles pour la première fois](https://positron.today/posts/2026-11-03-dinosaur-blood-found-in-fossils-for-the-first-time/) (Popular Science)
-  - [Du pain au levain cuit avec une levure vieille de 5 300 ans provenant d'Ötzi, la momie des glaces](https://positron.today/posts/2026-06-04-ancient-yeast-from-the-body-of-ice-mummy-tzi-makes-sourdough/) (De Morgen)
-  - [La première lecture complète d'un rouleau d'Herculanum](https://positron.today/posts/2026-06-27-first-complete-reading-of-a-scroll-from-herculaneum-breakthr/), grâce à l'IA
-  - [De l'ADN de l'ère glaciaire dans des crottes d'écureuil vieilles de 700 000 ans](https://positron.today/posts/2026-06-10-to-reconstruct-an-ancient-ecosystem-the-proof-is-in-the-squi/) (Popular Science)
-  - [Des abeilles « cellophane » qui construisent leur nid en plastique biodégradable](https://positron.today/posts/2026-11-03-cellophane-bees-build-nests-from-biodegradable-plastic/) (Science.org)
-  - [Des bourdons qui résolvent des énigmes](https://positron.today/posts/2026-06-16-scientists-tried-to-fool-bumblebees-into-avoiding-a-flower-t/), comme des mammifères au gros cerveau
-  - [Bubbles, le dauphin qui a une façon très astucieuse (et un peu dégoûtante) d'obtenir son dîner](https://positron.today/posts/2026-09-22-this-dolphin-has-a-very-clever-way-of-getting-his-dinner/) (NRC)
-  - [SpudCell, une cellule artificielle dotée de la plupart des caractéristiques du vivant](https://positron.today/posts/2026-07-02-spudcell-scientists-made-a-cell-with-most-of-the-hallmarks-o/) (The New York Times)
-  - [Une combinaison de plongée imprimée en 3D pour des cafards sauveteurs](https://positron.today/posts/2026-07-03-scientists-create-3d-printed-diving-suit-for-cockroaches-on/) (VRT)
+  - [Du sang de dinosaure découvert dans des fossiles pour la première fois](https://positron.today/posts/2026-11-03-dinosaur-blood-found-in-fossils-for-the-first-time/) (Popular Science)
+  - [Du pain au levain préparé avec de la levure vieille de 5,300 ans, provenant d’Ötzi, la momie des glaces](https://positron.today/posts/2026-06-04-ancient-yeast-from-the-body-of-ice-mummy-tzi-makes-sourdough/) (De Morgen)
+  - [La première lecture complète d’un rouleau d’Herculanum](https://positron.today/posts/2026-06-27-first-complete-reading-of-a-scroll-from-herculaneum-breakthr/), grâce à l’IA
+  - [De l’ADN de l’âge de glace dans des crottes d’écureuil vieilles de 700,000 ans](https://positron.today/posts/2026-06-10-to-reconstruct-an-ancient-ecosystem-the-proof-is-in-the-squi/) (Popular Science)
+  - [Des abeilles « cellophane » qui construisent leurs nids avec du plastique biodégradable](https://positron.today/posts/2026-11-03-cellophane-bees-build-nests-from-biodegradable-plastic/) (Science.org)
+  - [Des bourdons qui résolvent des énigmes](https://positron.today/posts/2026-06-16-scientists-tried-to-fool-bumblebees-into-avoiding-a-flower-t/) comme de grands mammifères au cerveau bien développé
+  - [Bubbles le dauphin, qui a une manière très astucieuse (et un peu dégoûtante) de trouver son dîner](https://positron.today/posts/2026-09-22-this-dolphin-has-a-very-clever-way-of-getting-his-dinner/) (NRC)
+  - [SpudCell, une cellule artificielle qui présente la plupart des caractéristiques du vivant](https://positron.today/posts/2026-07-02-spudcell-scientists-made-a-cell-with-most-of-the-hallmarks-o/) (The New York Times)
+  - [Une combinaison de plongée imprimée en 3D pour des cafards secouristes](https://positron.today/posts/2026-07-03-scientists-create-3d-printed-diving-suit-for-cockroaches-on/) (VRT)
   - [Des biscuits comestibles imprimés en 3D à partir de plastique](https://positron.today/posts/2026-08-24-engineers-3d-printed-edible-cookies-from-plastic/) (Popular Science)
-  - [Les prix Ig Nobel](https://positron.today/posts/2026-09-09-cockroach-milk-how-to-blow-your-nose-and-mosquito-printers-t/), lait de cafard compris (Wired)
-  - [Voyager 1, presque à un jour-lumière de la maison](https://positron.today/posts/2026-11-10-voyager-1-is-almost-one-light-day-away-from-earth/) (Popular Science)
+  - [Les prix Ig Nobel](https://positron.today/posts/2026-09-09-cockroach-milk-how-to-blow-your-nose-and-mosquito-printers-t/), avec du lait de cafard au programme (Wired)
+  - [Voyager 1, à presque un jour-lumière de chez lui](https://positron.today/posts/2026-11-10-voyager-1-is-almost-one-light-day-away-from-earth/) (Popular Science)
   
-  Et puis il y a les histoires belges, qui m'ont rendu particulièrement fier : [la chercheuse anversoise Rosa Rademakers qui a remporté « l'Oscar de la science »](https://positron.today/posts/2026-04-19-antwerp-researcher-rosa-rademakers-wins-prestigious-oscar-of/), [Francis Halzen, devenu le douzième lauréat belge du prix Nobel](https://positron.today/posts/2026-10-06-halzen-is-belgiums-12th-nobel-laureate-the-11-others/), et [un robot belge qui roulera sur la Lune, 75 ans après Tintin](https://positron.today/posts/2026-09-24-75-years-after-tintin-a-belgian-robot-will-roll-on-the-moon/).
+  Et puis il y a les histoires belges, qui m’ont rendu particulièrement fier : [la chercheuse anversoise Rosa Rademakers qui remporte « l’Oscar des sciences »](https://positron.today/posts/2026-04-19-antwerp-researcher-rosa-rademakers-wins-prestigious-oscar-of/), [Francis Halzen qui devient le 12e lauréat belge du prix Nobel](https://positron.today/posts/2026-10-06-halzen-is-belgiums-12th-nobel-laureate-the-11-others/), et [un robot belge qui roulera sur la Lune, 75 ans après Tintin](https://positron.today/posts/2026-09-24-75-years-after-tintin-a-belgian-robot-will-roll-on-the-moon/).
   
-  ## Vous l'avez probablement lu ici en premier
+  ## Vous l’avez probablement lu ici en premier
   
-  Voici la partie amusante. Pour les 46 histoires que nous avons couvertes tous les deux, j'ai aussi regardé les dates. Dans 41 cas, Positron avait l'histoire avant que Nerdland n'enregistre l'épisode. L'avance médiane est de 13 jours.
+  Et voilà le plus amusant. Pour les 46 histoires abordées par les deux émissions, j’ai aussi regardé les dates. Dans 41 cas, Positron avait publié l’histoire avant l’enregistrement de l’épisode de Nerdland. L’avance médiane est de 13 jours.
   
-  ![Un graphique à points des 46 histoires couvertes à la fois par Nerdland et par Positron, placées selon la date de publication sur Positron par rapport au jour où Nerdland a enregistré l'épisode. 41 points verts se trouvent avant le jour d'enregistrement, 5 points gris après. La médiane est de 13 jours plus tôt. Exemples annotés : les bourdons qui résolvent des énigmes, 44 jours avant ; le rouleau d'Herculanum, environ un mois avant ; le levain d'Ötzi, le sang de dinosaure et les Ig Nobel, deux à quatre semaines avant.](/assets/editorials/illo_nerdland-first.png)
+  ![Un nuage de points représentant les 46 histoires abordées à la fois par Nerdland et Positron, placées selon la date à laquelle Positron les a publiées par rapport au jour où Nerdland a enregistré son épisode. 41 points verts se situent avant le jour de l’enregistrement, 5 points gris après. La médiane est de 13 jours d’avance. Exemples indiqués : les bourdons qui résolvent des énigmes, 44 jours avant ; le rouleau d’Herculanum, environ un mois avant ; le pain au levain d’Ötzi, le sang de dinosaure et les prix Ig Nobel, deux à quatre semaines avant.](/assets/editorials/illo_nerdland-first.png)
   
-  Mais avant que quelqu'un se fasse une fausse idée : cela ne dit rien sur qui est le plus malin ou le plus rapide. Nerdland est une émission mensuelle. Ils rassemblent un mois d'actualités, puis en parlent longuement, avec bien plus de profondeur (et bien plus de blagues) que nous n'en aurons jamais. Positron publie tous les jours, au fil des articles. Évidemment que nous sommes généralement plus tôt. L'histoire des bourdons était sur Positron 44 jours avant l'épisode, et elle valait toujours largement la peine d'en discuter.
+  Bon, avant que qui que ce soit ne se fasse de fausses idées : ça ne dit rien sur qui est le plus intelligent ou le plus rapide. Nerdland est une émission mensuelle. Ils rassemblent un mois d’actualités, puis en parlent en détail, avec beaucoup plus de profondeur (et beaucoup plus de blagues) que nous n’en aurons jamais. Positron publie tous les jours, au fil de l’arrivée des articles. Évidemment, nous sommes généralement en avance. L’histoire des bourdons est parue sur Positron 44 jours avant l’épisode, et elle valait toujours largement la peine d’être abordée.
   
-  Ce que cela montre, en revanche, c'est que les bonnes histoires sont là, tôt, et qu'il n'est pas nécessaire de les attendre. Voyez Positron comme votre en-cas quotidien d'émerveillement façon Nerdland, et le podcast comme le grand festin mensuel.
+  Ce que cela montre, c’est que les bonnes histoires sont là, dès le début, et qu’il n’y a pas besoin de les attendre. Voyez Positron comme votre dose quotidienne d’émerveillement à la Nerdland, et le podcast comme le grand festin mensuel.
   
   ## Et nous pouvons faire mieux
   
-  J'ai appris encore autre chose grâce aux notes d'épisode. Nerdland donne ses sources, j'ai donc pu vérifier quels médias ils lisent. Parmi ceux vers lesquels ils renvoient le plus souvent, environ la moitié sont déjà des sources de Positron. L'autre moitié m'a donné une très belle liste de courses. [Scientias.nl](https://scientias.nl/) est apparu dans chaque épisode, et [New Scientist](https://www.newscientist.com/), [ScienceAlert](https://www.sciencealert.com/) et [Smithsonian Magazine](https://www.smithsonianmag.com/) revenaient aussi très souvent.
+  J’ai appris une autre chose en parcourant les notes d’émission. Nerdland renvoie à ses sources, ce qui m’a permis de vérifier quels médias ils lisent. Parmi les médias vers lesquels ils renvoient le plus souvent, environ la moitié sont déjà des sources de Positron. L’autre moitié m’a fourni une très belle liste de courses. [Scientias.nl](https://scientias.nl/) apparaissait dans chaque épisode, et [New Scientist](https://www.newscientist.com/), [ScienceAlert](https://www.sciencealert.com/) et [Smithsonian Magazine](https://www.smithsonianmag.com/) revenaient souvent aussi.
   
-  J'ajoute donc ces quatre médias aux sources de Positron. Ils devront bien sûr passer le même filtre de positivité que tout le monde. Mais selon mon estimation approximative, s'ils avaient été là toute l'année, nous aurions eu environ deux tiers des sujets scientifiques réjouissants de Nerdland au lieu de la moitié.
+  J’ajoute donc ces quatre sources à Positron. Bien sûr, elles devront passer le même filtre de positivité que les autres. Mais mon estimation à la louche, c’est qu’en les intégrant toute l’année, nous aurions couvert environ deux tiers des sujets scientifiques réjouissants de Nerdland, au lieu de la moitié.
   
-  ## Qu'est-ce que cela nous apprend ?
+  ## Alors, qu’est-ce que ça nous apprend ?
   
-  En juillet, j'écrivais que [si vous voulez de bonnes nouvelles, il faut lire les pages scientifiques](https://positron.today/editorials/if-you-want-good-news-read-the-science-pages/). En voici une deuxième preuve, totalement indépendante. Un groupe de personnes très curieuses, qui choisit ce qu'elle trouve le plus passionnant dans un mois de science, aboutit à une liste qui ressemble beaucoup à ce que notre filtre de positivité retient. L'émerveillement et les bonnes nouvelles sont de proches cousins.
+  En juillet, j’écrivais que [si vous voulez de bonnes nouvelles, lisez les pages scientifiques](https://positron.today/editorials/if-you-want-good-news-read-the-science-pages/). En voici une deuxième preuve, totalement indépendante. Un groupe de personnes très curieuses, qui choisissent ce qui les intéresse le plus au fil d’un mois d’actualités scientifiques, finit par dresser une liste qui ressemble beaucoup à ce que notre filtre de positivité sélectionne. L’émerveillement et les bonnes nouvelles se révèlent être de proches cousins.
   
-  Et honnêtement, cela me rend très heureux. Positron existe pour montrer que les bonnes nouvelles sont de vraies nouvelles, à condition de savoir où regarder. Voir cela coïncider si joliment avec l'un de mes podcasts préférés, c'est comme une petite confirmation que nous sommes sur la bonne voie.
+  Et franchement, ça me rend très heureux. Positron existe pour montrer que les bonnes nouvelles sont de vraies nouvelles, quand on sait où chercher. Voir tout cela correspondre si bien à l’un de mes podcasts préférés me donne le sentiment que nous sommes sur la bonne voie.
   
-  Alors Lieven, et toute l'équipe de Nerdland : merci pour ces nombreuses heures d'émerveillement. Continuez comme ça. Nous guetterons le prochain dinosaure.
+  Alors Lieven, et toute l’équipe de Nerdland : merci pour ces nombreuses heures d’émerveillement. Continuez comme ça. Nous guetterons le prochain dinosaure.
   
-  Cordialement
+  Amicalement,
   
   Rik
 layout: editorial.njk
 ---
+
 # Nerdland and Positron keep finding the same good news
 
 If you live in Flanders and you like science, you probably know [Nerdland](https://podcast.nerdland.be/). Once a month, Lieven Scheire sits down with a table full of scientists and nerds to record the *Maandoverzicht*: a couple of hours of everything that caught their eye in science and technology that month. Dinosaurs, rockets, strange animals, a bit of AI drama, and a lot of laughing. It's one of the most popular podcasts in Belgium, and for good reason.
