@@ -7,7 +7,34 @@ import { DEFAULT_FILTER_INSTRUCTIONS, DEFAULT_SUMMARISE_STYLE } from "@/lib/prom
 type Provider = "anthropic" | "ollama" | "openai" | "gemini" | "openrouter";
 
 /** One entry of /api/openrouter-models; prices are USD per 1M tokens. */
-type OpenRouterModelOption = { id: string; name: string; input: number | null; output: number | null };
+type OpenRouterModelOption = {
+  id: string; name: string; input: number | null; output: number | null;
+  open_weight?: boolean; eu?: boolean;
+};
+
+/** Mirrors the default in lib/settings.ts, for the "Reset to default" button. */
+const DEFAULT_OPENROUTER_PROVIDER_PREFS = JSON.stringify({
+  quantizations: ["fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"],
+  data_collection: "deny",
+  require_parameters: true,
+}, null, 2);
+
+/** Price, open-weight and EU markers shown next to an OpenRouter model. */
+function describeModel(m: OpenRouterModelOption): string {
+  const tags = [formatPrice(m), m.open_weight ? "open-weight" : "", m.eu ? "EU" : ""].filter(Boolean);
+  return tags.length ? `${m.name} — ${tags.join(" · ")}` : m.name;
+}
+
+/** null when the host settings are empty or a JSON object, else an error. */
+function providerPrefsError(raw: string): string | null {
+  if (!raw.trim()) return null;
+  try {
+    const v = JSON.parse(raw);
+    return v && typeof v === "object" && !Array.isArray(v) ? null : "must be a JSON object";
+  } catch {
+    return "not valid JSON — saving will be refused";
+  }
+}
 type PositronitronMode = "off" | "fetch" | "summarise" | "full";
 const POSITRONITRON_MODES: PositronitronMode[] = ["off", "fetch", "summarise", "full"];
 
@@ -55,6 +82,7 @@ interface LLMSettings {
   fold_model: string;
   fold_window_days: string;
   editorial_audio_enabled: string;
+  openrouter_provider_prefs: string;
 }
 
 /** Every task that calls a model, in the order shown under Model choices. */
@@ -297,6 +325,7 @@ export default function SettingsPage() {
         if (!data.fold_provider)      data.fold_provider      = "anthropic";
         if (!data.fold_model)         data.fold_model         = "claude-sonnet-5";
         if (!data.fold_window_days)   data.fold_window_days   = "5";
+        if (data.openrouter_provider_prefs == null) data.openrouter_provider_prefs = DEFAULT_OPENROUTER_PROVIDER_PREFS;
         try { setRunTimes(JSON.parse(data.positronitron_run_times)); } catch {}
         try { setDigestTimes(JSON.parse(data.digest_run_times)); } catch {}
         setSettings(data);
@@ -617,11 +646,38 @@ export default function SettingsPage() {
                 detail={openrouterOk ? (
                   <>
                     {openrouterModels.length} text models
+                    {" "}({openrouterModels.filter(m => m.open_weight).length} open-weight,
+                    {" "}{openrouterModels.filter(m => m.open_weight && m.eu).length} of those in the EU)
                     {openrouterUsage?.usage != null && <> · spent ${openrouterUsage.usage.toFixed(2)}</>}
                     {openrouterUsage?.limit_remaining != null && <> · ${openrouterUsage.limit_remaining.toFixed(2)} left</>}
                   </>
                 ) : null}
               />
+              {/* OpenRouter host settings, sent as `provider` with every call */}
+              <div className="pl-1">
+                <div className="flex items-center justify-between gap-3 mb-1">
+                  <label className="text-xs font-medium text-amber-700">
+                    OpenRouter host settings <span className="font-normal text-amber-500">(JSON, see How to choose)</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => patch("openrouter_provider_prefs", DEFAULT_OPENROUTER_PROVIDER_PREFS)}
+                    className="text-xs text-amber-600 hover:text-amber-800 underline"
+                  >
+                    Reset
+                  </button>
+                </div>
+                <textarea
+                  rows={5}
+                  className="w-full border border-yellow-200 rounded-lg px-2 py-1 text-xs font-mono bg-white focus:outline-none focus:border-yellow-400 resize-y"
+                  value={settings.openrouter_provider_prefs ?? ""}
+                  onChange={e => patch("openrouter_provider_prefs", e.target.value)}
+                  placeholder="{} — empty means OpenRouter's default routing, any host"
+                />
+                {providerPrefsError(settings.openrouter_provider_prefs ?? "") && (
+                  <p className="text-xs text-red-500 mt-1">Host settings: {providerPrefsError(settings.openrouter_provider_prefs ?? "")}</p>
+                )}
+              </div>
               <ConnectionRow
                 name="Ollama"
                 ok={ollamaOk}
@@ -658,7 +714,7 @@ export default function SettingsPage() {
       {/* One shared option list for every OpenRouter model field. */}
       <datalist id="openrouter-model-options">
         {openrouterModels.map(m => (
-          <option key={m.id} value={m.id}>{`${m.name}${formatPrice(m) ? ` — ${formatPrice(m)}` : ""}`}</option>
+          <option key={m.id} value={m.id}>{describeModel(m)}</option>
         ))}
       </datalist>
 
@@ -1608,7 +1664,7 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
             {openrouterModels.length > 0 && (() => {
               const match = openrouterModels.find(m => m.id === model);
               return match
-                ? <p className="text-xs text-amber-500 mt-1">{match.name}{formatPrice(match) ? ` — ${formatPrice(match)}` : ""}</p>
+                ? <p className="text-xs text-amber-500 mt-1">{describeModel(match)}</p>
                 : <p className="text-xs text-red-500 mt-1">Not in OpenRouter&apos;s model list.</p>;
             })()}
           </>
@@ -1805,6 +1861,26 @@ function ModelHelp({ geminiModels, openaiModels, ollamaModels }: {
         <span className={mono}>google/gemini-3.1-flash-lite</span>; type in a model field to search.
         OpenRouter adds a fee on top of the vendor&apos;s price, so a vendor you call a lot is cheaper
         through its own provider.
+        <br /><br />
+        <strong>Open-weight models</strong> (Qwen, Kimi, GLM, DeepSeek, Mistral, …) are marked
+        &ldquo;open-weight&rdquo; in the model list. The same weights run on many hosts at precisions from
+        4-bit to bf16, so the host matters as much as the model. The <em>host settings</em> are sent as{" "}
+        <span className={mono}>provider</span> with every call. The default allows only 8-bit and better
+        (<span className={mono}>unknown</span> covers first-party hosts such as Mistral), excludes hosts that
+        store or train on prompts, and requires hosts that support every parameter sent. Add{" "}
+        <span className={mono}>&quot;only&quot;: [&quot;mistral&quot;]</span> to pin hosts or{" "}
+        <span className={mono}>&quot;sort&quot;: &quot;price&quot;</span> to prefer the cheapest. A 404 means no
+        host matches.
+        <br /><br />
+        Open-weight models reason by default, several at their deepest level, so non-Claude models get a
+        reasoning effort per task: <span className={mono}>low</span> for filtering, folding and summaries,{" "}
+        <span className={mono}>high</span> for Necessary Negativity, mapped onto the levels each model supports.
+        A model that publishes a recommended temperature gets it from its host.
+        <br /><br />
+        <strong>EU:</strong> models marked &ldquo;EU&rdquo; are served by OpenRouter&apos;s in-region routing.
+        To keep processing in Europe, set{" "}
+        <code className={mono}>OPENROUTER_BASE_URL=https://eu.openrouter.ai/api/v1</code> on the server. That
+        needs an OpenRouter Business plan, and only EU-marked models work then.
       </HelpItem>
       <HelpItem title="Ollama (local)">
         Runs models on your own machine at the base URL you set. Start it with{" "}

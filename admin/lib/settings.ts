@@ -55,6 +55,12 @@ export interface LLMSettings {
    * on without one means every generation fails with a 403.
    */
   editorial_audio_enabled: string;
+  /**
+   * JSON object sent as `provider` with every OpenRouter call: which hosts may
+   * serve a model (quantizations, data_collection, only/ignore, …). "" sends
+   * none.
+   */
+  openrouter_provider_prefs: string;
 }
 
 const DEFAULTS: LLMSettings = {
@@ -86,6 +92,16 @@ const DEFAULTS: LLMSettings = {
   // 99% of repeats arrived within 5 days of the story's first article.
   fold_window_days: "5",
   editorial_audio_enabled: "false",
+  // No 4-bit hosts (judge a model on its own weights, not an aggressive
+  // quantisation), no hosts that store or train on prompts, and only hosts
+  // that support every parameter sent. "unknown" stays allowed because
+  // first-party hosts (Anthropic, Mistral, Alibaba) report no quantisation.
+  // The Settings page keeps a copy for its "Reset to default" button.
+  openrouter_provider_prefs: JSON.stringify({
+    quantizations: ["fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"],
+    data_collection: "deny",
+    require_parameters: true,
+  }, null, 2),
 };
 
 export async function getSettings(): Promise<LLMSettings> {
@@ -127,6 +143,8 @@ export async function getSettings(): Promise<LLMSettings> {
       fold_model:               map.fold_model                || DEFAULTS.fold_model,
       fold_window_days:         map.fold_window_days          || DEFAULTS.fold_window_days,
       editorial_audio_enabled:  map.editorial_audio_enabled   || DEFAULTS.editorial_audio_enabled,
+      // "" is a valid value (send no host preferences) — preserve it
+      openrouter_provider_prefs: map.openrouter_provider_prefs  ?? DEFAULTS.openrouter_provider_prefs,
     };
   } catch {
     // Table may not exist yet (migration pending) — return defaults

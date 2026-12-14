@@ -12,8 +12,10 @@
  * prices, and Settings offers it as a searchable field.
  */
 
-const MODELS_ENDPOINT = "https://openrouter.ai/api/v1/models";
-const KEY_ENDPOINT = "https://openrouter.ai/api/v1/key";
+import { openRouterBaseUrl } from "@/lib/llm";
+
+/** Models OpenRouter serves inside Europe (in-region routing, Business plan and up). */
+const EU_MODELS_ENDPOINT = "https://eu.openrouter.ai/api/v1/models";
 
 interface OpenRouterModel {
   id: string;
@@ -21,6 +23,7 @@ interface OpenRouterModel {
   architecture?: { input_modalities?: string[]; output_modalities?: string[] };
   pricing?: { prompt?: string; completion?: string };
   endpoints?: string[];
+  is_open_weight?: boolean;
 }
 
 export interface OpenRouterModelOption {
@@ -30,6 +33,10 @@ export interface OpenRouterModelOption {
   input: number | null;
   /** USD per 1M output tokens (thinking included), or null. */
   output: number | null;
+  /** Weights are published (Qwen, Kimi, GLM, DeepSeek, Mistral, …). */
+  open_weight: boolean;
+  /** Served by OpenRouter's EU in-region routing (eu.openrouter.ai). */
+  eu: boolean;
 }
 
 function perMillion(raw: string | undefined): number | null {
@@ -47,12 +54,15 @@ export async function GET() {
   }
 
   try {
-    const [keyRes, modelsRes] = await Promise.all([
-      fetch(KEY_ENDPOINT, {
+    const base = openRouterBaseUrl();
+    const [keyRes, modelsRes, euRes] = await Promise.all([
+      fetch(`${base}/key`, {
         headers: { "Authorization": `Bearer ${apiKey}` },
         signal: AbortSignal.timeout(10_000),
       }),
-      fetch(MODELS_ENDPOINT, { signal: AbortSignal.timeout(10_000) }),
+      fetch(`${base}/models`, { signal: AbortSignal.timeout(10_000) }),
+      // Best effort: without it the EU marker is simply not shown.
+      fetch(EU_MODELS_ENDPOINT, { signal: AbortSignal.timeout(10_000) }).catch(() => null),
     ]);
 
     if (!keyRes.ok) {
@@ -72,6 +82,12 @@ export async function GET() {
 
     const keyInfo = (await keyRes.json()).data ?? {};
     const data = await modelsRes.json();
+    const euIds = new Set<string>();
+    if (euRes?.ok) {
+      try {
+        for (const m of ((await euRes.json()).data ?? []) as OpenRouterModel[]) euIds.add(m.id);
+      } catch { /* leave the EU markers off */ }
+    }
 
     const models: OpenRouterModelOption[] = ((data.data ?? []) as OpenRouterModel[])
       // ":batch" variants are asynchronous and never answer a live request.
@@ -87,12 +103,15 @@ export async function GET() {
         name: m.name ?? m.id,
         input: perMillion(m.pricing?.prompt),
         output: perMillion(m.pricing?.completion),
+        open_weight: m.is_open_weight === true,
+        eu: euIds.has(m.id),
       }))
       .sort((a, b) => a.id.localeCompare(b.id));
 
     return Response.json({
       ok: true,
       models,
+      base_url: base,
       usage: typeof keyInfo.usage === "number" ? keyInfo.usage : null,
       limit_remaining: typeof keyInfo.limit_remaining === "number" ? keyInfo.limit_remaining : null,
     });

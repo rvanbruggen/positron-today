@@ -38,11 +38,23 @@ export async function PUT(request: NextRequest) {
       "fold_model",
       "fold_window_days",
       "editorial_audio_enabled",
+      "openrouter_provider_prefs",
     ];
     const patch: Partial<LLMSettings> = {};
     for (const key of allowed) {
       if (key in body && typeof body[key] === "string") {
         (patch as Record<string, string>)[key] = body[key] as string;
+      }
+    }
+    if (patch.openrouter_provider_prefs?.trim()) {
+      try {
+        const parsed = JSON.parse(patch.openrouter_provider_prefs);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not an object");
+      } catch {
+        return Response.json(
+          { error: "OpenRouter host settings must be a JSON object, e.g. { \"quantizations\": [\"fp8\"] }" },
+          { status: 400 },
+        );
       }
     }
     if (Object.keys(patch).length === 0) {

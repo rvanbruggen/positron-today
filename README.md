@@ -2,7 +2,7 @@
 
 > A positive-news aggregator that uses AI to filter, summarise, and publish only uplifting stories — while openly logging the negative articles it skips, and surfacing the consequential few that shouldn't be lost in the pile.
 
-**Version:** 4.16.0 · **Live site:** [positron.today](https://positron.today)
+**Version:** 4.17.0 · **Live site:** [positron.today](https://positron.today)
 
 ---
 
@@ -72,7 +72,14 @@ Each task in the pipeline can independently use **Anthropic**, **OpenAI**, **Goo
 
 **Google Gemini** is the third cloud option, reached through Google's OpenAI-compatible endpoint. Requires a `GEMINI_API_KEY` and has per-token costs. Its model dropdown offers a deliberate shortlist — `gemini-3.1-flash-lite` (cheapest, for filtering and story folding), `gemini-3.5-flash-lite`, `gemini-3.7-flash`, `gemini-3.8-flash` (summarisation), the `gemini-pro-latest` alias (Necessary Negativity) and the Gemini 4 line (`gemini-4-hydrogen`, `-neon`, `-argon`, `-carbon`) — intersected with the models the configured key actually lists, so nothing is offered that cannot be selected. Google publishes around twenty text models; the rest are previews, legacy lines or a worse deal than one of these, and the numbering misleads (the 3.5 line is legacy, and `gemini-3.5-flash` costs twice `gemini-3.8-flash`). To offer more, extend `GEMINI_SHORTLIST` in `admin/app/api/gemini-models/route.ts`. Press **Test connection** in Settings to refresh the list. Gemini models always reason, and those thinking tokens are drawn from the same output budget as the answer, so each call asks for the lowest reasoning effort and adds headroom on top of the requested answer length.
 
-**OpenRouter** routes to several hundred models from every major vendor through one OpenAI-compatible endpoint and one `OPENROUTER_API_KEY`. Model ids are `vendor/model` (`anthropic/claude-haiku-4.5`, `google/gemini-3.1-flash-lite`, `openai/gpt-6-luna`, …). Settings loads the live list with prices per 1M tokens and offers it as a searchable field; **Test connection** also checks the key and shows what it has spent. A slot switched to OpenRouter without a model falls back to the same Claude models as the Anthropic defaults, so the filter keeps running on the model it was tuned against. The vendor quirks still apply when routed: temperature is sent only to models that accept it, reasoning effort is passed on only when a task asks for it (it would switch on paid extended thinking for Claude), and every call gets 2,048 tokens of headroom for reasoning, with empty or truncated verdicts raising instead of being read as rejections. OpenRouter charges a fee on top of the vendor price, so for a vendor you use heavily its own provider is cheaper.
+**OpenRouter** routes to several hundred models from every major vendor through one OpenAI-compatible endpoint and one `OPENROUTER_API_KEY`. Model ids are `vendor/model` (`anthropic/claude-haiku-4.5`, `google/gemini-3.1-flash-lite`, `openai/gpt-6-luna`, …). Settings loads the live list with prices per 1M tokens and offers it as a searchable field; **Test connection** also checks the key and shows what it has spent. A slot switched to OpenRouter without a model falls back to the same Claude models as the Anthropic defaults, so the filter keeps running on the model it was tuned against. The vendor quirks still apply when routed: temperature is sent only to models that accept it, Claude gets a reasoning effort only when a task asks for it (it would switch on paid extended thinking), and every call gets 4,096 tokens of headroom for reasoning, with empty or truncated verdicts raising instead of being read as rejections. OpenRouter charges a fee on top of the vendor price, so for a vendor you use heavily its own provider is cheaper.
+
+**Open-weight models through OpenRouter** (Qwen, Kimi, GLM, DeepSeek, Mistral, …) are marked "open-weight" in the model list, and "EU" where OpenRouter's in-region routing serves them. Three things are handled for them:
+- **Reasoning depth.** Most of them reason by default, several at their deepest level (Kimi K3/K3.1 and GLM default to `max`), so every non-Claude call sends a reasoning effort per task: `low` for filtering, folding and summaries, `high` for Necessary Negativity. It is mapped onto the levels each model publishes.
+- **Temperature and reasoning text.** A model that publishes a recommended temperature (Qwen and GLM: 1) gets it from its host instead of the filter's 0. Inline `<think>…</think>` reasoning is stripped before parsing.
+- **Hosts.** The same weights run on many hosts at precisions from 4-bit to bf16. **Settings → OpenRouter host settings** is a JSON object sent as `provider` with every call. The default allows only 8-bit and better, excludes hosts that store or train on prompts (`data_collection: "deny"`), and requires hosts that support every parameter sent. A 404 means no host matches.
+
+For EU-only processing, set `OPENROUTER_BASE_URL=https://eu.openrouter.ai/api/v1`. That needs an OpenRouter Business plan, and only EU-marked models are available then (15 open-weight models in December 2026; no Qwen or Kimi K3.x). The website scorer reads the same variable and also asks open-weight models for `low` effort.
 
 You can mix and match freely, e.g. Ollama for filtering (high volume, low cost) and Anthropic or OpenAI for summarisation (low volume, higher quality).
 
@@ -126,6 +133,8 @@ GEMINI_API_KEY=...
 
 # OpenRouter — only required if you use OpenRouter as a provider in Settings
 OPENROUTER_API_KEY=sk-or-...
+# Optional: EU in-region routing (OpenRouter Business plan)
+# OPENROUTER_BASE_URL=https://eu.openrouter.ai/api/v1
 
 # GitHub — required for publishing articles and the rejection log to the site repo
 GITHUB_TOKEN=ghp_...

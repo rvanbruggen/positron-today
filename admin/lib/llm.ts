@@ -383,22 +383,147 @@ class GeminiProvider implements LLMProvider {
 /**
  * OpenRouter fronts every vendor behind one OpenAI-compatible endpoint, with
  * model ids of the form "vendor/model" (anthropic/claude-sonnet-5,
- * google/gemini-3.8-flash, openai/gpt-6-luna, …).
+ * qwen/qwen4-35b-a3b, moonshotai/kimi-k3.1-pro, …).
  *
  * The vendor quirks the native providers handle do not go away by routing:
  *
  *   - Claude 4.6+ and OpenAI GPT-5+/o-series reject a non-default
  *     temperature, so it is sent only to models known to accept it.
- *   - Reasoning tokens count against max_tokens here too, so every call adds
- *     the same headroom as the Gemini provider, and an empty reply or a
- *     classify verdict cut off at "length" fails loudly instead of being read
- *     as a rejection.
- *   - `effort` maps onto OpenRouter's unified `reasoning.effort`. It is sent
- *     only when the caller asks for it, or for Gemini (which always reasons,
- *     so it gets "low" like GeminiProvider): on Claude models OpenRouter turns
- *     it into extended thinking, which would otherwise be off (and billed).
+ *   - Open-weight models publish their own recommended sampling settings
+ *     (Qwen and GLM: temperature 1 for their thinking models). Where a model
+ *     publishes a default temperature, ours is left out so the host applies
+ *     the recommended one; forcing 0 on those models risks repetition loops.
+ *   - Almost every open-weight model reasons by default, and several default
+ *     to their deepest level (Kimi K3/K3.1 and GLM: "max"). Every non-Claude
+ *     call therefore sends a reasoning effort: the caller's, else the task's
+ *     default (see OPENROUTER_TASK_EFFORT), mapped onto the levels the model
+ *     actually supports. Claude only gets one when the caller asks, because
+ *     OpenRouter turns it into extended thinking, which would otherwise be
+ *     off (and billed).
+ *   - Reasoning tokens count against max_tokens, so every call adds headroom,
+ *     and an empty reply or a classify verdict cut off at "length" fails
+ *     loudly instead of being read as a rejection.
+ *   - Some hosts return the reasoning inline as <think>…</think> in the
+ *     answer. It is stripped before parsing: the batch classifier reads every
+ *     {…} in the reply as a verdict, so braces inside reasoning would become
+ *     false verdicts.
+ *
+ * Which host serves an open-weight model matters as much as the model: the
+ * same weights run anywhere from 4-bit to bf16. Host preferences (Settings →
+ * OpenRouter host settings, default in lib/settings.ts) are sent with every
+ * call as `provider`.
  */
-const OPENROUTER_THINKING_HEADROOM = 2048;
+const OPENROUTER_THINKING_HEADROOM = 4096;
+
+/** Base URL, e.g. https://eu.openrouter.ai/api/v1 for in-region (EU) routing. */
+export function openRouterBaseUrl(): string {
+  return (process.env.OPENROUTER_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "");
+}
+
+/**
+ * Default reasoning effort per task for non-Claude models. Filter and folding
+ * are short, high-volume judgements; summaries are writing, not reasoning;
+ * Necessary Negativity is the one open judgement call.
+ */
+const OPENROUTER_TASK_EFFORT: Record<LLMTask, ReasoningEffort> = {
+  filter: "low",
+  fold: "low",
+  summarise: "low",
+  neverskip: "high",
+};
+
+type ReasoningEffort = "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+const EFFORT_ORDER: ReasoningEffort[] = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
+
+interface OpenRouterModelMeta {
+  supportedEfforts?: ReasoningEffort[];
+  defaultTemperature?: number;
+  /**
+   * Request parameters at least one host accepts. With require_parameters on,
+   * sending one no host supports filters out every host (404), so reasoning
+   * and temperature are only sent where listed.
+   */
+  params?: Set<string>;
+}
+
+let modelMetaCache: { at: number; byId: Map<string, OpenRouterModelMeta> } | null = null;
+let modelMetaPending: Promise<Map<string, OpenRouterModelMeta>> | null = null;
+const MODEL_META_TTL_MS = 60 * 60_000;
+
+/**
+ * What each model publishes about its reasoning levels and recommended
+ * sampling, from OpenRouter's public model list. Cached for an hour; if the
+ * list cannot be fetched the provider carries on without it (sending the
+ * requested effort as-is and the caller's temperature).
+ */
+async function getModelMeta(id: string): Promise<OpenRouterModelMeta | undefined> {
+  const bare = id.replace(/:.*$/, "");
+  if (modelMetaCache && Date.now() - modelMetaCache.at < MODEL_META_TTL_MS) {
+    return modelMetaCache.byId.get(bare);
+  }
+  modelMetaPending ??= (async () => {
+    try {
+      const res = await fetch(`${openRouterBaseUrl()}/models`, { signal: AbortSignal.timeout(10_000) });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      const data = await res.json();
+      const byId = new Map<string, OpenRouterModelMeta>();
+      for (const m of data.data ?? []) {
+        const efforts = m.reasoning?.supported_efforts;
+        const temp = m.default_parameters?.temperature;
+        const params = m.supported_parameters;
+        byId.set(m.id, {
+          supportedEfforts: Array.isArray(efforts) ? efforts : undefined,
+          defaultTemperature: typeof temp === "number" ? temp : undefined,
+          params: Array.isArray(params) ? new Set<string>(params) : undefined,
+        });
+      }
+      modelMetaCache = { at: Date.now(), byId };
+      return byId;
+    } catch (err) {
+      console.warn(`[openrouter] model list unavailable, using request defaults: ${err instanceof Error ? err.message : err}`);
+      // Do not retry on every call while OpenRouter's list is down.
+      modelMetaCache = { at: Date.now() - MODEL_META_TTL_MS + 5 * 60_000, byId: modelMetaCache?.byId ?? new Map() };
+      return modelMetaCache.byId;
+    } finally {
+      modelMetaPending = null;
+    }
+  })();
+  return (await modelMetaPending).get(bare);
+}
+
+/**
+ * Map a requested effort onto the levels a model supports — e.g. "medium" on
+ * Kimi (max/high/low/none) or "low" on Mistral Large (high/none). Picks the
+ * nearest level; a tie goes to the cheaper one.
+ */
+function resolveEffort(requested: ReasoningEffort, supported?: ReasoningEffort[]): ReasoningEffort {
+  if (!supported || supported.length === 0 || supported.includes(requested)) return requested;
+  const want = EFFORT_ORDER.indexOf(requested);
+  let best = supported[0];
+  let bestDist = Infinity;
+  for (const s of supported) {
+    const i = EFFORT_ORDER.indexOf(s);
+    if (i < 0) continue;
+    const dist = Math.abs(i - want);
+    if (dist < bestDist || (dist === bestDist && i < EFFORT_ORDER.indexOf(best))) {
+      best = s;
+      bestDist = dist;
+    }
+  }
+  return best;
+}
+
+/** Remove inline reasoning some hosts put in the answer text. */
+export function stripReasoning(text: string): string {
+  let out = text.replace(/<think>[\s\S]*?<\/think>/gi, "");
+  // A host that strips the opening tag leaves "reasoning…</think>answer".
+  const close = out.toLowerCase().lastIndexOf("</think>");
+  if (close >= 0) out = out.slice(close + "</think>".length);
+  // An unclosed <think> means the answer never started.
+  const open = out.toLowerCase().indexOf("<think>");
+  if (open >= 0) out = out.slice(0, open);
+  return out.trim();
+}
 
 /** Whether a "vendor/model" id accepts a non-default temperature. */
 function openRouterAcceptsTemperature(model: string): boolean {
@@ -416,11 +541,28 @@ function openRouterAcceptsTemperature(model: string): boolean {
   return true;
 }
 
+/** Parse the stored host preferences; invalid JSON is ignored with a warning. */
+function parseProviderPrefs(raw: string): Record<string, unknown> | undefined {
+  if (!raw.trim()) return undefined;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
+      return parsed;
+    }
+  } catch {
+    console.warn("[openrouter] host settings are not valid JSON — ignored");
+  }
+  return undefined;
+}
+
 class OpenRouterProvider implements LLMProvider {
   readonly name = "openrouter" as const;
-  private readonly endpoint = "https://openrouter.ai/api/v1/chat/completions";
 
-  constructor(readonly model: string) {}
+  constructor(
+    readonly model: string,
+    private readonly taskEffort: ReasoningEffort,
+    private readonly providerPrefs?: Record<string, unknown>,
+  ) {}
 
   async classify(prompt: string): Promise<ClassifyResult> {
     const { text, finish } = await this.call(prompt, undefined, 600, 0);
@@ -456,19 +598,27 @@ class OpenRouterProvider implements LLMProvider {
     if (systemPrompt) messages.push({ role: "system", content: systemPrompt });
     messages.push({ role: "user", content: userPrompt });
 
+    const isClaude = this.model.startsWith("anthropic/");
+    const meta = isClaude ? undefined : await getModelMeta(this.model);
+
     const body: Record<string, unknown> = {
       model: this.model,
       messages,
       max_tokens: maxTokens + OPENROUTER_THINKING_HEADROOM,
     };
-    if (openRouterAcceptsTemperature(this.model)) body.temperature = temperature;
-    // Gemini always reasons, so routed Gemini gets the same "low" floor as
-    // GeminiProvider; output pricing includes those thinking tokens.
-    const reasoningEffort = effort ?? (this.model.startsWith("google/gemini") ? "low" : undefined);
-    if (reasoningEffort) body.reasoning = { effort: reasoningEffort, exclude: true };
+    // Models that publish a recommended temperature get it from the host.
+    const supports = (param: string) => !meta?.params || meta.params.has(param);
+    if (openRouterAcceptsTemperature(this.model) && meta?.defaultTemperature === undefined && supports("temperature")) {
+      body.temperature = temperature;
+    }
+    const requested: ReasoningEffort | undefined = isClaude ? effort : (effort ?? this.taskEffort);
+    if (requested && supports("reasoning")) {
+      body.reasoning = { effort: resolveEffort(requested, meta?.supportedEfforts), exclude: true };
+    }
+    if (this.providerPrefs) body.provider = this.providerPrefs;
 
     return withRetry(async () => {
-      const res = await fetch(this.endpoint, {
+      const res = await fetch(`${openRouterBaseUrl()}/chat/completions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -479,12 +629,17 @@ class OpenRouterProvider implements LLMProvider {
           "X-Title": "Positron Today",
         },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(120_000),
+        signal: AbortSignal.timeout(180_000),
       });
 
       if (!res.ok) {
         const text = await res.text();
-        throw new Error(`OpenRouter error ${res.status}: ${text.slice(0, 200)}`);
+        // 404 here usually means the host settings filtered out every host
+        // that serves this model (e.g. it is only offered at 4-bit).
+        const hint = res.status === 404 && this.providerPrefs
+          ? " — no host matches the OpenRouter host settings in Settings"
+          : "";
+        throw new Error(`OpenRouter error ${res.status}: ${text.slice(0, 200)}${hint}`);
       }
 
       const data = await res.json();
@@ -493,11 +648,11 @@ class OpenRouterProvider implements LLMProvider {
       if (data.error) {
         throw new Error(`OpenRouter ${this.model} upstream error: ${JSON.stringify(data.error).slice(0, 200)}`);
       }
-      const content = (data.choices?.[0]?.message?.content ?? "").trim();
+      const content = stripReasoning(data.choices?.[0]?.message?.content ?? "");
       const finish = data.choices?.[0]?.finish_reason ?? "unknown";
       if (!content) {
         throw new Error(
-          `OpenRouter ${this.model} returned no text (finish_reason: ${finish}) — ` +
+          `OpenRouter ${this.model} returned no text (finish_reason: ${finish}${data.provider ? `, host: ${data.provider}` : ""}) — ` +
           `the answer was likely crowded out by reasoning tokens.`,
         );
       }
@@ -684,7 +839,11 @@ function buildProvider(settings: LLMSettings, task: LLMTask): LLMProvider {
     const model = !rawModel || !isOpenRouterModelName(rawModel)
       ? OPENROUTER_DEFAULT_MODELS[task]
       : rawModel;
-    return new OpenRouterProvider(model);
+    return new OpenRouterProvider(
+      model,
+      OPENROUTER_TASK_EFFORT[task],
+      parseProviderPrefs(settings.openrouter_provider_prefs),
+    );
   }
 
   if (provider === "openai") {

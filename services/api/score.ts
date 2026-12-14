@@ -11,6 +11,12 @@ import * as cheerio from "cheerio";
  *                   "anthropic/claude-haiku-4.5" on OpenRouter.
  *
  * Anthropic needs ANTHROPIC_API_KEY, OpenRouter needs OPENROUTER_API_KEY.
+ * OPENROUTER_BASE_URL switches to https://eu.openrouter.ai/api/v1 for EU
+ * in-region routing (OpenRouter Business plan).
+ *
+ * Open-weight models through OpenRouter reason by default, some at their
+ * deepest level, so non-Claude models are asked for "low" effort, and any
+ * inline <think>…</think> text is removed before the JSON is read.
  */
 const SCORE_PROVIDER =
   process.env.SCORE_PROVIDER === "openrouter" ? "openrouter" : "anthropic";
@@ -26,7 +32,8 @@ async function complete(prompt: string, maxTokens: number): Promise<string> {
   if (SCORE_PROVIDER === "openrouter") {
     const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) throw new Error("OPENROUTER_API_KEY is not set");
-    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const base = (process.env.OPENROUTER_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "");
+    const r = await fetch(`${base}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -37,8 +44,11 @@ async function complete(prompt: string, maxTokens: number): Promise<string> {
       body: JSON.stringify({
         model: SCORE_MODEL,
         // Headroom for models that reason before answering.
-        max_tokens: maxTokens + 2048,
+        max_tokens: maxTokens + 4096,
         messages: [{ role: "user", content: prompt }],
+        ...(SCORE_MODEL.startsWith("anthropic/")
+          ? {}
+          : { reasoning: { effort: "low", exclude: true } }),
       }),
       signal: AbortSignal.timeout(60_000),
     });
@@ -49,7 +59,11 @@ async function complete(prompt: string, maxTokens: number): Promise<string> {
     if (data.error) {
       throw new Error(`OpenRouter upstream error: ${JSON.stringify(data.error).slice(0, 200)}`);
     }
-    return (data.choices?.[0]?.message?.content ?? "").trim();
+    const content: string = data.choices?.[0]?.message?.content ?? "";
+    // Some hosts return open-weight reasoning inline; the headline JSON
+    // array regex would otherwise match brackets inside it.
+    const close = content.toLowerCase().lastIndexOf("</think>");
+    return (close >= 0 ? content.slice(close + "</think>".length) : content.replace(/<think>[\s\S]*$/i, "")).trim();
   }
 
   anthropicClient ??= new Anthropic();
