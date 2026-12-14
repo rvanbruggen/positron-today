@@ -57,6 +57,15 @@ interface LLMSettings {
   editorial_audio_enabled: string;
 }
 
+/** Every task that calls a model, in the order shown under Model choices. */
+type ModelSlotKey = "filter" | "summarise" | "fold" | "neverskip";
+const MODEL_SLOTS: { key: ModelSlotKey; label: string }[] = [
+  { key: "filter",    label: "Positivity filter" },
+  { key: "summarise", label: "Summarisation & translation" },
+  { key: "fold",      label: "Story folding" },
+  { key: "neverskip", label: "Necessary Negativity" },
+];
+
 const ANTHROPIC_MODELS = [
   // Prices per 1M tokens (input/output), Anthropic list prices, 13 December 2026.
   { value: "claude-haiku-5-5",          label: "Claude Haiku 5.5 — fast & cheapest ($0.10/$0.50)" },
@@ -187,6 +196,9 @@ export default function SettingsPage() {
 
   // Auth state
   const [loggingOut,   setLoggingOut]   = useState(false);
+
+  // "How to choose" pop-up under Model choices
+  const [modelHelpOpen, setModelHelpOpen] = useState(false);
 
   useEffect(() => {
     // Necessary Negativity: has last week already been published?
@@ -546,259 +558,102 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-2xl font-bold text-amber-900 mb-1">LLM Settings</h1>
-      <p className="text-amber-700 text-sm mb-8">
-        Choose which AI provider and model to use for each task. Changes take effect immediately — no restart needed.
-      </p>
+      <h1 className="text-2xl font-bold text-amber-900 mb-8">Settings</h1>
 
-      {/* ── Positivity filter ── */}
-      <Section title="Positivity filter" subtitle="Runs on every fetched article headline. High volume — a fast/cheap model is ideal.">
-        <ProviderRow
-          provider={settings.filter_provider}
-          model={settings.filter_model}
-          ollamaModels={ollamaModels}
-          geminiModels={geminiModels}
-          openaiModels={openaiModels}
-          openrouterModels={openrouterModels}
-          onProviderChange={v => patch("filter_provider", v)}
-          onModelChange={v => patch("filter_model", v)}
-        />
+      {/* ── Model choices ──
+          Every task that calls a model is picked here, next to the provider
+          connections that feed the dropdowns. The reasoning behind each choice
+          lives in the "How to choose" pop-up, not on the page. */}
+      <div className="mb-10">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <h2 className="text-base font-semibold text-amber-900">🧠 Model choices</h2>
+          <button
+            type="button"
+            onClick={() => setModelHelpOpen(true)}
+            className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+          >
+            ⓘ How to choose
+          </button>
+        </div>
 
-        {/* Filter instructions */}
-        <div className="mt-5 pt-4 border-t border-yellow-100">
-          <div className="flex items-center justify-between mb-1">
-            <label className="block text-xs font-medium text-amber-700">
-              Filter instructions
-              {filterHasOverride ? " — custom" : " — default"}
-            </label>
-            {filterHasOverride && (
-              <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-medium">
-                customised
-              </span>
-            )}
+        <div className="bg-white border border-yellow-200 rounded-xl divide-y divide-yellow-100">
+          {MODEL_SLOTS.map(slot => (
+            <div key={slot.key} className="p-5">
+              <div className="flex items-baseline justify-between gap-3 mb-2">
+                <p className="text-sm font-semibold text-amber-900">{slot.label}</p>
+                {slot.key === "fold" && settings.fold_enabled !== "true" && (
+                  <span className="text-xs text-amber-400">folding is off</span>
+                )}
+                {slot.key === "neverskip" && !settings.neverskip_run_time && (
+                  <span className="text-xs text-amber-400">weekly run is off</span>
+                )}
+              </div>
+              <ProviderRow
+                provider={settings[`${slot.key}_provider` as const]}
+                model={settings[`${slot.key}_model` as const]}
+                ollamaModels={ollamaModels}
+                geminiModels={geminiModels}
+                openaiModels={openaiModels}
+                openrouterModels={openrouterModels}
+                onProviderChange={v => patch(`${slot.key}_provider` as const, v)}
+                onModelChange={v => patch(`${slot.key}_model` as const, v)}
+              />
+            </div>
+          ))}
+
+          {/* Provider connections */}
+          <div className="p-5 bg-amber-50/40">
+            <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-3">Provider connections</p>
+            <div className="space-y-3">
+              <ConnectionRow name="Gemini" envVar="GEMINI_API_KEY" ok={geminiOk} checking={checkingGemini} error={geminiError} onTest={() => checkGemini()} />
+              <ConnectionRow name="OpenAI" envVar="OPENAI_API_KEY" ok={openaiOk} checking={checkingOpenai} error={openaiError} onTest={() => checkOpenai()} />
+              <ConnectionRow
+                name="OpenRouter"
+                envVar="OPENROUTER_API_KEY"
+                ok={openrouterOk}
+                checking={checkingOpenrouter}
+                error={openrouterError}
+                onTest={() => checkOpenrouter()}
+                detail={openrouterOk ? (
+                  <>
+                    {openrouterModels.length} text models
+                    {openrouterUsage?.usage != null && <> · spent ${openrouterUsage.usage.toFixed(2)}</>}
+                    {openrouterUsage?.limit_remaining != null && <> · ${openrouterUsage.limit_remaining.toFixed(2)} left</>}
+                  </>
+                ) : null}
+              />
+              <ConnectionRow
+                name="Ollama"
+                ok={ollamaOk}
+                checking={checking}
+                error={ollamaError}
+                onTest={() => checkOllama(settings.ollama_base_url)}
+                detail={ollamaModels.length > 0 ? <>{ollamaModels.length} pulled models</> : null}
+                input={
+                  <input
+                    className="border border-yellow-200 rounded-lg px-2 py-1 text-xs flex-1 min-w-[180px] bg-white focus:outline-none focus:border-yellow-400 font-mono"
+                    value={settings.ollama_base_url}
+                    onChange={e => patch("ollama_base_url", e.target.value)}
+                    placeholder="http://localhost:11434"
+                  />
+                }
+              />
+              {ollamaOk === false && (
+                <p className="text-xs text-red-600">
+                  Ollama is not running — start it with <code className="font-mono bg-red-100 px-1 rounded">ollama serve</code>.
+                </p>
+              )}
+            </div>
           </div>
-          <textarea
-            rows={10}
-            readOnly={!filterHasOverride}
-            value={filterInstructionsPreview}
-            onChange={e => patch("filter_prompt_override", e.target.value)}
-            className={`w-full border rounded-lg px-3 py-2 text-xs font-mono leading-relaxed focus:outline-none resize-y transition-colors ${
-              filterHasOverride
-                ? "border-orange-300 bg-white focus:border-orange-400"
-                : "border-yellow-200 bg-amber-50 text-amber-700 cursor-default"
-            }`}
-          />
-          <div className="flex gap-2 mt-2">
-            {!filterHasOverride ? (
-              <button
-                onClick={() => patch("filter_prompt_override", DEFAULT_FILTER_INSTRUCTIONS)}
-                className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
-              >
-                Customise instructions
-              </button>
-            ) : (
-              <button
-                onClick={() => patch("filter_prompt_override", "")}
-                className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
-              >
-                Reset to default
-              </button>
-            )}
-          </div>
-          <div className="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-100">
+
+          <div className="p-5 flex items-center gap-4">
             <button onClick={save} disabled={saving} className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-              {saving ? "Saving…" : "Save"}
+              {saving ? "Saving…" : "Save model choices"}
             </button>
             {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
           </div>
         </div>
-      </Section>
-
-      {/* ── Summarisation ── */}
-      <Section title="Summarisation & translation" subtitle="Runs once per article you manually review. Lower volume — quality matters more than speed.">
-        <ProviderRow
-          provider={settings.summarise_provider}
-          model={settings.summarise_model}
-          ollamaModels={ollamaModels}
-          geminiModels={geminiModels}
-          openaiModels={openaiModels}
-          openrouterModels={openrouterModels}
-          onProviderChange={v => patch("summarise_provider", v)}
-          onModelChange={v => patch("summarise_model", v)}
-        />
-
-        {/* Summarise style textarea */}
-        <div className="mt-5 pt-4 border-t border-yellow-100">
-          <label className="block text-xs font-medium text-amber-700 mb-1">
-            Voice &amp; style
-            {summariseHasOverride
-              ? " — custom (editing enabled)"
-              : " — default (read-only)"}
-          </label>
-          <textarea
-            rows={10}
-            readOnly={!summariseHasOverride}
-            value={summariseStylePreview}
-            onChange={e => patch("summarise_style_override", e.target.value)}
-            className={`w-full border rounded-lg px-3 py-2 text-xs font-mono leading-relaxed focus:outline-none resize-y transition-colors ${
-              summariseHasOverride
-                ? "border-orange-300 bg-white focus:border-orange-400"
-                : "border-yellow-200 bg-amber-50 text-amber-700 cursor-default"
-            }`}
-          />
-          <div className="flex gap-2 mt-2">
-            {!summariseHasOverride ? (
-              <button
-                onClick={() => patch("summarise_style_override", DEFAULT_SUMMARISE_STYLE)}
-                className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
-              >
-                ✎ Customise style
-              </button>
-            ) : (
-              <button
-                onClick={() => patch("summarise_style_override", "")}
-                className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
-              >
-                ↩ Reset to default
-              </button>
-            )}
-          </div>
-          <div className="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-100">
-            <button onClick={save} disabled={saving} className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-              {saving ? "Saving…" : "Save"}
-            </button>
-            {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
-          </div>
-        </div>
-      </Section>
-
-      {/* ── Gemini connection ── */}
-      <Section title="Gemini connection" subtitle="Only needed if you are using Google Gemini for any task above.">
-        <div className="flex gap-3 items-center mb-3 flex-wrap">
-          <p className="text-sm text-amber-700 flex-1 min-w-[220px]">
-            Key read from <code className="font-mono text-xs bg-amber-50 border border-yellow-200 px-1 rounded">GEMINI_API_KEY</code>.
-            Changing it needs an admin server restart.
-          </p>
-          <button
-            onClick={() => checkGemini()}
-            disabled={checkingGemini}
-            className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
-          >
-            {checkingGemini ? "Checking…" : "Test connection"}
-          </button>
-          <Badge ok={geminiOk} />
-        </div>
-        {geminiError && (
-          <p className="text-xs text-red-500 mb-2">{geminiError}</p>
-        )}
-        {geminiModels.length > 0 && (
-          <div className="bg-amber-50 border border-yellow-200 rounded-lg p-3">
-            <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">
-              Offered models ({geminiModels.length})
-            </p>
-            <div className="flex flex-wrap gap-2 mb-3">
-              {geminiModels.map(m => (
-                <span key={m} className="text-xs font-mono bg-white border border-yellow-200 text-amber-800 px-2 py-0.5 rounded">
-                  {m}
-                </span>
-              ))}
-            </div>
-            <p className="text-xs text-amber-600">
-              A shortlist, not everything Google offers — the rest are previews, legacy
-              models, or a worse deal than one of these. Cheapest first:
-              <span className="font-mono"> 3.1-flash-lite</span> for filtering and folding,
-              <span className="font-mono"> 3.8-flash</span> for summarisation,
-              <span className="font-mono"> pro-latest</span> for Necessary Negativity.
-              Also offered where the key lists them: <span className="font-mono">3.7-flash</span> and
-              the Gemini 4 line (<span className="font-mono">4-hydrogen</span>, <span className="font-mono">4-neon</span>,
-              <span className="font-mono"> 4-argon</span>, <span className="font-mono">4-carbon</span>).
-              Widen the list in <span className="font-mono">app/api/gemini-models/route.ts</span>.
-            </p>
-          </div>
-        )}
-      </Section>
-
-      {/* ── OpenAI connection ── */}
-      <Section title="OpenAI connection" subtitle="Only needed if you are using OpenAI for any task above.">
-        <div className="flex gap-3 items-center mb-3 flex-wrap">
-          <p className="text-sm text-amber-700 flex-1 min-w-[220px]">
-            Key read from <code className="font-mono text-xs bg-amber-50 border border-yellow-200 px-1 rounded">OPENAI_API_KEY</code>.
-            Changing it needs an admin server restart.
-          </p>
-          <button
-            onClick={() => checkOpenai()}
-            disabled={checkingOpenai}
-            className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
-          >
-            {checkingOpenai ? "Checking…" : "Test connection"}
-          </button>
-          <Badge ok={openaiOk} />
-        </div>
-        {openaiError && (
-          <p className="text-xs text-red-500 mb-2">{openaiError}</p>
-        )}
-        {openaiModels.length > 0 && (
-          <div className="bg-amber-50 border border-yellow-200 rounded-lg p-3">
-            <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">
-              Offered models ({openaiModels.length})
-            </p>
-            <div className="flex flex-wrap gap-2 mb-3">
-              {openaiModels.map(m => (
-                <span key={m} className="text-xs font-mono bg-white border border-yellow-200 text-amber-800 px-2 py-0.5 rounded">
-                  {m}
-                </span>
-              ))}
-            </div>
-            <p className="text-xs text-amber-600">
-              A shortlist, not everything OpenAI offers — the rest are older models or a worse
-              deal than one of these. Cheapest first:
-              <span className="font-mono"> 6-luna</span> for filtering and folding,
-              <span className="font-mono"> 6.1-sol</span> for summarisation,
-              <span className="font-mono"> 6-astra</span> as the flagship.
-              Newer options: <span className="font-mono">6.1-terra</span> (mid-range, half Sol&apos;s price),
-              <span className="font-mono"> 6.2-sol</span>, and <span className="font-mono">6.2-astra</span> /
-              <span className="font-mono"> 6.3-astra</span> (flagship, cheaper than 6-astra).
-              Widen the list in <span className="font-mono">app/api/openai-models/route.ts</span>.
-            </p>
-          </div>
-        )}
-      </Section>
-
-      {/* ── OpenRouter connection ── */}
-      <Section title="OpenRouter connection" subtitle="Only needed if you are using OpenRouter for any task above.">
-        <div className="flex gap-3 items-center mb-3 flex-wrap">
-          <p className="text-sm text-amber-700 flex-1 min-w-[220px]">
-            Key read from <code className="font-mono text-xs bg-amber-50 border border-yellow-200 px-1 rounded">OPENROUTER_API_KEY</code>.
-            Changing it needs an admin server restart.
-          </p>
-          <button
-            onClick={() => checkOpenrouter()}
-            disabled={checkingOpenrouter}
-            className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
-          >
-            {checkingOpenrouter ? "Checking…" : "Test connection"}
-          </button>
-          <Badge ok={openrouterOk} />
-        </div>
-        {openrouterError && (
-          <p className="text-xs text-red-500 mb-2">{openrouterError}</p>
-        )}
-        {openrouterOk && (
-          <div className="bg-amber-50 border border-yellow-200 rounded-lg p-3">
-            <p className="text-xs text-amber-700">
-              {openrouterModels.length} text models available.
-              {openrouterUsage?.usage != null && <> Spent so far on this key: ${openrouterUsage.usage.toFixed(2)}.</>}
-              {openrouterUsage?.limit_remaining != null && <> Remaining limit: ${openrouterUsage.limit_remaining.toFixed(2)}.</>}
-            </p>
-            <p className="text-xs text-amber-600 mt-2">
-              Model ids are <span className="font-mono">vendor/model</span>, e.g.
-              <span className="font-mono"> anthropic/claude-haiku-4.5</span> or
-              <span className="font-mono"> google/gemini-3.1-flash-lite</span>. Type in a model field above to search.
-              OpenRouter adds a fee on top of the vendor&apos;s price, so a vendor you call a lot is cheaper through its own provider.
-            </p>
-          </div>
-        )}
-      </Section>
+      </div>
 
       {/* One shared option list for every OpenRouter model field. */}
       <datalist id="openrouter-model-options">
@@ -807,55 +662,114 @@ export default function SettingsPage() {
         ))}
       </datalist>
 
-      {/* ── Ollama connection ── */}
-      <Section title="Ollama connection" subtitle="Only needed if you are using Ollama for either task above.">
-        <div className="flex gap-3 items-center mb-3 flex-wrap">
-          <input
-            className="border border-yellow-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[220px] focus:outline-none focus:border-yellow-400 font-mono"
-            value={settings.ollama_base_url}
-            onChange={e => patch("ollama_base_url", e.target.value)}
-            placeholder="http://localhost:11434"
+      {modelHelpOpen && (
+        <Modal title="How to choose models" onClose={() => setModelHelpOpen(false)}>
+          <ModelHelp
+            geminiModels={geminiModels}
+            openaiModels={openaiModels}
+            ollamaModels={ollamaModels}
           />
-          <button
-            onClick={() => checkOllama(settings.ollama_base_url)}
-            disabled={checking}
-            className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
-          >
-            {checking ? "Checking…" : "Test connection"}
-          </button>
-          <Badge ok={ollamaOk} />
-        </div>
-        {ollamaError && (
-          <p className="text-xs text-red-500 mb-2">{ollamaError}</p>
-        )}
-        {ollamaModels.length > 0 && (
-          <div className="bg-amber-50 border border-yellow-200 rounded-lg p-3">
-            <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">
-              Pulled models ({ollamaModels.length})
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {ollamaModels.map(m => (
-                <span key={m} className="text-xs font-mono bg-white border border-yellow-200 text-amber-800 px-2 py-0.5 rounded">
-                  {m}
+        </Modal>
+      )}
+
+      {/* ── Prompts ── */}
+      <div className="mb-8">
+        <h2 className="text-base font-semibold text-amber-900 mb-3">Prompts</h2>
+        <div className="bg-white border border-yellow-200 rounded-xl p-5 space-y-6">
+          {/* Filter instructions */}
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-medium text-amber-700">
+                Positivity filter instructions
+                {filterHasOverride ? " — custom" : " — default"}
+              </label>
+              {filterHasOverride && (
+                <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-medium">
+                  customised
                 </span>
-              ))}
+              )}
+            </div>
+            <textarea
+              rows={10}
+              readOnly={!filterHasOverride}
+              value={filterInstructionsPreview}
+              onChange={e => patch("filter_prompt_override", e.target.value)}
+              className={`w-full border rounded-lg px-3 py-2 text-xs font-mono leading-relaxed focus:outline-none resize-y transition-colors ${
+                filterHasOverride
+                  ? "border-orange-300 bg-white focus:border-orange-400"
+                  : "border-yellow-200 bg-amber-50 text-amber-700 cursor-default"
+              }`}
+            />
+            <div className="flex gap-2 mt-2">
+              {!filterHasOverride ? (
+                <button
+                  onClick={() => patch("filter_prompt_override", DEFAULT_FILTER_INSTRUCTIONS)}
+                  className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  Customise instructions
+                </button>
+              ) : (
+                <button
+                  onClick={() => patch("filter_prompt_override", "")}
+                  className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  Reset to default
+                </button>
+              )}
             </div>
           </div>
-        )}
-        {ollamaOk === false && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-3 mt-2 text-xs text-red-700">
-            <p className="font-semibold mb-1">Ollama is not running or not reachable.</p>
-            <p>Start it with: <code className="font-mono bg-red-100 px-1 rounded">ollama serve</code></p>
-            <p className="mt-1">Pull a model with: <code className="font-mono bg-red-100 px-1 rounded">ollama pull llama3.2:3b</code></p>
+
+          {/* Summarise style */}
+          <div className="pt-5 border-t border-yellow-100">
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-medium text-amber-700">
+                Summarisation voice &amp; style
+                {summariseHasOverride ? " — custom" : " — default"}
+              </label>
+              {summariseHasOverride && (
+                <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-medium">
+                  customised
+                </span>
+              )}
+            </div>
+            <textarea
+              rows={10}
+              readOnly={!summariseHasOverride}
+              value={summariseStylePreview}
+              onChange={e => patch("summarise_style_override", e.target.value)}
+              className={`w-full border rounded-lg px-3 py-2 text-xs font-mono leading-relaxed focus:outline-none resize-y transition-colors ${
+                summariseHasOverride
+                  ? "border-orange-300 bg-white focus:border-orange-400"
+                  : "border-yellow-200 bg-amber-50 text-amber-700 cursor-default"
+              }`}
+            />
+            <div className="flex gap-2 mt-2">
+              {!summariseHasOverride ? (
+                <button
+                  onClick={() => patch("summarise_style_override", DEFAULT_SUMMARISE_STYLE)}
+                  className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  ✎ Customise style
+                </button>
+              ) : (
+                <button
+                  onClick={() => patch("summarise_style_override", "")}
+                  className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  ↩ Reset to default
+                </button>
+              )}
+            </div>
           </div>
-        )}
-        <div className="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-100">
-          <button onClick={save} disabled={saving} className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-            {saving ? "Saving…" : "Save"}
-          </button>
-          {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
+
+          <div className="flex items-center gap-4 pt-4 border-t border-yellow-100">
+            <button onClick={save} disabled={saving} className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
+              {saving ? "Saving…" : "Save"}
+            </button>
+            {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
+          </div>
         </div>
-      </Section>
+      </div>
 
       {/* ── Analytics ── */}
       <div className="mt-6 bg-white border border-yellow-200 rounded-xl p-5 flex items-center justify-between">
@@ -871,27 +785,6 @@ export default function SettingsPage() {
         >
           Open Umami dashboard ↗
         </a>
-      </div>
-
-      {/* ── Current config summary ── */}
-      <div className="mt-10 bg-white border border-yellow-200 rounded-xl p-5">
-        <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-3">Active configuration</p>
-        <table className="w-full text-sm">
-          <tbody>
-            <ConfigRow
-              label="Filter"
-              provider={settings.filter_provider}
-              model={settings.filter_model}
-              extra={filterHasOverride ? "custom prompt" : "default prompt"}
-            />
-            <ConfigRow
-              label="Summarise"
-              provider={settings.summarise_provider}
-              model={settings.summarise_model}
-              extra={summariseHasOverride ? "custom style" : "default style"}
-            />
-          </tbody>
-        </table>
       </div>
 
       {/* ── Positronitron ── */}
@@ -1047,7 +940,7 @@ export default function SettingsPage() {
             </details>
 
             <p className="text-[11px] text-amber-500 mt-2 leading-relaxed">
-              These are the prompts auto runs will use right now. Both manual and auto modes read the same values — edit them in the <span className="font-medium">Filtering</span> and <span className="font-medium">Summarisation &amp; translation</span> sections at the top of this page.
+              These are the prompts auto runs will use right now. Both manual and auto modes read the same values — edit them in the <span className="font-medium">Prompts</span> section near the top of this page.
             </p>
           </div>
 
@@ -1369,22 +1262,6 @@ export default function SettingsPage() {
             <span className="font-medium">Fold repeats of the same story into one card</span>
           </label>
 
-          <ProviderRow
-            provider={settings.fold_provider}
-            model={settings.fold_model}
-            ollamaModels={ollamaModels}
-            geminiModels={geminiModels}
-            openaiModels={openaiModels}
-            openrouterModels={openrouterModels}
-            onProviderChange={v => patch("fold_provider", v)}
-            onModelChange={v => patch("fold_model", v)}
-          />
-          <p className="text-xs text-amber-600 -mt-2">
-            Sonnet 5 was checked against three weeks of real queue data: it found 92% of the repeats
-            Opus 5 found, with 96% precision, at about $0.035 per run. When unsure it leaves articles
-            apart — a missed match costs one extra card, a wrong one would hide a story.
-          </p>
-
           <div className="pt-4 border-t border-yellow-100 flex items-center gap-2 flex-wrap">
             <label htmlFor="fold-window" className="text-xs text-amber-700 font-medium">Match against stories from the last</label>
             <input
@@ -1413,26 +1290,8 @@ export default function SettingsPage() {
           then written up in English, Dutch and French. Six model calls per week.
         </p>
         <div className={`border rounded-xl p-5 space-y-5 transition-colors ${settings.neverskip_run_time ? "bg-teal-50 border-teal-300" : "bg-white border-yellow-200"}`}>
-
-          <ProviderRow
-            provider={settings.neverskip_provider}
-            model={settings.neverskip_model}
-            ollamaModels={ollamaModels}
-            geminiModels={geminiModels}
-            openaiModels={openaiModels}
-            openrouterModels={openrouterModels}
-            onProviderChange={v => patch("neverskip_provider", v)}
-            onModelChange={v => patch("neverskip_model", v)}
-          />
-          <p className="text-xs text-amber-600 -mt-2">
-            Picking the few stories that still matter out of ~500 weekly candidates is an open
-            judgement call, not a rule check, so this defaults to the strongest model. A cheaper one
-            measurably picks worse — in testing it passed over a proposed global AI moratorium in
-            favour of a single lawsuit. At six calls a week the cost is small; lower it here if that changes.
-          </p>
-
-          {/* Schedule */}
-          <div className="pt-4 border-t border-yellow-100">
+          {/* Schedule (the model is picked under Model choices) */}
+          <div>
             <label className="block text-xs text-amber-700 font-medium mb-1">Weekly schedule</label>
             <div className="flex gap-2 flex-wrap items-center">
               <select
@@ -1647,20 +1506,6 @@ export default function SettingsPage() {
 
 // ── Sub-components ──────────────────────────────────────────────────────────
 
-function Section({ title, subtitle, children }: {
-  title: string; subtitle: string; children: React.ReactNode;
-}) {
-  return (
-    <div className="mb-8">
-      <h2 className="text-base font-semibold text-amber-900 mb-0.5">{title}</h2>
-      <p className="text-xs text-amber-600 mb-3">{subtitle}</p>
-      <div className="bg-white border border-yellow-200 rounded-xl p-5">
-        {children}
-      </div>
-    </div>
-  );
-}
-
 function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels, openrouterModels, onProviderChange, onModelChange }: {
   provider: Provider;
   model: string;
@@ -1802,29 +1647,171 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
   );
 }
 
-function ConfigRow({ label, provider, model, extra }: {
-  label: string; provider: string; model: string; extra?: string;
+function ConnectionRow({ name, envVar, ok, checking, error, onTest, detail, input }: {
+  name: string;
+  envVar?: string;
+  ok: boolean | null;
+  checking: boolean;
+  error: string | null;
+  onTest: () => void;
+  detail?: React.ReactNode;
+  input?: React.ReactNode;
 }) {
   return (
-    <tr className="border-b border-yellow-50 last:border-0">
-      <td className="py-1.5 pr-4 text-amber-600 font-medium w-24">{label}</td>
-      <td className="py-1.5 pr-4">
-        <span className={`text-xs px-2 py-0.5 rounded font-medium ${
-          provider === "ollama"
-            ? "bg-green-100 text-green-700"
-            : provider === "openai"
-              ? "bg-purple-100 text-purple-700"
-              : provider === "gemini"
-                ? "bg-indigo-100 text-indigo-700"
-                : provider === "openrouter"
-                  ? "bg-orange-100 text-orange-700"
-                  : "bg-blue-100 text-blue-700"
-        }`}>
-          {provider === "ollama" ? "Ollama (local)" : provider === "openai" ? "OpenAI" : provider === "gemini" ? "Gemini" : provider === "openrouter" ? "OpenRouter" : "Anthropic"}
-        </span>
-      </td>
-      <td className="py-1.5 pr-4 font-mono text-xs text-amber-800">{model}</td>
-      {extra && <td className="py-1.5 text-xs text-amber-500 italic">{extra}</td>}
-    </tr>
+    <div>
+      <div className="flex items-center gap-3 flex-wrap">
+        <span className="text-sm font-medium text-amber-900 w-24">{name}</span>
+        {input ?? (
+          <code className="font-mono text-xs text-amber-600 flex-1 min-w-[180px]">{envVar}</code>
+        )}
+        <button
+          onClick={onTest}
+          disabled={checking}
+          className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+        >
+          {checking ? "Checking…" : "Test"}
+        </button>
+        <span className="w-24"><Badge ok={ok} /></span>
+      </div>
+      {detail && <p className="text-xs text-amber-500 mt-1 ml-[108px]">{detail}</p>}
+      {error && <p className="text-xs text-red-500 mt-1 ml-[108px]">{error}</p>}
+    </div>
+  );
+}
+
+function Modal({ title, onClose, children }: {
+  title: string; onClose: () => void; children: React.ReactNode;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[85vh] flex flex-col"
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between px-6 py-4 border-b border-yellow-200">
+          <h2 className="text-lg font-semibold text-amber-900">{title}</h2>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="text-amber-500 hover:text-amber-800 text-xl leading-none px-2"
+          >✕</button>
+        </div>
+        <div className="overflow-y-auto px-6 py-5">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function HelpHeading({ children }: { children: React.ReactNode }) {
+  return <h3 className="text-xs font-semibold text-amber-700 uppercase tracking-wide mt-6 mb-2 first:mt-0">{children}</h3>;
+}
+
+function HelpItem({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="mb-3">
+      <p className="text-sm font-semibold text-amber-900">{title}</p>
+      <div className="text-sm text-amber-700 leading-relaxed">{children}</div>
+    </div>
+  );
+}
+
+function ModelChips({ models }: { models: string[] }) {
+  if (models.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5 mt-1.5">
+      {models.map(m => (
+        <span key={m} className="text-xs font-mono bg-amber-50 border border-yellow-200 text-amber-800 px-2 py-0.5 rounded">{m}</span>
+      ))}
+    </div>
+  );
+}
+
+/** Everything that explains the model choices; shown in the "How to choose" pop-up. */
+function ModelHelp({ geminiModels, openaiModels, ollamaModels }: {
+  geminiModels: string[]; openaiModels: string[]; ollamaModels: string[];
+}) {
+  const mono = "font-mono text-[13px]";
+  return (
+    <div>
+      <HelpHeading>How it works</HelpHeading>
+      <p className="text-sm text-amber-700 leading-relaxed mb-2">
+        Each task picks its own provider and model. Changes take effect as soon as you save — no
+        restart needed. API keys are read from environment variables; changing a key does need an
+        admin server restart. You only need a working connection for the providers you actually use.
+      </p>
+
+      <HelpHeading>Tasks</HelpHeading>
+      <HelpItem title="Positivity filter">
+        Runs on every fetched article headline. High volume — a fast, cheap model is ideal.
+      </HelpItem>
+      <HelpItem title="Summarisation & translation">
+        Runs once per article you review. Lower volume — quality matters more than speed.
+      </HelpItem>
+      <HelpItem title="Story folding">
+        One short model call per pipeline run, matching new articles to stories already in the queue.
+        Sonnet 5 was checked against three weeks of real queue data: it found 92% of the repeats
+        Opus 5 found, with 96% precision, at about $0.035 per run. When unsure it leaves articles
+        apart — a missed match costs one extra card, a wrong one would hide a story.
+      </HelpItem>
+      <HelpItem title="Necessary Negativity">
+        Picking the few stories that still matter out of ~500 weekly candidates is an open
+        judgement call, not a rule check, so this defaults to the strongest model. A cheaper one
+        measurably picks worse — in testing it passed over a proposed global AI moratorium in
+        favour of a single lawsuit. At six calls a week the cost is small; lower it if that changes.
+      </HelpItem>
+
+      <HelpHeading>Providers</HelpHeading>
+      <HelpItem title="Anthropic">
+        Prices in the dropdown are per 1M tokens (input/output), Anthropic list prices of
+        13 December 2026.
+      </HelpItem>
+      <HelpItem title="OpenAI">
+        Key read from <code className={mono}>OPENAI_API_KEY</code>. The list is a shortlist, not
+        everything OpenAI offers — the rest are older models or a worse deal than one of these.
+        Cheapest first: <span className={mono}>6-luna</span> for filtering and folding,{" "}
+        <span className={mono}>6.1-sol</span> for summarisation, <span className={mono}>6-astra</span> as
+        the flagship. Newer options: <span className={mono}>6.1-terra</span> (mid-range, half Sol&apos;s
+        price), <span className={mono}>6.2-sol</span>, and <span className={mono}>6.2-astra</span> /{" "}
+        <span className={mono}>6.3-astra</span> (flagship, cheaper than 6-astra). Widen the list in{" "}
+        <span className={mono}>app/api/openai-models/route.ts</span>.
+        <ModelChips models={openaiModels} />
+      </HelpItem>
+      <HelpItem title="Google Gemini">
+        Key read from <code className={mono}>GEMINI_API_KEY</code>. A shortlist, not everything
+        Google offers — the rest are previews, legacy models, or a worse deal than one of these.
+        Cheapest first: <span className={mono}>3.1-flash-lite</span> for filtering and folding,{" "}
+        <span className={mono}>3.8-flash</span> for summarisation, <span className={mono}>pro-latest</span> for
+        Necessary Negativity. Also offered where the key lists them: <span className={mono}>3.7-flash</span> and
+        the Gemini 4 line (<span className={mono}>4-hydrogen</span>, <span className={mono}>4-neon</span>,{" "}
+        <span className={mono}>4-argon</span>, <span className={mono}>4-carbon</span>). Widen the list in{" "}
+        <span className={mono}>app/api/gemini-models/route.ts</span>.
+        <ModelChips models={geminiModels} />
+      </HelpItem>
+      <HelpItem title="OpenRouter">
+        Key read from <code className={mono}>OPENROUTER_API_KEY</code>. Model ids are{" "}
+        <span className={mono}>vendor/model</span>, e.g. <span className={mono}>anthropic/claude-haiku-4.5</span> or{" "}
+        <span className={mono}>google/gemini-3.1-flash-lite</span>; type in a model field to search.
+        OpenRouter adds a fee on top of the vendor&apos;s price, so a vendor you call a lot is cheaper
+        through its own provider.
+      </HelpItem>
+      <HelpItem title="Ollama (local)">
+        Runs models on your own machine at the base URL you set. Start it with{" "}
+        <code className={mono}>ollama serve</code> and pull a model with{" "}
+        <code className={mono}>ollama pull llama3.2:3b</code>, then press Test to fill the model list.
+        <ModelChips models={ollamaModels} />
+      </HelpItem>
+    </div>
   );
 }
