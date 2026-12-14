@@ -1,6 +1,6 @@
 import db from "./db";
 
-export type LLMProvider = "anthropic" | "ollama" | "openai" | "gemini";
+export type LLMProvider = "anthropic" | "ollama" | "openai" | "gemini" | "openrouter";
 
 /**
  * Positronitron automation mode.

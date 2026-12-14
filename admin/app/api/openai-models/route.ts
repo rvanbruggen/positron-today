@@ -24,22 +24,32 @@ const NON_TEXT_MARKERS = [
  * the list is a menu of things that cost money per call and most entries are
  * older or a worse deal than one already here.
  *
- * Prices are per 1M tokens, standard tier, checked 1 October 2026. OpenAI
- * names its tiers Luna (budget), Sol (balanced), Terra and Astra (flagship).
+ * Prices are per 1M tokens, standard tier. OpenAI names its tiers Luna
+ * (budget), Terra (mid-range), Sol (balanced) and Astra (flagship). Checked
+ * 1 October 2026; the newer entries checked 13 December 2026 against
+ * OpenRouter's list, which passes OpenAI's prices through.
  *
- *   gpt-6-luna   $0.10/$0.50  cheapest — filtering, story folding.
- *                             Undercuts gpt-4.1-mini ($0.40/$1.60).
- *   gpt-6.1-sol  $2.00/$10    balanced — summarisation
- *   gpt-6-astra  $10/$50      flagship — Necessary Negativity, if ever needed
+ *   gpt-6-luna     $0.10/$0.50  cheapest — filtering, story folding.
+ *                               Undercuts gpt-4.1-mini ($0.40/$1.60).
+ *   gpt-6.1-terra  $1.00/$5.00  mid-range, half the price of Sol
+ *   gpt-6.1-sol    $2.00/$10    balanced — summarisation
+ *   gpt-6.2-sol    $2.00/$10    newer Sol, same price
+ *   gpt-6-astra    $10/$50      flagship
+ *   gpt-6.2-astra  $8/$40       newer flagship, cheaper than gpt-6-astra
+ *   gpt-6.3-astra  $8/$40       newest flagship (11 December 2026)
  *
  * The 5.6 line is withheld: each tier there costs more than its 6.x
- * equivalent (gpt-5.6-luna is $0.20/$1.20).
+ * equivalent (gpt-5.6-luna is $0.20/$1.20). So are the "-pro" variants.
  *
  * To offer a different model, add its id here.
  */
 const OPENAI_SHORTLIST = [
   "gpt-6-luna",
+  "gpt-6.1-terra",
   "gpt-6.1-sol",
+  "gpt-6.2-sol",
+  "gpt-6.2-astra",
+  "gpt-6.3-astra",
   "gpt-6-astra",
 ];
 

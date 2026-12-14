@@ -2,7 +2,7 @@
 
 > A positive-news aggregator that uses AI to filter, summarise, and publish only uplifting stories — while openly logging the negative articles it skips, and surfacing the consequential few that shouldn't be lost in the pile.
 
-**Version:** 4.14.0 · **Live site:** [positron.today](https://positron.today)
+**Version:** 4.15.0 · **Live site:** [positron.today](https://positron.today)
 
 ---
 
@@ -57,20 +57,22 @@ A positron is the antimatter counterpart of an electron — positively charged, 
 
 ## AI Providers
 
-Each task in the pipeline can independently use **Anthropic**, **OpenAI**, **Google Gemini**, or **Ollama**. You configure this at runtime in **Admin → Settings** — no code changes or restarts needed.
+Each task in the pipeline can independently use **Anthropic**, **OpenAI**, **Google Gemini**, **OpenRouter**, or **Ollama**. You configure this at runtime in **Admin → Settings** — no code changes or restarts needed.
 
 | Task | Recommended local model | Recommended cloud model |
 |------|------------------------|------------------------|
-| Positivity filter | `llama3.2:3b` (fast, ~2 GB) | Claude Haiku 4.5 / GPT-4o mini |
-| Summarisation | `gemma3:27b` (best quality, ~17 GB) | Claude Sonnet 4.6 / GPT-4o |
+| Positivity filter | `llama3.2:3b` (fast, ~2 GB) | Claude Haiku 4.5 / GPT-6 Luna |
+| Summarisation | `gemma3:27b` (best quality, ~17 GB) | Claude Sonnet 5 / GPT-6.1 Sol |
 
 **Ollama** is the free, local option — models run entirely on your machine using Apple Metal on M-series Macs. No API key needed, no per-call cost. Highly recommended for the filter task which runs on every fetched article.
 
-**Anthropic** is the cloud option — highest quality, especially for multilingual summarisation. Requires an `ANTHROPIC_API_KEY` and has per-token costs.
+**Anthropic** is the cloud option — highest quality, especially for multilingual summarisation. Requires an `ANTHROPIC_API_KEY` and has per-token costs. The dropdown offers Haiku 5.5 and 4.5, Sonnet 5.5 and 5, Opus 5.5 and 5, and Fable 5.2, with list prices. The defaults stay on Haiku 4.5, Sonnet 5 and Opus 5 until the newer models have been checked against the decision log.
 
-**OpenAI** (ChatGPT) is the second cloud option — comparable quality to Anthropic, with a different model family (GPT-4o, GPT-4o mini, o3, o3-mini). Requires an `OPENAI_API_KEY` and has per-token costs.
+**OpenAI** (ChatGPT) is the second cloud option — comparable quality to Anthropic, with a different model family. Its dropdown is a live shortlist — `gpt-6-luna`, `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.3-astra` and `gpt-6-astra` — intersected with what the key lists; extend `OPENAI_SHORTLIST` in `admin/app/api/openai-models/route.ts` to offer more. Requires an `OPENAI_API_KEY` and has per-token costs.
 
-**Google Gemini** is the third cloud option, reached through Google's OpenAI-compatible endpoint. Requires a `GEMINI_API_KEY` and has per-token costs. Its model dropdown offers a deliberate shortlist — `gemini-3.1-flash-lite` (cheapest, for filtering and story folding), `gemini-3.5-flash-lite`, `gemini-3.8-flash` (summarisation) and the `gemini-pro-latest` alias (Necessary Negativity) — intersected with the models the configured key actually lists, so nothing is offered that cannot be selected. Google publishes around twenty text models; the rest are previews, legacy lines or a worse deal than one of these, and the numbering misleads (the 3.5 line is legacy, and `gemini-3.5-flash` costs twice `gemini-3.8-flash`). To offer more, extend `GEMINI_SHORTLIST` in `admin/app/api/gemini-models/route.ts`. Press **Test connection** in Settings to refresh the list. Gemini models always reason, and those thinking tokens are drawn from the same output budget as the answer, so each call asks for the lowest reasoning effort and adds headroom on top of the requested answer length.
+**Google Gemini** is the third cloud option, reached through Google's OpenAI-compatible endpoint. Requires a `GEMINI_API_KEY` and has per-token costs. Its model dropdown offers a deliberate shortlist — `gemini-3.1-flash-lite` (cheapest, for filtering and story folding), `gemini-3.5-flash-lite`, `gemini-3.7-flash`, `gemini-3.8-flash` (summarisation), the `gemini-pro-latest` alias (Necessary Negativity) and the Gemini 4 line (`gemini-4-hydrogen`, `-neon`, `-argon`, `-carbon`) — intersected with the models the configured key actually lists, so nothing is offered that cannot be selected. Google publishes around twenty text models; the rest are previews, legacy lines or a worse deal than one of these, and the numbering misleads (the 3.5 line is legacy, and `gemini-3.5-flash` costs twice `gemini-3.8-flash`). To offer more, extend `GEMINI_SHORTLIST` in `admin/app/api/gemini-models/route.ts`. Press **Test connection** in Settings to refresh the list. Gemini models always reason, and those thinking tokens are drawn from the same output budget as the answer, so each call asks for the lowest reasoning effort and adds headroom on top of the requested answer length.
+
+**OpenRouter** routes to several hundred models from every major vendor through one OpenAI-compatible endpoint and one `OPENROUTER_API_KEY`. Model ids are `vendor/model` (`anthropic/claude-haiku-4.5`, `google/gemini-3.1-flash-lite`, `openai/gpt-6-luna`, …). Settings loads the live list with prices per 1M tokens and offers it as a searchable field; **Test connection** also checks the key and shows what it has spent. A slot switched to OpenRouter without a model falls back to the same Claude models as the Anthropic defaults, so the filter keeps running on the model it was tuned against. The vendor quirks still apply when routed: temperature is sent only to models that accept it, reasoning effort is passed on only when a task asks for it (it would switch on paid extended thinking for Claude), and every call gets 2,048 tokens of headroom for reasoning, with empty or truncated verdicts raising instead of being read as rejections. OpenRouter charges a fee on top of the vendor price, so for a vendor you use heavily its own provider is cheaper.
 
 You can mix and match freely, e.g. Ollama for filtering (high volume, low cost) and Anthropic or OpenAI for summarisation (low volume, higher quality).
 
@@ -121,6 +123,9 @@ OPENAI_API_KEY=sk-...
 
 # Google Gemini — only required if you use Gemini as a provider in Settings
 GEMINI_API_KEY=...
+
+# OpenRouter — only required if you use OpenRouter as a provider in Settings
+OPENROUTER_API_KEY=sk-or-...
 
 # GitHub — required for publishing articles and the rejection log to the site repo
 GITHUB_TOKEN=ghp_...

@@ -4,7 +4,10 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { DEFAULT_FILTER_INSTRUCTIONS, DEFAULT_SUMMARISE_STYLE } from "@/lib/prompts";
 
-type Provider = "anthropic" | "ollama" | "openai" | "gemini";
+type Provider = "anthropic" | "ollama" | "openai" | "gemini" | "openrouter";
+
+/** One entry of /api/openrouter-models; prices are USD per 1M tokens. */
+type OpenRouterModelOption = { id: string; name: string; input: number | null; output: number | null };
 type PositronitronMode = "off" | "fetch" | "summarise" | "full";
 const POSITRONITRON_MODES: PositronitronMode[] = ["off", "fetch", "summarise", "full"];
 
@@ -55,9 +58,14 @@ interface LLMSettings {
 }
 
 const ANTHROPIC_MODELS = [
-  { value: "claude-haiku-4-5-20251001", label: "Claude Haiku 4.5 — fast & cheap" },
-  { value: "claude-sonnet-5",           label: "Claude Sonnet 5 — balanced" },
-  { value: "claude-opus-5",             label: "Claude Opus 5 — best quality" },
+  // Prices per 1M tokens (input/output), Anthropic list prices, 13 December 2026.
+  { value: "claude-haiku-5-5",          label: "Claude Haiku 5.5 — fast & cheapest ($0.10/$0.50)" },
+  { value: "claude-haiku-4-5-20251001", label: "Claude Haiku 4.5 — fast & cheap ($1/$5)" },
+  { value: "claude-sonnet-5-5",         label: "Claude Sonnet 5.5 — balanced ($2/$10)" },
+  { value: "claude-sonnet-5",           label: "Claude Sonnet 5 — balanced ($2/$10)" },
+  { value: "claude-opus-5-5",           label: "Claude Opus 5.5 — best quality ($4/$20)" },
+  { value: "claude-opus-5",             label: "Claude Opus 5 — best quality ($5/$25)" },
+  { value: "claude-fable-5-2",          label: "Claude Fable 5.2 — most capable ($8/$40)" },
 ];
 
 /**
@@ -81,8 +89,21 @@ const PROVIDER_LABELS: Record<Provider, string> = {
   anthropic: "Anthropic (cloud)",
   openai:    "OpenAI ChatGPT (cloud)",
   gemini:    "Google Gemini (cloud)",
+  openrouter: "OpenRouter (cloud, any vendor)",
   ollama:    "Ollama (local)",
 };
+
+/**
+ * Fallback for a slot switched to OpenRouter before the live model list has
+ * loaded — the same model as the Anthropic filter default, routed.
+ */
+const OPENROUTER_FALLBACK_MODEL = "anthropic/claude-haiku-4.5";
+
+function formatPrice(m: OpenRouterModelOption | undefined): string {
+  if (!m || m.input === null || m.output === null) return "";
+  if (m.input === 0 && m.output === 0) return "free";
+  return `$${m.input}/$${m.output} per 1M tokens`;
+}
 
 /**
  * Fallback for a slot switched to Gemini before the live model list has
@@ -115,6 +136,11 @@ export default function SettingsPage() {
   const [openaiOk, setOpenaiOk]         = useState<boolean | null>(null);
   const [openaiError, setOpenaiError]   = useState<string | null>(null);
   const [checkingOpenai, setCheckingOpenai] = useState(false);
+  const [openrouterModels, setOpenrouterModels] = useState<OpenRouterModelOption[]>([]);
+  const [openrouterOk, setOpenrouterOk]         = useState<boolean | null>(null);
+  const [openrouterError, setOpenrouterError]   = useState<string | null>(null);
+  const [openrouterUsage, setOpenrouterUsage]   = useState<{ usage: number | null; limit_remaining: number | null } | null>(null);
+  const [checkingOpenrouter, setCheckingOpenrouter] = useState(false);
 
   // Social accounts state
   type SocialAccount = { id: string; platform: string; username: string; profile_photo_url: string | null; status: string };
@@ -226,10 +252,16 @@ export default function SettingsPage() {
         if (data.summarise_provider === "ollama" && (isClaudeModel(data.summarise_model) || isOpenAIModel(data.summarise_model) || isGeminiModel(data.summarise_model))) {
           data.summarise_model = "";
         }
-        if (data.filter_provider === "openai" && (isClaudeModel(data.filter_model) || isGeminiModel(data.filter_model))) {
+        const isOpenRouterModel = (m: string) => !!m?.includes("/");
+        for (const slot of ["filter", "summarise", "neverskip", "fold"] as const) {
+          if (data[`${slot}_provider`] === "openrouter" && !isOpenRouterModel(data[`${slot}_model`])) {
+            data[`${slot}_model`] = OPENROUTER_FALLBACK_MODEL;
+          }
+        }
+        if (data.filter_provider === "openai" && (isClaudeModel(data.filter_model) || isGeminiModel(data.filter_model) || isOpenRouterModel(data.filter_model))) {
           data.filter_model = OPENAI_FALLBACK_MODEL;
         }
-        if (data.summarise_provider === "openai" && (isClaudeModel(data.summarise_model) || isGeminiModel(data.summarise_model))) {
+        if (data.summarise_provider === "openai" && (isClaudeModel(data.summarise_model) || isGeminiModel(data.summarise_model) || isOpenRouterModel(data.summarise_model))) {
           data.summarise_model = "gpt-6.1-sol";
         }
         if (data.filter_provider === "gemini" && !isGeminiModel(data.filter_model)) {
@@ -323,6 +355,26 @@ export default function SettingsPage() {
 
   // Same for OpenAI: load the live list on mount.
   useEffect(() => { checkOpenai(); }, [checkOpenai]);
+
+  const checkOpenrouter = useCallback(async () => {
+    setCheckingOpenrouter(true);
+    setOpenrouterOk(null);
+    setOpenrouterError(null);
+    const res = await fetch("/api/openrouter-models");
+    const data = await res.json();
+    setCheckingOpenrouter(false);
+    if (res.ok) {
+      setOpenrouterOk(true);
+      setOpenrouterModels(data.models ?? []);
+      setOpenrouterUsage({ usage: data.usage ?? null, limit_remaining: data.limit_remaining ?? null });
+    } else {
+      setOpenrouterOk(false);
+      setOpenrouterError(data.error ?? "Unknown error");
+    }
+  }, []);
+
+  // And OpenRouter.
+  useEffect(() => { checkOpenrouter(); }, [checkOpenrouter]);
 
   function toggleSocialAccount(id: string) {
     setEnabledIds((prev) => {
@@ -507,6 +559,7 @@ export default function SettingsPage() {
           ollamaModels={ollamaModels}
           geminiModels={geminiModels}
           openaiModels={openaiModels}
+          openrouterModels={openrouterModels}
           onProviderChange={v => patch("filter_provider", v)}
           onModelChange={v => patch("filter_model", v)}
         />
@@ -569,6 +622,7 @@ export default function SettingsPage() {
           ollamaModels={ollamaModels}
           geminiModels={geminiModels}
           openaiModels={openaiModels}
+          openrouterModels={openrouterModels}
           onProviderChange={v => patch("summarise_provider", v)}
           onModelChange={v => patch("summarise_model", v)}
         />
@@ -655,6 +709,9 @@ export default function SettingsPage() {
               <span className="font-mono"> 3.1-flash-lite</span> for filtering and folding,
               <span className="font-mono"> 3.8-flash</span> for summarisation,
               <span className="font-mono"> pro-latest</span> for Necessary Negativity.
+              Also offered where the key lists them: <span className="font-mono">3.7-flash</span> and
+              the Gemini 4 line (<span className="font-mono">4-hydrogen</span>, <span className="font-mono">4-neon</span>,
+              <span className="font-mono"> 4-argon</span>, <span className="font-mono">4-carbon</span>).
               Widen the list in <span className="font-mono">app/api/gemini-models/route.ts</span>.
             </p>
           </div>
@@ -698,11 +755,57 @@ export default function SettingsPage() {
               <span className="font-mono"> 6-luna</span> for filtering and folding,
               <span className="font-mono"> 6.1-sol</span> for summarisation,
               <span className="font-mono"> 6-astra</span> as the flagship.
+              Newer options: <span className="font-mono">6.1-terra</span> (mid-range, half Sol&apos;s price),
+              <span className="font-mono"> 6.2-sol</span>, and <span className="font-mono">6.2-astra</span> /
+              <span className="font-mono"> 6.3-astra</span> (flagship, cheaper than 6-astra).
               Widen the list in <span className="font-mono">app/api/openai-models/route.ts</span>.
             </p>
           </div>
         )}
       </Section>
+
+      {/* ── OpenRouter connection ── */}
+      <Section title="OpenRouter connection" subtitle="Only needed if you are using OpenRouter for any task above.">
+        <div className="flex gap-3 items-center mb-3 flex-wrap">
+          <p className="text-sm text-amber-700 flex-1 min-w-[220px]">
+            Key read from <code className="font-mono text-xs bg-amber-50 border border-yellow-200 px-1 rounded">OPENROUTER_API_KEY</code>.
+            Changing it needs an admin server restart.
+          </p>
+          <button
+            onClick={() => checkOpenrouter()}
+            disabled={checkingOpenrouter}
+            className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+          >
+            {checkingOpenrouter ? "Checking…" : "Test connection"}
+          </button>
+          <Badge ok={openrouterOk} />
+        </div>
+        {openrouterError && (
+          <p className="text-xs text-red-500 mb-2">{openrouterError}</p>
+        )}
+        {openrouterOk && (
+          <div className="bg-amber-50 border border-yellow-200 rounded-lg p-3">
+            <p className="text-xs text-amber-700">
+              {openrouterModels.length} text models available.
+              {openrouterUsage?.usage != null && <> Spent so far on this key: ${openrouterUsage.usage.toFixed(2)}.</>}
+              {openrouterUsage?.limit_remaining != null && <> Remaining limit: ${openrouterUsage.limit_remaining.toFixed(2)}.</>}
+            </p>
+            <p className="text-xs text-amber-600 mt-2">
+              Model ids are <span className="font-mono">vendor/model</span>, e.g.
+              <span className="font-mono"> anthropic/claude-haiku-4.5</span> or
+              <span className="font-mono"> google/gemini-3.1-flash-lite</span>. Type in a model field above to search.
+              OpenRouter adds a fee on top of the vendor&apos;s price, so a vendor you call a lot is cheaper through its own provider.
+            </p>
+          </div>
+        )}
+      </Section>
+
+      {/* One shared option list for every OpenRouter model field. */}
+      <datalist id="openrouter-model-options">
+        {openrouterModels.map(m => (
+          <option key={m.id} value={m.id}>{`${m.name}${formatPrice(m) ? ` — ${formatPrice(m)}` : ""}`}</option>
+        ))}
+      </datalist>
 
       {/* ── Ollama connection ── */}
       <Section title="Ollama connection" subtitle="Only needed if you are using Ollama for either task above.">
@@ -1272,6 +1375,7 @@ export default function SettingsPage() {
             ollamaModels={ollamaModels}
             geminiModels={geminiModels}
             openaiModels={openaiModels}
+            openrouterModels={openrouterModels}
             onProviderChange={v => patch("fold_provider", v)}
             onModelChange={v => patch("fold_model", v)}
           />
@@ -1316,6 +1420,7 @@ export default function SettingsPage() {
             ollamaModels={ollamaModels}
             geminiModels={geminiModels}
             openaiModels={openaiModels}
+            openrouterModels={openrouterModels}
             onProviderChange={v => patch("neverskip_provider", v)}
             onModelChange={v => patch("neverskip_model", v)}
           />
@@ -1556,12 +1661,13 @@ function Section({ title, subtitle, children }: {
   );
 }
 
-function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels, onProviderChange, onModelChange }: {
+function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels, openrouterModels, onProviderChange, onModelChange }: {
   provider: Provider;
   model: string;
   ollamaModels: string[];
   geminiModels: string[];
   openaiModels: string[];
+  openrouterModels: OpenRouterModelOption[];
   onProviderChange: (v: Provider) => void;
   onModelChange: (v: string) => void;
 }) {
@@ -1579,6 +1685,7 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
             if (p === "anthropic") onModelChange("claude-haiku-4-5-20251001");
             else if (p === "openai") onModelChange(openaiModels[0] ?? OPENAI_FALLBACK_MODEL);
             else if (p === "gemini") onModelChange(geminiModels[0] ?? GEMINI_FALLBACK_MODEL);
+            else if (p === "openrouter") onModelChange(OPENROUTER_FALLBACK_MODEL);
             else if (ollamaModels.length > 0) onModelChange(ollamaModels[0]);
             else onModelChange("");
           }}
@@ -1644,6 +1751,22 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
               onChange={e => onModelChange(e.target.value)}
             />
           )
+        ) : provider === "openrouter" ? (
+          <>
+            <input
+              className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:border-yellow-400"
+              list="openrouter-model-options"
+              placeholder="e.g. anthropic/claude-haiku-4.5"
+              value={model}
+              onChange={e => onModelChange(e.target.value.trim())}
+            />
+            {openrouterModels.length > 0 && (() => {
+              const match = openrouterModels.find(m => m.id === model);
+              return match
+                ? <p className="text-xs text-amber-500 mt-1">{match.name}{formatPrice(match) ? ` — ${formatPrice(match)}` : ""}</p>
+                : <p className="text-xs text-red-500 mt-1">Not in OpenRouter&apos;s model list.</p>;
+            })()}
+          </>
         ) : ollamaModels.length > 0 ? (
           <select
             className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
@@ -1668,6 +1791,9 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
         {provider === "openai" && openaiModels.length === 0 && (
           <p className="text-xs text-amber-500 mt-1">Test the OpenAI connection below to populate the model list.</p>
         )}
+        {provider === "openrouter" && openrouterModels.length === 0 && (
+          <p className="text-xs text-amber-500 mt-1">Test the OpenRouter connection below to load the model list.</p>
+        )}
         {provider === "gemini" && geminiModels.length === 0 && (
           <p className="text-xs text-amber-500 mt-1">Test the Gemini connection below to populate the model list.</p>
         )}
@@ -1690,9 +1816,11 @@ function ConfigRow({ label, provider, model, extra }: {
               ? "bg-purple-100 text-purple-700"
               : provider === "gemini"
                 ? "bg-indigo-100 text-indigo-700"
-                : "bg-blue-100 text-blue-700"
+                : provider === "openrouter"
+                  ? "bg-orange-100 text-orange-700"
+                  : "bg-blue-100 text-blue-700"
         }`}>
-          {provider === "ollama" ? "Ollama (local)" : provider === "openai" ? "OpenAI" : provider === "gemini" ? "Gemini" : "Anthropic"}
+          {provider === "ollama" ? "Ollama (local)" : provider === "openai" ? "OpenAI" : provider === "gemini" ? "Gemini" : provider === "openrouter" ? "OpenRouter" : "Anthropic"}
         </span>
       </td>
       <td className="py-1.5 pr-4 font-mono text-xs text-amber-800">{model}</td>

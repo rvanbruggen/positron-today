@@ -1,11 +1,12 @@
 /**
  * LLM provider abstraction.
  *
- * Four implementations:
- *   - AnthropicProvider  — calls the Anthropic API (current default)
- *   - OllamaProvider     — calls a local Ollama instance via its OpenAI-compatible API
- *   - OpenAIProvider     — calls the OpenAI ChatGPT API
- *   - GeminiProvider     — calls the Google Gemini API via its OpenAI-compatible endpoint
+ * Five implementations:
+ *   - AnthropicProvider   — calls the Anthropic API (current default)
+ *   - OllamaProvider      — calls a local Ollama instance via its OpenAI-compatible API
+ *   - OpenAIProvider      — calls the OpenAI ChatGPT API
+ *   - GeminiProvider      — calls the Google Gemini API via its OpenAI-compatible endpoint
+ *   - OpenRouterProvider  — calls any model OpenRouter routes to ("vendor/model" ids)
  *
  * Use getFilterProvider() / getSummariseProvider() to get the right provider
  * based on the current settings (read from DB at call time, so changes apply immediately).
@@ -32,7 +33,7 @@ export interface ClassifyResult {
 
 export interface LLMProvider {
   /** Which provider and model this instance calls — recorded in the decision log. */
-  readonly name: "anthropic" | "ollama" | "openai" | "gemini";
+  readonly name: "anthropic" | "ollama" | "openai" | "gemini" | "openrouter";
   readonly model: string;
 
   /** Binary classification — used for the positivity filter. */
@@ -67,12 +68,15 @@ const anthropic = new Anthropic();
  * it is valid rather than dropped everywhere.
  */
 function acceptsSampling(model: string): boolean {
-  return !/^claude-(fable-5|mythos-5|opus-(5|4-[678])|sonnet-(5|4-6))/.test(model);
+  return !/^claude-(fable-5|mythos-5|opus-(5|4-[678])|sonnet-(5|4-6)|haiku-5)/.test(model);
 }
 
-/** `output_config.effort` is accepted from Opus 4.5 / Sonnet 4.6 onward; Haiku 4.5 rejects it. */
+/**
+ * `output_config.effort` is accepted from Opus 4.5 / Sonnet 4.6 onward, and on
+ * Haiku 5.5; Haiku 4.5 rejects it.
+ */
 function acceptsEffort(model: string): boolean {
-  return /^claude-(fable-5|mythos-5|opus-(5|4-[5678])|sonnet-(5|4-6))/.test(model);
+  return /^claude-(fable-5|mythos-5|opus-(5|4-[5678])|sonnet-(5|4-6)|haiku-5)/.test(model);
 }
 
 /**
@@ -92,8 +96,12 @@ function textOf(message: { content: Array<{ type: string; text?: string }> }): s
 
 const ANTHROPIC_MODELS: Record<string, string> = {
   "claude-haiku-4-5-20251001": "claude-haiku-4-5-20251001",
+  "claude-haiku-5-5": "claude-haiku-5-5",
   "claude-sonnet-5": "claude-sonnet-5",
+  "claude-sonnet-5-5": "claude-sonnet-5-5",
   "claude-opus-5": "claude-opus-5",
+  "claude-opus-5-5": "claude-opus-5-5",
+  "claude-fable-5-2": "claude-fable-5-2",
 };
 
 class AnthropicProvider implements LLMProvider {
@@ -369,6 +377,136 @@ class GeminiProvider implements LLMProvider {
 }
 
 // ---------------------------------------------------------------------------
+// OpenRouter implementation (OpenAI-compatible /api/v1/chat/completions)
+// ---------------------------------------------------------------------------
+
+/**
+ * OpenRouter fronts every vendor behind one OpenAI-compatible endpoint, with
+ * model ids of the form "vendor/model" (anthropic/claude-sonnet-5,
+ * google/gemini-3.8-flash, openai/gpt-6-luna, …).
+ *
+ * The vendor quirks the native providers handle do not go away by routing:
+ *
+ *   - Claude 4.6+ and OpenAI GPT-5+/o-series reject a non-default
+ *     temperature, so it is sent only to models known to accept it.
+ *   - Reasoning tokens count against max_tokens here too, so every call adds
+ *     the same headroom as the Gemini provider, and an empty reply or a
+ *     classify verdict cut off at "length" fails loudly instead of being read
+ *     as a rejection.
+ *   - `effort` maps onto OpenRouter's unified `reasoning.effort`. It is sent
+ *     only when the caller asks for it, or for Gemini (which always reasons,
+ *     so it gets "low" like GeminiProvider): on Claude models OpenRouter turns
+ *     it into extended thinking, which would otherwise be off (and billed).
+ */
+const OPENROUTER_THINKING_HEADROOM = 2048;
+
+/** Whether a "vendor/model" id accepts a non-default temperature. */
+function openRouterAcceptsTemperature(model: string): boolean {
+  const [vendor, rest = ""] = model.split("/", 2);
+  const bare = rest.replace(/:.*$/, "");
+  if (vendor === "anthropic") {
+    // OpenRouter writes versions with dots (claude-opus-4.7); the Anthropic
+    // check expects the API's dashes (claude-opus-4-7).
+    return acceptsSampling(bare.replace(/\./g, "-"));
+  }
+  if (vendor === "openai") {
+    const gptMajor = /^gpt-(\d+)/i.exec(bare);
+    return !(/^o[1-9]/i.test(bare) || (gptMajor !== null && Number(gptMajor[1]) >= 5));
+  }
+  return true;
+}
+
+class OpenRouterProvider implements LLMProvider {
+  readonly name = "openrouter" as const;
+  private readonly endpoint = "https://openrouter.ai/api/v1/chat/completions";
+
+  constructor(readonly model: string) {}
+
+  async classify(prompt: string): Promise<ClassifyResult> {
+    const { text, finish } = await this.call(prompt, undefined, 600, 0);
+    // Same reasoning as GeminiProvider.classify: a truncated verdict would be
+    // parsed as a rejection, so fail and let withRetry / the attempts counter
+    // try again later.
+    if (finish === "length") {
+      throw new Error(
+        `OpenRouter ${this.model} truncated the verdict (finish_reason: length) — raise the token budget.`,
+      );
+    }
+    return parseClassifyResponse(text);
+  }
+
+  async generate(prompt: string, systemPrompt?: string, maxTokens = 1200, temperature = 0.3, options?: GenerateOptions): Promise<string> {
+    // Tolerant of "length", like GeminiProvider.generate: the batch
+    // classifier still uses every verdict completed before the cut.
+    const { text } = await this.call(prompt, systemPrompt, maxTokens, temperature, options?.effort);
+    return text;
+  }
+
+  private async call(
+    userPrompt: string,
+    systemPrompt: string | undefined,
+    maxTokens: number,
+    temperature: number,
+    effort?: GenerateOptions["effort"],
+  ): Promise<{ text: string; finish: string }> {
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) throw new Error("OPENROUTER_API_KEY is not set in .env.local");
+
+    const messages: { role: string; content: string }[] = [];
+    if (systemPrompt) messages.push({ role: "system", content: systemPrompt });
+    messages.push({ role: "user", content: userPrompt });
+
+    const body: Record<string, unknown> = {
+      model: this.model,
+      messages,
+      max_tokens: maxTokens + OPENROUTER_THINKING_HEADROOM,
+    };
+    if (openRouterAcceptsTemperature(this.model)) body.temperature = temperature;
+    // Gemini always reasons, so routed Gemini gets the same "low" floor as
+    // GeminiProvider; output pricing includes those thinking tokens.
+    const reasoningEffort = effort ?? (this.model.startsWith("google/gemini") ? "low" : undefined);
+    if (reasoningEffort) body.reasoning = { effort: reasoningEffort, exclude: true };
+
+    return withRetry(async () => {
+      const res = await fetch(this.endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`,
+          // Optional attribution: shows the calls as Positron Today in the
+          // OpenRouter dashboard instead of an anonymous key.
+          "HTTP-Referer": "https://positron.today",
+          "X-Title": "Positron Today",
+        },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(120_000),
+      });
+
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`OpenRouter error ${res.status}: ${text.slice(0, 200)}`);
+      }
+
+      const data = await res.json();
+      // OpenRouter can answer 200 with an error object when the upstream
+      // provider fails mid-request.
+      if (data.error) {
+        throw new Error(`OpenRouter ${this.model} upstream error: ${JSON.stringify(data.error).slice(0, 200)}`);
+      }
+      const content = (data.choices?.[0]?.message?.content ?? "").trim();
+      const finish = data.choices?.[0]?.finish_reason ?? "unknown";
+      if (!content) {
+        throw new Error(
+          `OpenRouter ${this.model} returned no text (finish_reason: ${finish}) — ` +
+          `the answer was likely crowded out by reasoning tokens.`,
+        );
+      }
+      return { text: content, finish };
+    }, { label: `OpenRouter ${this.model}`, baseDelayMs: 1000 });
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Shared response parser
 // ---------------------------------------------------------------------------
 
@@ -492,6 +630,31 @@ const GEMINI_DEFAULT_MODELS: Record<LLMTask, string> = {
   fold: "gemini-3.1-flash-lite",
 };
 
+/**
+ * Fallbacks only — the Settings UI fills its OpenRouter dropdown from the live
+ * model list. These mirror the Anthropic defaults, so a slot switched to
+ * OpenRouter keeps the models the filter and folding were evaluated against.
+ */
+const OPENROUTER_DEFAULT_MODELS: Record<LLMTask, string> = {
+  filter: "anthropic/claude-haiku-4.5",
+  summarise: "anthropic/claude-sonnet-5",
+  neverskip: "anthropic/claude-opus-5",
+  fold: "anthropic/claude-sonnet-5",
+};
+
+/** OpenRouter ids always carry a vendor prefix: "anthropic/claude-sonnet-5". */
+function isOpenRouterModelName(model: string): boolean {
+  return model.includes("/");
+}
+
+/**
+ * An OpenRouter id for one of the big cloud vendors. Ollama ids can contain a
+ * slash too (hf.co/…, user/model), so the Ollama guard only rejects these.
+ */
+function isCloudOpenRouterModelName(model: string): boolean {
+  return /^(anthropic|openai|google|x-ai|mistralai|deepseek)\//.test(model);
+}
+
 function isAnthropicModelName(model: string): boolean {
   return model.startsWith("claude-");
 }
@@ -516,9 +679,17 @@ function buildProvider(settings: LLMSettings, task: LLMTask): LLMProvider {
     task === "fold"      ? settings.fold_model :
                            settings.summarise_model;
 
+  if (provider === "openrouter") {
+    // A bare id ("claude-sonnet-5", "gpt-6-luna") belongs to a native provider.
+    const model = !rawModel || !isOpenRouterModelName(rawModel)
+      ? OPENROUTER_DEFAULT_MODELS[task]
+      : rawModel;
+    return new OpenRouterProvider(model);
+  }
+
   if (provider === "openai") {
     const model =
-      !rawModel || isAnthropicModelName(rawModel) || isGeminiModelName(rawModel)
+      !rawModel || isAnthropicModelName(rawModel) || isGeminiModelName(rawModel) || isOpenRouterModelName(rawModel)
         ? OPENAI_DEFAULT_MODELS[task]
         : rawModel;
     return new OpenAIProvider(model);
@@ -526,7 +697,7 @@ function buildProvider(settings: LLMSettings, task: LLMTask): LLMProvider {
 
   if (provider === "gemini") {
     const model =
-      !rawModel || isAnthropicModelName(rawModel) || isOpenAIModelName(rawModel)
+      !rawModel || isAnthropicModelName(rawModel) || isOpenAIModelName(rawModel) || isOpenRouterModelName(rawModel)
         ? GEMINI_DEFAULT_MODELS[task]
         : rawModel;
     return new GeminiProvider(model);
@@ -538,7 +709,7 @@ function buildProvider(settings: LLMSettings, task: LLMTask): LLMProvider {
     //          → swap to Ollama default instead of sending "claude-*", "gpt-*"
     //            or "gemini-*" to Ollama
     const model =
-      !rawModel || isAnthropicModelName(rawModel) || isOpenAIModelName(rawModel) || isGeminiModelName(rawModel)
+      !rawModel || isAnthropicModelName(rawModel) || isOpenAIModelName(rawModel) || isGeminiModelName(rawModel) || isCloudOpenRouterModelName(rawModel)
         ? OLLAMA_DEFAULT_MODELS[task]
         : rawModel;
     return new OllamaProvider(model, settings.ollama_base_url || "http://localhost:11434");
@@ -549,7 +720,7 @@ function buildProvider(settings: LLMSettings, task: LLMTask): LLMProvider {
   // "gpt-*" to the Anthropic API; any other value is passed through, which
   // keeps Claude model ids that predate ANTHROPIC_MODELS working.
   const model =
-    !rawModel || isOpenAIModelName(rawModel) || isGeminiModelName(rawModel)
+    !rawModel || isOpenAIModelName(rawModel) || isGeminiModelName(rawModel) || isOpenRouterModelName(rawModel)
       ? ANTHROPIC_DEFAULT_MODELS[task]
       : rawModel;
   return new AnthropicProvider(ANTHROPIC_MODELS[model] ?? model);
@@ -560,14 +731,18 @@ function buildProvider(settings: LLMSettings, task: LLMTask): LLMProvider {
 // ---------------------------------------------------------------------------
 
 export const ANTHROPIC_MODEL_OPTIONS = [
+  { value: "claude-haiku-5-5",          label: "Claude Haiku 5.5 (fast, cheapest)" },
   { value: "claude-haiku-4-5-20251001", label: "Claude Haiku 4.5 (fast, cheap)" },
+  { value: "claude-sonnet-5-5",         label: "Claude Sonnet 5.5 (balanced)" },
   { value: "claude-sonnet-5",           label: "Claude Sonnet 5 (balanced)" },
+  { value: "claude-opus-5-5",           label: "Claude Opus 5.5 (best quality)" },
   { value: "claude-opus-5",             label: "Claude Opus 5 (best quality)" },
+  { value: "claude-fable-5-2",          label: "Claude Fable 5.2 (most capable)" },
 ];
 
 export const OPENAI_MODEL_OPTIONS = [
-  { value: "gpt-4.1-mini", label: "GPT-4.1 Mini (fast, cheap)" },
-  { value: "gpt-4.1",      label: "GPT-4.1 (balanced)" },
-  { value: "o4-mini",      label: "o4-mini (reasoning, fast)" },
-  { value: "o3",           label: "o3 (reasoning, best quality)" },
+  { value: "gpt-6-luna",    label: "GPT-6 Luna (fast, cheapest)" },
+  { value: "gpt-6.1-terra", label: "GPT-6.1 Terra (mid-range)" },
+  { value: "gpt-6.2-sol",   label: "GPT-6.2 Sol (balanced)" },
+  { value: "gpt-6.3-astra", label: "GPT-6.3 Astra (flagship)" },
 ];

@@ -2,7 +2,69 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import Anthropic from "@anthropic-ai/sdk";
 import * as cheerio from "cheerio";
 
-const client = new Anthropic();
+/**
+ * Which model classifies the headlines.
+ *
+ *   SCORE_PROVIDER  "anthropic" (default) or "openrouter"
+ *   SCORE_MODEL     model id for that provider. Defaults to Claude Haiku 4.5:
+ *                   "claude-haiku-4-5" on Anthropic,
+ *                   "anthropic/claude-haiku-4.5" on OpenRouter.
+ *
+ * Anthropic needs ANTHROPIC_API_KEY, OpenRouter needs OPENROUTER_API_KEY.
+ */
+const SCORE_PROVIDER =
+  process.env.SCORE_PROVIDER === "openrouter" ? "openrouter" : "anthropic";
+const SCORE_MODEL =
+  process.env.SCORE_MODEL ||
+  (SCORE_PROVIDER === "openrouter" ? "anthropic/claude-haiku-4.5" : "claude-haiku-4-5");
+
+// Created on first use, so an OpenRouter-only deployment never needs an
+// Anthropic key.
+let anthropicClient: Anthropic | null = null;
+
+async function complete(prompt: string, maxTokens: number): Promise<string> {
+  if (SCORE_PROVIDER === "openrouter") {
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) throw new Error("OPENROUTER_API_KEY is not set");
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+        "HTTP-Referer": "https://positron.today",
+        "X-Title": "Positron Today",
+      },
+      body: JSON.stringify({
+        model: SCORE_MODEL,
+        // Headroom for models that reason before answering.
+        max_tokens: maxTokens + 2048,
+        messages: [{ role: "user", content: prompt }],
+      }),
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!r.ok) {
+      throw new Error(`OpenRouter error ${r.status}: ${(await r.text()).slice(0, 200)}`);
+    }
+    const data = await r.json();
+    if (data.error) {
+      throw new Error(`OpenRouter upstream error: ${JSON.stringify(data.error).slice(0, 200)}`);
+    }
+    return (data.choices?.[0]?.message?.content ?? "").trim();
+  }
+
+  anthropicClient ??= new Anthropic();
+  const response = await anthropicClient.messages.create({
+    model: SCORE_MODEL,
+    max_tokens: maxTokens,
+    messages: [{ role: "user", content: prompt }],
+  });
+  // Thinking models put a thinking block first, so collect every text block
+  // rather than reading content[0].
+  return response.content
+    .map((b) => (b.type === "text" ? b.text : ""))
+    .join("")
+    .trim();
+}
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 5;
@@ -199,13 +261,8 @@ async function classifyHeadlines(
     .map((h, i) => `${i + 1}. ${h}`)
     .join("\n");
 
-  const response = await client.messages.create({
-    model: "claude-haiku-4-5",
-    max_tokens: 2048,
-    messages: [
-      {
-        role: "user",
-        content: `Classify each news headline as "positive", "negative", or "neutral".
+  const text = await complete(
+    `Classify each news headline as "positive", "negative", or "neutral".
 
 Positive: good news, progress, achievement, joy, solutions, kindness.
 Negative: bad news, conflict, disaster, crime, fear, loss.
@@ -216,12 +273,8 @@ ${numbered}
 
 Respond with ONLY a JSON array of objects, each with "index" (1-based) and "sentiment". Example:
 [{"index":1,"sentiment":"positive"},{"index":2,"sentiment":"negative"}]`,
-      },
-    ],
-  });
-
-  const text =
-    response.content[0].type === "text" ? response.content[0].text : "";
+    2048,
+  );
 
   const match = text.match(/\[[\s\S]*\]/);
   if (!match) {

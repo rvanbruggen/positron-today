@@ -40,13 +40,31 @@ const NON_TEXT_MARKERS = [
  *                                       Negativity. An alias because every
  *                                       pinned Pro id is a preview.
  *
+ * Added 13 December 2026, prices from OpenRouter's list, which passes
+ * Google's through:
+ *
+ *   gemini-3.7-flash       $0.75/$3.75  Flash at 3.8's current price, half of
+ *                                       3.8's after 1 January 2027
+ *   gemini-4-hydrogen      $1.50/$7.50  Gemini 4, entry tier
+ *   gemini-4-neon          $3.00/$15    Gemini 4, mid tier
+ *   gemini-4-argon         $4.00/$20    Gemini 4, top tier
+ *   gemini-4-carbon        $4.00/$20    Gemini 4, top tier (newest)
+ *
+ * Whether Google exposes the Gemini 4 models under exactly these ids on its
+ * own API was not checked; any id the key does not list is simply not offered.
+ *
  * To offer a different model, add its id here.
  */
 const GEMINI_SHORTLIST = [
   "gemini-3.1-flash-lite",
   "gemini-3.5-flash-lite",
+  "gemini-3.7-flash",
   "gemini-3.8-flash",
+  "gemini-4-hydrogen",
   "gemini-pro-latest",
+  "gemini-4-neon",
+  "gemini-4-argon",
+  "gemini-4-carbon",
 ];
 
 export async function GET() {
