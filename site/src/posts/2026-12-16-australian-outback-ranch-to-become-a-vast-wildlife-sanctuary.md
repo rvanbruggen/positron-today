@@ -1,0 +1,21 @@
+---
+title: "Australian outback ranch to become a vast wildlife sanctuary"
+title_nl: "Australische outbackranch wordt een uitgestrekt natuurreservaat"
+title_fr: "Un ranch de l’outback australien devient un vaste sanctuaire animalier"
+date: 2026-12-16T22:49:00
+source_pub_date: 2026-12-16
+fetched_date: 2026-12-16
+source_url: "https://www.goodnewsnetwork.org/australian-outback-land-to-become-vast-wildlife-sanctuary-after-uk-based-familys-donation/"
+source_name: "Good News Network"
+topic: "Animals"
+tags: ["Animals","Environment","Nature"]
+emoji: "🐦"
+summary: "So, a remarkable gift of about $25 million from the UK-based Luckock Family Foundation will help turn Western Australia's Wooleen Station into a vast wildlife sanctuary. The 1,289-square-kilometre property shelters 228 bird species, including several threatened birds, and its recovery builds on decades of thoughtful land management by former owners David and Frances Pollock. Australian Wildlife Conservancy plans to keep restoring the landscape, work with the Wajarri Yamaji people, and assess whether locally vanished species such as bilbies and numbats could return. And here's the thing: the gift also advances AWC's goal of protecting 5% of Australia's land by 2035, while giving future generations more chances to connect with the Outback's remarkable wildlife."
+summary_nl: "Wat een prachtige opsteker voor de natuur: een schenking van ongeveer 25 miljoen dollar van de in het Verenigd Koninkrijk gevestigde Luckock Family Foundation helpt van Wooleen Station in West-Australië een uitgestrekt natuurreservaat te maken. Het terrein van 1.289 vierkante kilometer biedt onderdak aan 228 vogelsoorten, waaronder verschillende bedreigde soorten, en bouwt voort op het zorgvuldige landschapsbeheer van de voormalige eigenaars David en Frances Pollock. Australian Wildlife Conservancy wil het landschap verder herstellen, samenwerken met het Wajarri Yamaji-volk en onderzoeken of soorten zoals de grote langoorbuideldas en de numbat kunnen terugkeren. En daar zit de mooie belofte: de schenking helpt ook AWC vooruit naar het doel om tegen 2035 vijf procent van Australië te beschermen, zodat toekomstige generaties de bijzondere natuur van de outback kunnen beleven."
+summary_fr: "Quelle belle nouvelle pour la nature : un don d’environ 25 millions de dollars de la Luckock Family Foundation, basée au Royaume-Uni, permettra de transformer Wooleen Station, en Australie-Occidentale, en un vaste sanctuaire pour la faune. Ce domaine de 1 289 kilomètres carrés abrite 228 espèces d’oiseaux, dont plusieurs menacées, et sa restauration s’appuie sur des décennies de gestion attentive menée par les anciens propriétaires, David et Frances Pollock. L’Australian Wildlife Conservancy veut poursuivre la restauration du territoire, travailler avec le peuple Wajarri Yamaji et étudier le retour possible d’espèces disparues localement, comme le bilby et le numbat. Et voici la belle perspective : ce don rapproche aussi l’organisation de son objectif de protéger 5 % des terres australiennes d’ici 2035, tout en permettant aux générations futures de découvrir la faune remarquable de l’outback."
+image_url: "https://www.goodnewsnetwork.org/wp-content/uploads/2026/12/Wooleen-stations-wetlands-are-a-haven-for-birds-credit-Brad-Leue-AWC-released-e1797425465965.jpg"
+featured: true
+layout: post.njk
+---
+
+So, a remarkable gift of about $25 million from the UK-based Luckock Family Foundation will help turn Western Australia's Wooleen Station into a vast wildlife sanctuary. The 1,289-square-kilometre property shelters 228 bird species, including several threatened birds, and its recovery builds on decades of thoughtful land management by former owners David and Frances Pollock. Australian Wildlife Conservancy plans to keep restoring the landscape, work with the Wajarri Yamaji people, and assess whether locally vanished species such as bilbies and numbats could return. And here's the thing: the gift also advances AWC's goal of protecting 5% of Australia's land by 2035, while giving future generations more chances to connect with the Outback's remarkable wildlife.
