@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-17T22:41:54.167Z",
-  "total_rejected": 244094,
+  "exported_at": "2026-12-17T22:42:31.224Z",
+  "total_rejected": 244095,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4455
+      "count": 4456
     },
     {
       "category": "climate-environment",
@@ -271,8 +271,8 @@
     },
     {
       "source": "ScienceDaily",
-      "negative": 737,
-      "total": 1284
+      "negative": 738,
+      "total": 1285
     },
     {
       "source": "Scientific American",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "ScienceDaily",
+      "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261217005624.htm",
+      "date": "2026-12-17 23:42",
+      "positivity_score": null
+    },
     {
       "source": "Nature",
       "title": "Descriptor-guided coordination engineering for perovskite–CIGS tandems",
@@ -9404,15 +9413,6 @@
       "reason": "This is generic municipal-infrastructure content about Polish towns investing in heating upgrades — significance is local and the article describes plans and intentions rather than a completed, confirmed achievement. It fails rule 2 and Gate 1.",
       "category": "other-negative",
       "url": "https://www.rp.pl/forum-liderow-samorzadowych/art45645361-samorzady-inwestuja-w-zielone-cieplownictwo-by-obnizyc-rachunki",
-      "date": "2026-12-17 06:18",
-      "positivity_score": 3
-    },
-    {
-      "source": "Rzeczpospolita Poland",
-      "title": "Przez lata zanieczyszczały je fabryki. Teraz zyskują drugie życie",
-      "reason": "A generic explainer about post-industrial land reuse with no concrete achievement, event, or confirmed result — just 'may be' potential and acknowledged challenges. Hedged future payoff with no substance yet.",
-      "category": "soft-news-filler",
-      "url": "https://www.rp.pl/forum-liderow-samorzadowych/art45645221-przez-lata-zanieczyszczaly-je-fabryki-teraz-zyskuja-drugie-zycie",
       "date": "2026-12-17 06:18",
       "positivity_score": 3
     }
