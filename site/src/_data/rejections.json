@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-18T13:28:38.410Z",
-  "total_rejected": 244704,
+  "exported_at": "2026-12-18T15:58:53.327Z",
+  "total_rejected": 244705,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4461
+      "count": 4462
     },
     {
       "category": "climate-environment",
@@ -336,8 +336,8 @@
     },
     {
       "source": "ScienceAlert",
-      "negative": 42,
-      "total": 58
+      "negative": 43,
+      "total": 59
     },
     {
       "source": "Hugging Face",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "ScienceAlert",
+      "title": "After More Than 80 Years, Researchers Have Discovered a New Land Mammal From The US",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.sciencealert.com/after-more-than-80-years-researchers-have-discovered-a-new-land-mammal-from-the-us",
+      "date": "2026-12-18 16:58",
+      "positivity_score": null
+    },
     {
       "source": "Smithsonian Magazine",
       "title": "Join in All the Reindeer Games With These 15 Glorious Photographs of the Antlered Mammals, Just in Time for Christmas",
@@ -9406,15 +9415,6 @@
       "url": "https://www.dn.se/sport/landslagsmalvakter-jublar-over-tv-satsning-synlighet-ar-avgorande/",
       "date": "2026-12-17 18:27",
       "positivity_score": 3
-    },
-    {
-      "source": "Dagens Nyheter",
-      "title": "Nytt tv-avtal – men inte säkert att pengar når klubbarna: ”Beror på”",
-      "reason": "Swedish women's football TV deal story is sports-business news about a struggling league, with uncertainty whether clubs will even receive the money — rule 1 applies and it's not uplifting.",
-      "category": "sports-negative",
-      "url": "https://www.dn.se/sport/nytt-tv-avtal-men-inte-sakert-att-pengar-nar-klubbarna-beror-pa/",
-      "date": "2026-12-17 18:27",
-      "positivity_score": 2
     }
   ]
 }
