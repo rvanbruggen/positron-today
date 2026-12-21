@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-21T20:22:06.927Z",
-  "total_rejected": 247856,
+  "exported_at": "2026-12-21T20:48:02.319Z",
+  "total_rejected": 247857,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4487
+      "count": 4488
     },
     {
       "category": "climate-environment",
@@ -136,8 +136,8 @@
     },
     {
       "source": "La Libre Belgique",
-      "negative": 7218,
-      "total": 7301
+      "negative": 7219,
+      "total": 7302
     },
     {
       "source": "BBC Top Stories",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "La Libre Belgique",
+      "title": "En Égypte, la découverte d'une tombe liée à la famille de Ramsès II",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.lalibre.be/international/afrique/2026/12/21/en-egypte-la-decouverte-dune-tombe-liee-a-la-famille-de-ramses-ii-WQA6LH5PBBB5VNWIELL6MELR6Y/",
+      "date": "2026-12-21 21:48",
+      "positivity_score": null
+    },
     {
       "source": "AllAfrica",
       "title": "Mozambique: Chapo Reports Gains in Fight Against Organised Crime",
@@ -9406,15 +9415,6 @@
       "url": "https://www.dn.se/varlden/kinesiska-megaambassaden-kan-bli-en-spioncentral-i-hjartat-av-london/",
       "date": "2026-12-20 22:36",
       "positivity_score": 2
-    },
-    {
-      "source": "Politiken.dk",
-      "title": "Fangere og fiskere klar til at hjælpe med at forsvare Grønland",
-      "reason": "This is military/geopolitical news rooted in the Trump-Greenland dispute and Denmark's defensive build-up - political and defense policy, not positive news, and it stems from an escalating conflict. Rule 6 and the overall positivity standard rule it out.",
-      "category": "political-conflict",
-      "url": "https://politiken.dk/danmark/art11090072/Fangere-og-fiskere-klar-til-at-hj%C3%A6lpe-med-at-forsvare-Gr%C3%B8nland",
-      "date": "2026-12-20 22:36",
-      "positivity_score": 3
     }
   ]
 }
