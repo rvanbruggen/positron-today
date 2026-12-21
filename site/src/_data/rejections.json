@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-21T20:48:02.319Z",
-  "total_rejected": 247857,
+  "exported_at": "2026-12-21T20:48:14.277Z",
+  "total_rejected": 247858,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4488
+      "count": 4489
     },
     {
       "category": "climate-environment",
@@ -106,8 +106,8 @@
     },
     {
       "source": "Le Monde",
-      "negative": 9509,
-      "total": 9630
+      "negative": 9510,
+      "total": 9631
     },
     {
       "source": "Frankfurter Allgemeine Zeitung",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "Le Monde",
+      "title": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
+      "date": "2026-12-21 21:48",
+      "positivity_score": null
+    },
     {
       "source": "La Libre Belgique",
       "title": "En Égypte, la découverte d'une tombe liée à la famille de Ramsès II",
@@ -9404,15 +9413,6 @@
       "reason": "Sports league standings news about Manchester United's poor results - rule 1 rejection, and it is not positive news at all.",
       "category": "sports-negative",
       "url": "https://www.dn.se/sport/manchester-uniteds-mardrom-firar-jul-som-jumbo/",
-      "date": "2026-12-20 22:36",
-      "positivity_score": 2
-    },
-    {
-      "source": "Dagens Nyheter",
-      "title": "Kinesiska megaambassaden kan bli en spioncentral i hjärtat av London",
-      "reason": "The article is anxiety-driven negative news about espionage fears and geopolitical tension, not positive news at all.",
-      "category": "political-conflict",
-      "url": "https://www.dn.se/varlden/kinesiska-megaambassaden-kan-bli-en-spioncentral-i-hjartat-av-london/",
       "date": "2026-12-20 22:36",
       "positivity_score": 2
     }
