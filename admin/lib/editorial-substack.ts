@@ -73,6 +73,17 @@ interface ProsemirrorNode {
   attrs?: Record<string, unknown>;
 }
 
+/**
+ * Editorials open with their own title as a "# heading". Substack already shows
+ * the title above the post, so drop that first line when it repeats it.
+ */
+export function stripRepeatedTitle(markdown: string, title: string): string {
+  const match = markdown.match(/^\s*#[ \t]+(.+?)[ \t]*(?:\r?\n|$)/);
+  if (!match) return markdown;
+  const letters = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  return letters(match[1]) === letters(title) ? markdown.slice(match[0].length) : markdown;
+}
+
 function markdownToProsemirror(markdown: string): ProsemirrorNode {
   const lines = markdown.split("\n");
   const content: ProsemirrorNode[] = [];
@@ -275,7 +286,7 @@ export async function postEditorialToSubstack(
   );
 
   // Build Prosemirror doc from markdown + append site link
-  const bodyDoc = markdownToProsemirror(contentWithImages);
+  const bodyDoc = markdownToProsemirror(stripRepeatedTitle(contentWithImages, title));
   bodyDoc.content!.push(
     { type: "horizontal_rule" },
     {
