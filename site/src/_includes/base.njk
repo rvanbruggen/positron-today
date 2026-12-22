@@ -13,27 +13,30 @@
   {% set canonicalUrl = meta.siteUrl + page.url %}
   <link rel="canonical" href="{{ canonicalUrl }}">
 
+  {# ── Link previews: the homepage goes by the site name, not "Home" ── #}
+  {% set shareTitle = title if title and page.url != "/" else "Positron Today" %}
+
   {# ── Open Graph ── #}
   <meta property="og:type"        content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
   <meta property="og:site_name"   content="Positron Today">
-  <meta property="og:title"       content="{% if title %}{{ title }}{% else %}Positron Today{% endif %}">
+  <meta property="og:title"       content="{{ shareTitle }}">
   <meta property="og:description" content="{{ metaDesc }}">
   <meta property="og:url"         content="{{ canonicalUrl }}">
   {% if image_url %}
   <meta property="og:image"       content="{{ image_url }}">
   {% else %}
-  <meta property="og:image"       content="{{ meta.siteUrl }}/assets/og-default.png">
+  <meta property="og:image"       content="{{ meta.siteUrl }}/assets/og-newspaper.png">
   {% endif %}
 
   {# ── Twitter / X card ── #}
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:site"        content="@positron_today">
-  <meta name="twitter:title"       content="{% if title %}{{ title }}{% else %}Positron Today{% endif %}">
+  <meta name="twitter:title"       content="{{ shareTitle }}">
   <meta name="twitter:description" content="{{ metaDesc }}">
   {% if image_url %}
   <meta name="twitter:image"       content="{{ image_url }}">
   {% else %}
-  <meta name="twitter:image"       content="{{ meta.siteUrl }}/assets/og-default.png">
+  <meta name="twitter:image"       content="{{ meta.siteUrl }}/assets/og-newspaper.png">
   {% endif %}
 
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
