@@ -247,31 +247,31 @@ export default function HistoryClient({
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <h1 className="text-2xl font-bold text-amber-900">History</h1>
-        <span className="text-sm text-amber-500">{displayed.length} of {articles.length} articles</span>
+        <h1 className="text-3xl font-semibold text-ink">History</h1>
+        <span className="text-sm text-muted">{displayed.length} of {articles.length} articles</span>
       </div>
-      <p className="text-amber-700 text-sm mb-6">
+      <p className="text-soft text-sm mb-6">
         All published articles. Re-summarise moves the article back to the Preview queue. Remove deletes it from the live site.
       </p>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-2 text-sm text-red-700 mb-4">{error}</div>
+        <div className="bg-red-50 border border-red-200 px-4 py-2 text-sm text-red-700 mb-4">{error}</div>
       )}
 
       {/* Filters */}
-      <div className="bg-white rounded-xl px-5 py-3 shadow-sm border border-yellow-200 mb-5 flex flex-wrap gap-4 items-center">
+      <div className="bg-white px-5 py-3 border border-rule mb-5 flex flex-wrap gap-4 items-center">
         <div className="flex items-center gap-2">
-          <label className="text-xs font-semibold text-amber-700 uppercase tracking-wide">Tag</label>
+          <label className="text-xs font-semibold text-soft">Tag</label>
           <select value={filterTag} onChange={(e) => setFilterTag(e.target.value)}
-            className="border border-yellow-200 rounded-lg px-3 py-1.5 text-sm text-amber-900 focus:outline-none focus:border-yellow-400 bg-white">
+            className="border border-rule-strong px-3 py-1.5 text-sm text-ink focus:outline-none focus:border-ink bg-white">
             <option value="all">All tags</option>
             {availableTags.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         </div>
         <div className="flex items-center gap-2">
-          <label className="text-xs font-semibold text-amber-700 uppercase tracking-wide">Month</label>
+          <label className="text-xs font-semibold text-soft">Month</label>
           <select value={filterMonth} onChange={(e) => setFilterMonth(e.target.value)}
-            className="border border-yellow-200 rounded-lg px-3 py-1.5 text-sm text-amber-900 focus:outline-none focus:border-yellow-400 bg-white">
+            className="border border-rule-strong px-3 py-1.5 text-sm text-ink focus:outline-none focus:border-ink bg-white">
             <option value="all">All months</option>
             {availableMonths.map((m) => <option key={m} value={m}>{formatMonth(m)}</option>)}
           </select>
@@ -283,37 +283,37 @@ export default function HistoryClient({
         />
         {(filterTag !== "all" || filterMonth !== "all" || filterModel !== "all" || filterPrompt !== "all") && (
           <button onClick={() => { setFilterTag("all"); setFilterMonth("all"); setFilterModel("all"); setFilterPrompt("all"); }}
-            className="text-xs text-amber-500 hover:text-amber-700 transition-colors">
+            className="text-xs text-muted hover:text-soft transition-colors">
             Clear ✕
           </button>
         )}
       </div>
 
       {displayed.length === 0 ? (
-        <p className="text-amber-600 text-sm">{articles.length === 0 ? "Nothing published yet." : "No articles match these filters."}</p>
+        <p className="text-muted text-sm">{articles.length === 0 ? "Nothing published yet." : "No articles match these filters."}</p>
       ) : (
-        <div className="bg-white rounded-xl shadow-sm border border-yellow-200 overflow-x-auto">
+        <div className="bg-white border border-rule overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-yellow-100 bg-amber-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide">
-                  <button onClick={() => handleSort("title")} className="flex items-center hover:text-amber-900 transition-colors">
+              <tr className="border-b border-rule bg-panel">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft">
+                  <button onClick={() => handleSort("title")} className="flex items-center hover:text-ink transition-colors">
                     Title<SortIcon col="title" />
                   </button>
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide hidden md:table-cell">
-                  <button onClick={() => handleSort("source")} className="flex items-center hover:text-amber-900 transition-colors">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft hidden md:table-cell">
+                  <button onClick={() => handleSort("source")} className="flex items-center hover:text-ink transition-colors">
                     Source<SortIcon col="source" />
                   </button>
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide hidden lg:table-cell">Tags</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide hidden md:table-cell">Decision</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide whitespace-nowrap">
-                  <button onClick={() => handleSort("date")} className="flex items-center hover:text-amber-900 transition-colors">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft hidden lg:table-cell">Tags</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft hidden md:table-cell">Decision</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft whitespace-nowrap">
+                  <button onClick={() => handleSort("date")} className="flex items-center hover:text-ink transition-colors">
                     Date<SortIcon col="date" />
                   </button>
                 </th>
-                <th className="text-right px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide"><span className="hidden sm:inline">Actions</span></th>
+                <th className="text-right px-4 py-2.5 text-xs font-semibold text-soft"><span className="hidden sm:inline">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -322,7 +322,7 @@ export default function HistoryClient({
                 const title = a.title_en ?? a.title_nl ?? a.source_url;
                 const isLast = i === displayed.length - 1;
                 return (
-                  <tr key={a.id} className={`${!isLast ? "border-b border-yellow-50" : ""} hover:bg-amber-50/40 transition-colors`}>
+                  <tr key={a.id} className={`${!isLast ? "border-b border-rule" : ""} hover:bg-panel/40 transition-colors`}>
 
                     {/* Title — featured articles render in bold red to scan easily */}
                     <td className="pl-3 pr-2 sm:px-4 py-2.5 max-w-xs">
@@ -331,12 +331,12 @@ export default function HistoryClient({
                         <div className="min-w-0">
                           {postUrl ? (
                             <a href={postUrl} target="_blank" rel="noopener noreferrer"
-                              className={`${a.featured ? "font-bold text-red-700 hover:text-red-500" : "font-medium text-amber-900 hover:text-amber-600"} transition-colors line-clamp-2 leading-snug`}
+                              className={`${a.featured ? "font-bold text-red-700 hover:text-red-500" : "font-medium text-ink hover:text-muted"} transition-colors line-clamp-2 leading-snug`}
                               title={a.featured ? "Featured on the public site (wide card)" : undefined}>
                               {title}
                             </a>
                           ) : (
-                            <span className={`${a.featured ? "font-bold text-red-700" : "font-medium text-amber-900"} line-clamp-2 leading-snug`}
+                            <span className={`${a.featured ? "font-bold text-red-700" : "font-medium text-ink"} line-clamp-2 leading-snug`}
                               title={a.featured ? "Featured on the public site (wide card)" : undefined}>
                               {title}
                             </span>
@@ -352,21 +352,21 @@ export default function HistoryClient({
                     {/* Source */}
                     <td className="px-4 py-2.5 hidden md:table-cell">
                       <a href={a.source_url} target="_blank" rel="noopener noreferrer"
-                        className="text-xs text-amber-500 hover:text-amber-700 transition-colors whitespace-nowrap">
+                        className="text-xs text-muted hover:text-soft transition-colors whitespace-nowrap">
                         {a.source_name}
                       </a>
                       {a.positivity_score != null && (
                         <span
-                          className={`ml-1 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                          className={`ml-1 inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold ${
                             a.positivity_score >= 8
                               ? "bg-green-100 text-green-700"
                               : a.positivity_score >= 6
-                              ? "bg-yellow-100 text-yellow-700"
+                              ? "bg-accent-soft text-ink"
                               : "bg-orange-100 text-orange-700"
                           }`}
                           title={`Positivity score: ${a.positivity_score}/10`}
                         >
-                          ☀️ {a.positivity_score}/10
+                          {a.positivity_score}/10
                         </span>
                       )}
                     </td>
@@ -376,11 +376,11 @@ export default function HistoryClient({
                       <div className="flex flex-wrap gap-1">
                         {a.tags.length > 0
                           ? a.tags.map((t) => (
-                              <span key={t.id} className="text-xs bg-yellow-100 text-amber-800 px-1.5 py-0.5 rounded-full whitespace-nowrap">
+                              <span key={t.id} className="text-xs bg-accent-soft text-ink px-1.5 py-0.5 whitespace-nowrap">
                                 {t.emoji} {t.name}
                               </span>
                             ))
-                          : <span className="text-xs text-amber-300">—</span>
+                          : <span className="text-xs text-faint">—</span>
                         }
                       </div>
                     </td>
@@ -391,11 +391,11 @@ export default function HistoryClient({
                     </td>
 
                     {/* Date */}
-                    <td className="px-2 sm:px-4 py-2.5 text-xs text-amber-500 whitespace-nowrap">
+                    <td className="px-2 sm:px-4 py-2.5 text-xs text-muted whitespace-nowrap">
                       {a.source_pub_date ? (
                         <div>
                           <div title="Original source date">{formatDate(a.source_pub_date)}</div>
-                          <div className="text-amber-300 text-[10px]" title="Date published to site">published {formatDate(a.published_at ?? a.publish_date)}</div>
+                          <div className="text-faint text-[10px]" title="Date published to site">published {formatDate(a.published_at ?? a.publish_date)}</div>
                         </div>
                       ) : (
                         formatDate(a.published_at ?? a.publish_date)
@@ -406,13 +406,13 @@ export default function HistoryClient({
                     <td className="pl-1 pr-3 sm:px-3 py-2.5">
                       <div className="flex items-center gap-1.5 justify-end">
                         {postedSubstack.has(a.id) && (
-                          <span className="hidden md:inline text-xs px-1 rounded whitespace-nowrap bg-orange-100 text-orange-700"
+                          <span className="hidden md:inline text-xs px-1 whitespace-nowrap bg-orange-100 text-orange-700"
                             title={`Published to Substack${a.substack_posted_at ? ` on ${formatDate(a.substack_posted_at)}` : ""}`}>
                             📰✓
                           </span>
                         )}
                         {(a.digest_pick || a.digest_posted_at) && (
-                          <span className={`hidden md:inline text-xs px-1 rounded whitespace-nowrap ${a.digest_posted_at ? "bg-teal-200 text-teal-700" : "bg-teal-100 text-teal-700 ring-1 ring-teal-400"}`}
+                          <span className={`hidden md:inline text-xs px-1 whitespace-nowrap ${a.digest_posted_at ? "bg-tint-strong text-ink" : "bg-accent-soft text-ink"}`}
                             title={a.digest_posted_at ? `Included in digest on ${formatDate(a.digest_posted_at)}` : "Picked for the next social digest"}>
                             {a.digest_posted_at ? "📬✓" : "📬"}
                           </span>

@@ -12,7 +12,7 @@ import {
 const TONE: Record<StepTone, string> = {
   accept:  "bg-green-50 text-green-700 border-green-200",
   reject:  "bg-red-50 text-red-600 border-red-200",
-  neutral: "bg-amber-50 text-amber-700 border-yellow-200",
+  neutral: "bg-panel text-soft border-rule",
 };
 
 /**
@@ -42,7 +42,7 @@ export default function DecisionTrail({
 
   if (!steps || steps.length === 0) {
     return (
-      <span className="text-xs text-amber-300" title={`Decided before the decision log started in ${LOG_STARTED}`}>
+      <span className="text-xs text-faint" title={`Decided before the decision log started in ${LOG_STARTED}`}>
         — not logged
       </span>
     );
@@ -70,8 +70,8 @@ export default function DecisionTrail({
           const chip = stepChip(s);
           return (
             <span key={i} className="inline-flex items-center gap-0.5">
-              {i > 0 && <span className="text-amber-300 text-[10px] px-0.5">→</span>}
-              <span className={`inline-flex items-center gap-1 md:whitespace-nowrap break-all text-[11px] px-1.5 py-0.5 rounded border ${TONE[chip.tone]}`}>
+              {i > 0 && <span className="text-faint text-[10px] px-0.5">→</span>}
+              <span className={`inline-flex items-center gap-1 md:whitespace-nowrap break-all text-[11px] px-1.5 py-0.5 border ${TONE[chip.tone]}`}>
                 <span aria-hidden>{chip.icon}</span>{chip.text}
               </span>
             </span>
@@ -88,22 +88,22 @@ export default function DecisionTrail({
         width={360}
       >
         <div className="px-4 py-3 max-h-80 overflow-y-auto">
-          <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">Decision history</p>
+          <p className="text-xs font-semibold text-soft mb-2">Decision history</p>
           <ol className="flex flex-col gap-2.5">
             {steps.map((s, i) => {
               const chip = stepChip(s);
               const cat = s.category ? CATEGORY_MAP.get(s.category) : undefined;
               return (
-                <li key={i} className="text-xs text-amber-900">
+                <li key={i} className="text-xs text-ink">
                   <div className="flex items-baseline gap-1.5">
                     <span aria-hidden>{chip.icon}</span>
                     <span className="font-medium">{stepDetail(s)}</span>
                   </div>
-                  {s.reason && <p className="text-amber-700 italic mt-0.5 ml-5">“{s.reason}”</p>}
+                  {s.reason && <p className="text-soft italic mt-0.5 ml-5">“{s.reason}”</p>}
                   {s.category && (
-                    <p className="text-amber-600 mt-0.5 ml-5">{cat ? `${cat.emoji} ${cat.label}` : s.category}</p>
+                    <p className="text-muted mt-0.5 ml-5">{cat ? `${cat.emoji} ${cat.label}` : s.category}</p>
                   )}
-                  <p className="text-[10px] text-amber-400 mt-0.5 ml-5">
+                  <p className="text-[10px] text-muted mt-0.5 ml-5">
                     {formatRejectionTimestamp(s.at)}{s.appVersion ? ` · v${s.appVersion}` : ""}
                   </p>
                 </li>
@@ -111,7 +111,7 @@ export default function DecisionTrail({
             })}
           </ol>
           {usedPrompts.length > 0 && (
-            <div className="mt-3 pt-2 border-t border-yellow-100 text-[10px] text-amber-500">
+            <div className="mt-3 pt-2 border-t border-rule text-[10px] text-muted">
               {usedPrompts.map((p) => (
                 <div key={p.label}>
                   {p.label} = {p.kind === "filter" ? "filter prompt" : "summarise style"} version, first used {formatRejectionTimestamp(p.firstSeen)}

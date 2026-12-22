@@ -27,24 +27,24 @@ export default function MobileNav() {
         className="md:hidden ml-auto flex flex-col justify-center items-center w-10 h-10 gap-1.5"
         aria-label="Toggle menu"
       >
-        <span className={`block w-6 h-0.5 bg-amber-900 transition-transform ${open ? "rotate-45 translate-y-2" : ""}`} />
-        <span className={`block w-6 h-0.5 bg-amber-900 transition-opacity ${open ? "opacity-0" : ""}`} />
-        <span className={`block w-6 h-0.5 bg-amber-900 transition-transform ${open ? "-rotate-45 -translate-y-2" : ""}`} />
+        <span className={`block w-6 h-0.5 bg-ink transition-transform ${open ? "rotate-45 translate-y-2" : ""}`} />
+        <span className={`block w-6 h-0.5 bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
+        <span className={`block w-6 h-0.5 bg-ink transition-transform ${open ? "-rotate-45 -translate-y-2" : ""}`} />
       </button>
 
       {/* Mobile dropdown menu */}
       {open && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-yellow-400 border-t border-yellow-500 shadow-lg z-50">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-accent border-y border-ink z-50">
           <div className="max-w-screen-2xl mx-auto px-4 py-3 flex flex-col gap-1">
             {NAV_LINKS.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-3 py-2.5 text-sm font-medium transition-colors ${
                   pathname === href
-                    ? "bg-amber-900 text-yellow-300 font-semibold"
-                    : "text-amber-900 hover:bg-yellow-300"
+                    ? "bg-ink text-white font-semibold"
+                    : "text-ink hover:bg-accent-strong"
                 }`}
               >
                 {label}
@@ -55,7 +55,7 @@ export default function MobileNav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm text-amber-900 hover:bg-yellow-300 font-medium"
+              className="px-3 py-2.5 text-sm text-ink hover:bg-accent-strong font-medium"
             >
               View site ↗
             </a>

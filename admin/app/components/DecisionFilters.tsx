@@ -18,11 +18,11 @@ export default function DecisionFilters({
   onModel: (v: string) => void;
   onPrompt: (v: string) => void;
 }) {
-  const select = "border border-yellow-200 rounded-lg px-3 py-1.5 text-sm text-amber-900 focus:outline-none focus:border-yellow-400 bg-white";
+  const select = "border border-rule-strong px-3 py-1.5 text-sm text-ink focus:outline-none focus:border-ink bg-white";
   return (
     <>
       <div className="flex items-center gap-2">
-        <label className="text-xs font-semibold text-amber-700 uppercase tracking-wide">Model</label>
+        <label className="text-xs font-semibold text-soft">Model</label>
         <select value={model} onChange={(e) => onModel(e.target.value)} className={select}>
           <option value="all">All models</option>
           {models.map((m) => <option key={m} value={m}>{prettyModel(m)}</option>)}
@@ -30,7 +30,7 @@ export default function DecisionFilters({
         </select>
       </div>
       <div className="flex items-center gap-2">
-        <label className="text-xs font-semibold text-amber-700 uppercase tracking-wide">Prompt</label>
+        <label className="text-xs font-semibold text-soft">Prompt</label>
         <select value={prompt} onChange={(e) => onPrompt(e.target.value)} className={select}>
           <option value="all">All versions</option>
           {prompts.map((p) => (

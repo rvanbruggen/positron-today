@@ -33,7 +33,7 @@ const STATUS_BADGE: Record<string, { bg: string; text: string; label: string }> 
   draft:     { bg: "bg-gray-200", text: "text-gray-700", label: "Draft" },
   ready:     { bg: "bg-green-200", text: "text-green-800", label: "Ready" },
   scheduled: { bg: "bg-blue-200", text: "text-blue-800", label: "Scheduled" },
-  published: { bg: "bg-amber-200", text: "text-amber-800", label: "Published" },
+  published: { bg: "bg-tint-strong", text: "text-ink", label: "Published" },
 };
 
 const LANG_OPTIONS = [
@@ -373,7 +373,7 @@ export default function EditorialsPage() {
 
   function renderBadge(status: string) {
     const s = STATUS_BADGE[status] ?? STATUS_BADGE.draft;
-    return <span className={`${s.bg} ${s.text} text-xs font-semibold px-2 py-0.5 rounded-full`}>{s.label}</span>;
+    return <span className={`${s.bg} ${s.text} text-xs font-semibold px-2 py-0.5 `}>{s.label}</span>;
   }
 
   // ─── List view ─────────────────────────────────────────────────────
@@ -381,30 +381,30 @@ export default function EditorialsPage() {
     return (
       <div>
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-2xl font-bold text-amber-900">✍️ Editorials</h1>
+          <h1 className="text-3xl font-semibold text-ink">Editorials</h1>
           <button onClick={() => { setView("create"); setError(""); setSuccess(""); }}
-            className="bg-amber-500 hover:bg-amber-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors">
+            className="bg-ink hover:bg-ink-soft text-white font-medium px-4 py-2 text-sm transition-colors">
             + New Editorial
           </button>
         </div>
 
         {loading ? (
-          <p className="text-amber-600 text-sm">Loading...</p>
+          <p className="text-muted text-sm">Loading...</p>
         ) : editorials.length === 0 ? (
-          <div className="bg-white rounded-xl shadow-sm border border-yellow-200 p-8 text-center text-amber-600">
+          <div className="bg-white border border-rule p-8 text-center text-muted">
             No editorials yet. Click &ldquo;New Editorial&rdquo; to write one.
           </div>
         ) : (
           <div className="flex flex-col gap-3">
             {editorials.map(ed => (
               <button key={ed.id} onClick={() => openDetail(ed.id)}
-                className="bg-white rounded-xl shadow-sm border border-yellow-200 px-5 py-4 text-left hover:border-yellow-400 transition-colors">
+                className="bg-white border border-rule px-5 py-4 text-left hover:border-ink transition-colors">
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-medium text-amber-900 text-sm truncate">
+                    <p className="font-medium text-ink text-sm truncate">
                       {ed.article_emoji ?? "✍️"} {ed.title_en ?? ed.slug}
                     </p>
-                    <p className="text-xs text-amber-500 mt-0.5">
+                    <p className="text-xs text-muted mt-0.5">
                       {new Date(ed.created_at).toLocaleDateString()} · {ed.source_language.toUpperCase()}
                       {ed.publish_date && !ed.published_at && ` · Scheduled ${new Date(ed.publish_date).toLocaleString()}`}
                       {ed.published_at && ` · Published ${new Date(ed.published_at).toLocaleDateString()}`}
@@ -424,70 +424,70 @@ export default function EditorialsPage() {
   if (view === "create") {
     return (
       <div>
-        <button onClick={() => setView("list")} className="text-sm text-amber-600 hover:text-amber-800 mb-4">
+        <button onClick={() => setView("list")} className="text-sm text-muted hover:text-ink mb-4">
           ← Back to list
         </button>
-        <h1 className="text-2xl font-bold text-amber-900 mb-6">New Editorial</h1>
+        <h1 className="text-3xl font-semibold text-ink mb-6">New Editorial</h1>
 
-        {error && <div className="bg-red-100 border border-red-300 text-red-700 text-sm rounded-lg px-4 py-2 mb-4">{error}</div>}
-        {success && <div className="bg-green-100 border border-green-300 text-green-700 text-sm rounded-lg px-4 py-2 mb-4">{success}</div>}
+        {error && <div className="bg-red-100 border border-red-300 text-red-700 text-sm px-4 py-2 mb-4">{error}</div>}
+        {success && <div className="bg-green-100 border border-green-300 text-green-700 text-sm px-4 py-2 mb-4">{success}</div>}
 
-        <div className="bg-white rounded-xl shadow-sm border border-yellow-200 p-5 space-y-4">
+        <div className="bg-white border border-rule p-5 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-amber-800 mb-1">Source language</label>
+            <label className="block text-sm font-medium text-ink mb-1">Source language</label>
             <select value={createLang} onChange={e => setCreateLang(e.target.value)}
-              className="border border-yellow-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-yellow-500">
+              className="border border-rule-strong px-3 py-2 text-sm focus:outline-none focus:border-ink">
               {LANG_OPTIONS.map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
             </select>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-amber-800 mb-1">Title (optional — auto-extracted from # heading)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Title (optional — auto-extracted from # heading)</label>
             <input value={createTitle} onChange={e => setCreateTitle(e.target.value)}
-              className="w-full border border-yellow-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-yellow-500"
+              className="w-full border border-rule-strong px-3 py-2 text-sm focus:outline-none focus:border-ink"
               placeholder="Editorial title" />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-amber-800 mb-1">Upload markdown file</label>
+            <label className="block text-sm font-medium text-ink mb-1">Upload markdown file</label>
             <input ref={fileInputRef} type="file" accept=".md,.txt,text/*" onChange={handleFileUpload}
-              className="text-sm text-amber-700" />
+              className="text-sm text-soft" />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-amber-800 mb-1">
+            <label className="block text-sm font-medium text-ink mb-1">
               Content {createContent ? `(${createContent.length.toLocaleString()} chars)` : ""}
             </label>
             <textarea value={createContent} onChange={e => setCreateContent(e.target.value)}
               rows={12}
-              className="w-full border border-yellow-300 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:border-yellow-500"
+              className="w-full border border-rule-strong px-3 py-2 text-sm font-mono focus:outline-none focus:border-ink"
               placeholder="Paste or upload your editorial markdown here..." />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-amber-800 mb-1">
-              Illustrations (optional) — referenced in the markdown as <code className="text-xs bg-amber-100 px-1 rounded">![alt](filename.jpg)</code>
+            <label className="block text-sm font-medium text-ink mb-1">
+              Illustrations (optional) — referenced in the markdown as <code className="text-xs bg-tint px-1">![alt](filename.jpg)</code>
             </label>
             <input ref={imageInputRef} type="file" accept="image/*" multiple
               onChange={e => setCreateImageFiles(Array.from(e.target.files ?? []))}
-              className="text-sm text-amber-700" />
+              className="text-sm text-soft" />
             {createImageFiles.length > 0 && (
-              <p className="text-xs text-amber-500 mt-1">{createImageFiles.length} file{createImageFiles.length !== 1 ? "s" : ""}: {createImageFiles.map(f => f.name).join(", ")}</p>
+              <p className="text-xs text-muted mt-1">{createImageFiles.length} file{createImageFiles.length !== 1 ? "s" : ""}: {createImageFiles.map(f => f.name).join(", ")}</p>
             )}
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-amber-800">
+          <label className="flex items-center gap-2 text-sm text-ink">
             <input type="checkbox" checked={createSubstack} onChange={e => setCreateSubstack(e.target.checked)}
-              className="rounded" />
+              />
             Post to Substack on publish
           </label>
 
           <div className="flex gap-3 pt-2">
             <button onClick={handleCreate} disabled={!!busy}
-              className="bg-amber-500 hover:bg-amber-600 text-white font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
+              className="bg-ink hover:bg-ink-soft text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50">
               {busy || "Create Editorial"}
             </button>
-            <button onClick={() => setView("list")} className="text-sm text-amber-600 hover:text-amber-800">
+            <button onClick={() => setView("list")} className="text-sm text-muted hover:text-ink">
               Cancel
             </button>
           </div>
@@ -505,117 +505,117 @@ export default function EditorialsPage() {
 
     return (
       <div>
-        <button onClick={() => { setView("list"); setSelected(null); }} className="text-sm text-amber-600 hover:text-amber-800 mb-4">
+        <button onClick={() => { setView("list"); setSelected(null); }} className="text-sm text-muted hover:text-ink mb-4">
           ← Back to list
         </button>
 
         <div className="flex items-center gap-3 mb-6">
-          <h1 className="text-2xl font-bold text-amber-900">
+          <h1 className="text-3xl font-semibold text-ink">
             {selected.article_emoji ?? "✍️"} {selected.title_en ?? selected.slug}
           </h1>
           {renderBadge(selected.status)}
         </div>
 
-        {error && <div className="bg-red-100 border border-red-300 text-red-700 text-sm rounded-lg px-4 py-2 mb-4">{error}</div>}
-        {success && <div className="bg-green-100 border border-green-300 text-green-700 text-sm rounded-lg px-4 py-2 mb-4">{success}</div>}
-        {busy && <div className="bg-blue-100 border border-blue-300 text-blue-700 text-sm rounded-lg px-4 py-2 mb-4 animate-pulse">{busy}</div>}
+        {error && <div className="bg-red-100 border border-red-300 text-red-700 text-sm px-4 py-2 mb-4">{error}</div>}
+        {success && <div className="bg-green-100 border border-green-300 text-green-700 text-sm px-4 py-2 mb-4">{success}</div>}
+        {busy && <div className="bg-blue-100 border border-blue-300 text-blue-700 text-sm px-4 py-2 mb-4 animate-pulse">{busy}</div>}
 
         {/* Action bar */}
         <div className="flex flex-wrap gap-3 mb-6">
           {isDraft && (
             <button onClick={handleTranslate} disabled={!!busy}
-              className="bg-blue-500 hover:bg-blue-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-              🌐 Translate &amp; Summarise
+              className="bg-ink hover:bg-ink-soft text-white font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
+              Translate &amp; Summarise
             </button>
           )}
           {isReady && (
             <>
               <button onClick={handleTranslate} disabled={!!busy}
-                className="bg-blue-400 hover:bg-blue-500 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-                🔄 Re-translate
+                className="bg-white hover:bg-panel text-ink border border-ink font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
+                Re-translate
               </button>
               <button onClick={handlePreview} disabled={!!busy}
-                className="bg-purple-500 hover:bg-purple-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-                👁 Preview
+                className="bg-white hover:bg-panel text-ink border border-ink font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
+                Preview
               </button>
               <button onClick={handlePublish} disabled={!!busy}
-                className="bg-green-500 hover:bg-green-600 text-white font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-                🚀 Publish
+                className="bg-accent hover:bg-accent-strong text-ink font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50">
+                Publish
               </button>
             </>
           )}
           {isScheduled && (
             <>
               <span className="text-sm text-blue-700 font-medium self-center">
-                📅 Scheduled: {selected.publish_date ? new Date(selected.publish_date).toLocaleString() : "—"}
+                Scheduled: {selected.publish_date ? new Date(selected.publish_date).toLocaleString() : "—"}
               </span>
               <button onClick={handleUnschedule} disabled={!!busy}
-                className="bg-orange-100 hover:bg-orange-200 text-orange-700 font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
+                className="bg-orange-100 hover:bg-orange-200 text-orange-700 font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
                 ✕ Unschedule
               </button>
             </>
           )}
           {audioEnabled && (isReady || isScheduled || isPublished) && selected.content_en && (
             <button onClick={() => handleGenerateAudio(selected.id)} disabled={!!busy}
-              className={`${selected.audio_generated_at ? "bg-teal-100 hover:bg-teal-200 text-teal-700" : "bg-teal-500 hover:bg-teal-600 text-white"} font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50`}>
-              {selected.audio_generated_at ? "🔄 Regenerate Audio" : "🎙 Generate Audio"}
+              className={`${selected.audio_generated_at ? "bg-tint hover:bg-tint-strong text-ink" : "bg-white hover:bg-panel text-ink border border-ink"} font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50`}>
+              {selected.audio_generated_at ? "Regenerate Audio" : "Generate Audio"}
             </button>
           )}
           {isPublished && (
             <>
               <button onClick={() => handlePostSubstack(selected.id)} disabled={!!busy}
-                className="bg-amber-500 hover:bg-amber-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-                📨 Post to Substack
+                className="bg-ink hover:bg-ink-soft text-white font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
+                Post to Substack
               </button>
               <button onClick={() => handlePostSocial(selected.id, selected.article_id)} disabled={!!busy}
-                className="bg-purple-500 hover:bg-purple-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-                📣 Post to Social
+                className="bg-white hover:bg-panel text-ink border border-ink font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
+                Post to Social
               </button>
               <button onClick={() => handleUnpublish(selected.id)} disabled={!!busy}
-                className="bg-orange-100 hover:bg-orange-200 text-orange-700 font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
+                className="bg-orange-100 hover:bg-orange-200 text-orange-700 font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
                 ↩ Unpublish
               </button>
             </>
           )}
           <button onClick={() => handleDelete(selected.id, isPublished)} disabled={!!busy}
-            className="bg-red-100 hover:bg-red-200 text-red-700 font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
-            🗑 Delete
+            className="bg-red-100 hover:bg-red-200 text-red-700 font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
+            Delete
           </button>
         </div>
 
         {/* Schedule picker — shown for ready editorials */}
         {isReady && (
-          <div className="bg-blue-50 rounded-xl border border-blue-200 p-4 mb-4 flex flex-wrap items-center gap-3">
-            <span className="text-sm font-semibold text-blue-800">📅 Schedule publication:</span>
+          <div className="bg-panel border border-rule p-4 mb-4 flex flex-wrap items-center gap-3">
+            <span className="text-sm font-semibold text-ink">Schedule publication:</span>
             <input
               type="datetime-local"
               value={scheduleDate}
               onChange={(e) => setScheduleDate(e.target.value)}
-              className="border border-blue-300 rounded-lg px-3 py-1.5 text-sm text-blue-900 bg-white"
+              className="border border-rule-strong px-3 py-1.5 text-sm text-ink bg-white"
             />
             <button onClick={handleSchedule} disabled={!!busy || !scheduleDate}
-              className="bg-blue-500 hover:bg-blue-600 text-white font-medium px-4 py-1.5 rounded-lg text-sm transition-colors disabled:opacity-50">
+              className="bg-ink hover:bg-ink-soft text-white font-medium px-4 py-1.5 text-sm transition-colors disabled:opacity-50">
               Schedule
             </button>
           </div>
         )}
 
         {/* Metadata */}
-        <div className="bg-white rounded-xl shadow-sm border border-yellow-200 p-5 mb-4">
-          <h2 className="text-sm font-semibold text-amber-800 mb-3">Details</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm text-amber-700">
-            <div><span className="text-amber-500">Slug:</span> {selected.slug}</div>
-            <div><span className="text-amber-500">Language:</span> {selected.source_language.toUpperCase()}</div>
-            <div><span className="text-amber-500">Created:</span> {new Date(selected.created_at).toLocaleString()}</div>
-            {selected.publish_date && <div><span className="text-amber-500">Scheduled:</span> {new Date(selected.publish_date).toLocaleString()}</div>}
-            {selected.published_at && <div><span className="text-amber-500">Published:</span> {new Date(selected.published_at).toLocaleString()}</div>}
-            {selected.substack_posted_at && <div><span className="text-amber-500">Substack:</span> {new Date(selected.substack_posted_at).toLocaleString()}</div>}
+        <div className="bg-white border border-rule p-5 mb-4">
+          <h2 className="text-xl font-semibold text-ink mb-3">Details</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm text-soft">
+            <div><span className="text-muted">Slug:</span> {selected.slug}</div>
+            <div><span className="text-muted">Language:</span> {selected.source_language.toUpperCase()}</div>
+            <div><span className="text-muted">Created:</span> {new Date(selected.created_at).toLocaleString()}</div>
+            {selected.publish_date && <div><span className="text-muted">Scheduled:</span> {new Date(selected.publish_date).toLocaleString()}</div>}
+            {selected.published_at && <div><span className="text-muted">Published:</span> {new Date(selected.published_at).toLocaleString()}</div>}
+            {selected.substack_posted_at && <div><span className="text-muted">Substack:</span> {new Date(selected.substack_posted_at).toLocaleString()}</div>}
             {selected.audio_generated_at && (
               <div className="col-span-2 md:col-span-4 flex flex-wrap items-center gap-3">
-                <span className="text-amber-500">Audio:</span> {new Date(selected.audio_generated_at).toLocaleString()}
+                <span className="text-muted">Audio:</span> {new Date(selected.audio_generated_at).toLocaleString()}
                 <audio controls preload="none" src={`https://positron.today/assets/editorials/audio/${selected.slug}-en.mp3`} className="h-8" />
                 <a href={`https://positron.today/assets/editorials/audio/${selected.slug}-en.mp3`} download
-                  className="text-xs text-teal-600 hover:text-teal-800 underline">
+                  className="text-xs text-ink hover:text-muted underline">
                   Download MP3
                 </a>
               </div>
@@ -628,38 +628,38 @@ export default function EditorialsPage() {
             {selected.image_filename && (() => {
               let names: string[] = [];
               try { const arr = JSON.parse(selected.image_filename); names = Array.isArray(arr) ? arr : [selected.image_filename]; } catch { names = [selected.image_filename]; }
-              return names.length > 0 ? <div className="col-span-2 md:col-span-4"><span className="text-amber-500">Images:</span> {names.join(", ")}</div> : null;
+              return names.length > 0 ? <div className="col-span-2 md:col-span-4"><span className="text-muted">Images:</span> {names.join(", ")}</div> : null;
             })()}
           </div>
         </div>
 
         {/* Titles & Summaries (editable when not published) */}
         {(isReady || isScheduled || isPublished) && (
-          <div className="bg-white rounded-xl shadow-sm border border-yellow-200 p-5 mb-4">
-            <h2 className="text-sm font-semibold text-amber-800 mb-3">Titles &amp; Summaries</h2>
+          <div className="bg-white border border-rule p-5 mb-4">
+            <h2 className="text-xl font-semibold text-ink mb-3">Titles &amp; Summaries</h2>
             <div className="space-y-3">
               {(["en", "nl", "fr"] as const).map(lang => (
                 <div key={lang} className="space-y-1">
-                  <label className="text-xs font-medium text-amber-600 uppercase">{lang} title</label>
+                  <label className="text-xs font-medium text-muted uppercase">{lang} title</label>
                   <input
                     value={editFields[`title_${lang}`] ?? ""}
                     onChange={e => setEditFields({ ...editFields, [`title_${lang}`]: e.target.value })}
                     disabled={isPublished}
-                    className="w-full border border-yellow-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-yellow-500 disabled:bg-gray-50"
+                    className="w-full border border-rule-strong px-3 py-1.5 text-sm focus:outline-none focus:border-ink disabled:bg-panel"
                   />
-                  <label className="text-xs font-medium text-amber-600 uppercase">{lang} summary</label>
+                  <label className="text-xs font-medium text-muted uppercase">{lang} summary</label>
                   <textarea
                     value={editFields[`summary_${lang}`] ?? ""}
                     onChange={e => setEditFields({ ...editFields, [`summary_${lang}`]: e.target.value })}
                     disabled={isPublished}
                     rows={3}
-                    className="w-full border border-yellow-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-yellow-500 disabled:bg-gray-50"
+                    className="w-full border border-rule-strong px-3 py-1.5 text-sm focus:outline-none focus:border-ink disabled:bg-panel"
                   />
                 </div>
               ))}
               {(isReady || isScheduled) && (
                 <button onClick={handleSaveEdits} disabled={!!busy}
-                  className="bg-amber-500 hover:bg-amber-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
+                  className="bg-ink hover:bg-ink-soft text-white font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
                   Save Changes
                 </button>
               )}
@@ -679,9 +679,9 @@ export default function EditorialsPage() {
           const charCount = content.length.toLocaleString();
           const canEdit = isReady || isScheduled;
           return (
-            <details key={lang} className="bg-white rounded-xl shadow-sm border border-yellow-200 mb-4">
-              <summary className="px-5 py-3 text-sm font-medium text-amber-800 cursor-pointer hover:bg-yellow-50">
-                {canEdit ? "✏️" : "📄"} Content — {lang.toUpperCase()} ({charCount} chars)
+            <details key={lang} className="bg-white border border-rule mb-4">
+              <summary className="px-5 py-3 text-sm font-medium text-ink cursor-pointer hover:bg-panel">
+                Content — {lang.toUpperCase()} ({charCount} chars)
               </summary>
               <div className="px-5 pb-4">
                 {canEdit ? (
@@ -689,10 +689,10 @@ export default function EditorialsPage() {
                     value={editFields[`content_${lang}`] ?? ""}
                     onChange={e => setEditFields({ ...editFields, [`content_${lang}`]: e.target.value })}
                     rows={20}
-                    className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-xs text-amber-700 font-mono focus:outline-none focus:border-yellow-500 bg-amber-50"
+                    className="w-full border border-rule-strong px-3 py-2 text-xs text-soft font-mono focus:outline-none focus:border-ink bg-panel"
                   />
                 ) : (
-                  <pre className="whitespace-pre-wrap text-xs text-amber-700 font-mono max-h-96 overflow-y-auto bg-amber-50 rounded-lg p-3">
+                  <pre className="whitespace-pre-wrap text-xs text-soft font-mono max-h-96 overflow-y-auto bg-panel p-3">
                     {content}
                   </pre>
                 )}
@@ -705,7 +705,7 @@ export default function EditorialsPage() {
         {(isReady || isScheduled) && (
           <div className="mb-4">
             <button onClick={handleSaveEdits} disabled={!!busy}
-              className="bg-amber-500 hover:bg-amber-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
+              className="bg-ink hover:bg-ink-soft text-white font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50">
               Save Changes
             </button>
           </div>
@@ -713,29 +713,29 @@ export default function EditorialsPage() {
 
         {/* Publish preview */}
         {preview && (
-          <div ref={previewRef} className="bg-white rounded-xl shadow-sm border-2 border-purple-300 p-5 mb-4">
+          <div ref={previewRef} className="bg-white border border-ink p-5 mb-4">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-semibold text-purple-800">👁 Preview</h2>
-              <button onClick={() => setPreview(null)} className="text-xs text-purple-500 hover:text-purple-700">Dismiss</button>
+              <h2 className="text-xl font-semibold text-ink">Preview</h2>
+              <button onClick={() => setPreview(null)} className="text-xs text-muted hover:text-ink">Dismiss</button>
             </div>
 
-            <div className="flex gap-1 mb-4 border-b border-purple-200">
+            <div className="flex gap-1 mb-4 border-b border-rule">
               <button onClick={() => setPreviewTab("rendered")}
-                className={`px-3 py-1.5 text-xs font-medium rounded-t-lg transition-colors ${previewTab === "rendered" ? "bg-purple-100 text-purple-800 border border-purple-200 border-b-white -mb-px" : "text-purple-500 hover:text-purple-700"}`}>
+                className={`px-3 py-1.5 text-xs font-medium transition-colors ${previewTab === "rendered" ? "bg-accent-soft text-ink border border-rule border-b-white -mb-px" : "text-muted hover:text-ink"}`}>
                 Rendered
               </button>
               <button onClick={() => setPreviewTab("source")}
-                className={`px-3 py-1.5 text-xs font-medium rounded-t-lg transition-colors ${previewTab === "source" ? "bg-purple-100 text-purple-800 border border-purple-200 border-b-white -mb-px" : "text-purple-500 hover:text-purple-700"}`}>
+                className={`px-3 py-1.5 text-xs font-medium transition-colors ${previewTab === "source" ? "bg-accent-soft text-ink border border-rule border-b-white -mb-px" : "text-muted hover:text-ink"}`}>
                 Source files
               </button>
             </div>
 
             {previewTab === "rendered" && selected && (
-              <div className="border border-purple-200 rounded-lg overflow-hidden">
+              <div className="border border-rule overflow-hidden">
                 <div style={{
-                  background: "#fffbeb",
+                  background: "#ffffff",
                   padding: "1.5rem",
-                  fontFamily: "system-ui, -apple-system, sans-serif",
+                  fontFamily: "var(--font-serif)",
                   maxHeight: "70vh",
                   overflowY: "auto",
                 }}>
@@ -746,33 +746,33 @@ export default function EditorialsPage() {
 
             {previewTab === "source" && (
               <div>
-                <p className="text-xs text-purple-600 mb-4">
+                <p className="text-xs text-muted mb-4">
                   Files that will be committed to GitHub on publish. Nothing has been sent yet.
                 </p>
 
                 {preview.images.length > 0 && (
                   <div className="mb-4">
-                    <h3 className="text-xs font-semibold text-purple-700 uppercase mb-1">Images ({preview.images.length})</h3>
-                    <ul className="text-xs text-amber-700 list-disc list-inside">
+                    <h3 className="text-xs font-semibold text-ink uppercase mb-1">Images ({preview.images.length})</h3>
+                    <ul className="text-xs text-soft list-disc list-inside">
                       {preview.images.map(p => <li key={p}>{p}</li>)}
                     </ul>
                   </div>
                 )}
 
                 <details open className="mb-4">
-                  <summary className="text-xs font-semibold text-purple-700 uppercase cursor-pointer mb-1">
+                  <summary className="text-xs font-semibold text-ink uppercase cursor-pointer mb-1">
                     Editorial page — <code className="font-normal">{preview.editorial.path}</code>
                   </summary>
-                  <pre className="whitespace-pre-wrap text-xs text-amber-700 font-mono max-h-96 overflow-y-auto bg-purple-50 rounded-lg p-3 mt-1">
+                  <pre className="whitespace-pre-wrap text-xs text-soft font-mono max-h-96 overflow-y-auto bg-panel p-3 mt-1">
                     {preview.editorial.content}
                   </pre>
                 </details>
 
                 <details className="mb-2">
-                  <summary className="text-xs font-semibold text-purple-700 uppercase cursor-pointer mb-1">
+                  <summary className="text-xs font-semibold text-ink uppercase cursor-pointer mb-1">
                     Homepage card — <code className="font-normal">{preview.card.path}</code>
                   </summary>
-                  <pre className="whitespace-pre-wrap text-xs text-amber-700 font-mono max-h-96 overflow-y-auto bg-purple-50 rounded-lg p-3 mt-1">
+                  <pre className="whitespace-pre-wrap text-xs text-soft font-mono max-h-96 overflow-y-auto bg-panel p-3 mt-1">
                     {preview.card.content}
                   </pre>
                 </details>
@@ -784,7 +784,7 @@ export default function EditorialsPage() {
     );
   }
 
-  return <p className="text-amber-600 text-sm">Loading editorial...</p>;
+  return <p className="text-muted text-sm">Loading editorial...</p>;
 }
 
 function simpleMarkdownToHtml(md: string): string {
@@ -853,15 +853,15 @@ ${url}`;
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-yellow-200 p-5 mb-4">
+    <div className="bg-white border border-rule p-5 mb-4">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold text-amber-800">📝 Substack Note</h2>
+        <h2 className="text-xl font-semibold text-ink">Substack Note</h2>
         <button onClick={handleCopy}
-          className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${copied ? "bg-green-100 text-green-700" : "bg-amber-100 hover:bg-amber-200 text-amber-700"}`}>
+          className={`text-xs font-medium px-3 py-1.5 transition-colors ${copied ? "bg-green-100 text-green-700" : "bg-tint hover:bg-tint-strong text-soft"}`}>
           {copied ? "✓ Copied!" : "Copy to clipboard"}
         </button>
       </div>
-      <pre className="whitespace-pre-wrap text-sm text-amber-900 bg-amber-50 rounded-lg p-4 font-sans leading-relaxed border border-amber-100">
+      <pre className="whitespace-pre-wrap text-sm text-ink bg-panel p-4 font-sans leading-relaxed border border-rule">
         {noteText}
       </pre>
     </div>
@@ -877,7 +877,6 @@ function rewriteImageSrcs(html: string, editorialId: number): string {
 }
 
 function EditorialRenderedPreview({ editorial }: { editorial: Editorial }) {
-  const emoji = editorial.article_emoji ?? "✍️";
   const title = editorial.title_en ?? editorial.slug;
   const titleNl = editorial.title_nl ?? title;
   const titleFr = editorial.title_fr ?? title;
@@ -887,29 +886,23 @@ function EditorialRenderedPreview({ editorial }: { editorial: Editorial }) {
   return (
     <>
       <style>{`
-        .ep-header { background:#f3e8ff; border:2px solid #c084fc; border-radius:1rem; padding:1.1rem; margin-bottom:1.25rem; }
-        .ep-emoji { font-size:2rem; margin-bottom:0.4rem; }
-        .ep-title { font-size:1.35rem; font-weight:700; color:#581c87; line-height:1.3; margin-bottom:0.6rem; }
-        .ep-meta { font-size:0.8rem; color:#7e22ce; }
-        .ep-author { font-weight:600; }
-        .ep-body { background:white; border-radius:1rem; padding:1.1rem; border:2px solid #c084fc; font-size:0.925rem; line-height:1.75; color:#451a03; }
-        .ep-body h1 { font-size:1.35rem; font-weight:700; color:#581c87; margin:1.5rem 0 0.75rem; }
-        .ep-body h2 { font-size:1.25rem; font-weight:700; color:#581c87; margin:1.5rem 0 0.75rem; }
-        .ep-body h3 { font-size:1.1rem; font-weight:600; color:#581c87; margin:1.25rem 0 0.5rem; }
+        .ep-header { border-top:4px solid #ffcc14; border-bottom:1px solid #121212; padding:1rem 0; margin-bottom:1.25rem; }
+        .ep-title { font-size:2rem; font-weight:600; color:#121212; line-height:1.12; margin-bottom:0.6rem; }
+        .ep-meta { font-family:var(--font-sans); font-size:0.8rem; color:#666666; }
+        .ep-author { font-weight:600; color:#121212; }
+        .ep-body { font-size:1.125rem; line-height:1.6; color:#121212; max-width:42rem; }
+        .ep-body h1, .ep-body h2 { font-size:1.5rem; font-weight:600; line-height:1.2; margin:1.75rem 0 0.75rem; }
+        .ep-body h3 { font-size:1.2rem; font-weight:600; margin:1.25rem 0 0.5rem; }
         .ep-body p { margin-bottom:1rem; }
         .ep-body ul, .ep-body ol { margin-bottom:1rem; padding-left:1.5rem; }
         .ep-body li { margin-bottom:0.35rem; }
-        .ep-body a { color:#7e22ce; text-decoration:underline; }
-        .ep-body img { max-width:100%; border-radius:0.5rem; margin:1rem 0; }
-        .ep-body blockquote { border-left:3px solid #c084fc; padding-left:1rem; color:#7e22ce; font-style:italic; margin:1rem 0; }
-        .ep-body hr { border:none; border-top:1px solid #c084fc; margin:1.5rem 0; }
-        .ep-lang-tabs { display:flex; gap:0.5rem; margin-bottom:1rem; }
-        .ep-lang-tab { padding:0.3rem 0.7rem; border-radius:0.375rem; font-size:0.75rem; font-weight:600; cursor:pointer; border:1px solid #c084fc; background:transparent; color:#7e22ce; }
-        .ep-lang-tab.active { background:#581c87; color:white; border-color:#581c87; }
+        .ep-body a { text-decoration:underline; text-decoration-color:#ffcc14; text-decoration-thickness:2px; text-underline-offset:3px; }
+        .ep-body img { max-width:100%; margin:1rem 0; }
+        .ep-body blockquote { border-left:4px solid #ffcc14; padding-left:1rem; font-style:italic; margin:1rem 0; }
+        .ep-body hr { border:none; border-top:1px solid #d8d8d8; margin:1.5rem 0; }
       `}</style>
 
       <div className="ep-header">
-        <div className="ep-emoji">{emoji}</div>
         <h1 className="ep-title">{title}</h1>
         <p className="ep-meta">
           <span className="ep-author">By Rik Van Bruggen</span> · {date}
@@ -920,19 +913,19 @@ function EditorialRenderedPreview({ editorial }: { editorial: Editorial }) {
 
       {(editorial.content_nl || editorial.content_fr) && (
         <details className="mt-4">
-          <summary className="text-xs text-purple-600 cursor-pointer hover:text-purple-800">
+          <summary className="text-xs text-muted cursor-pointer hover:text-ink">
             View NL/FR translations
           </summary>
           <div className="mt-2 space-y-3">
             {editorial.content_nl && (
               <div>
-                <p className="text-xs font-semibold text-purple-700 mb-1">🇳🇱 {titleNl}</p>
+                <p className="text-xs font-semibold text-ink mb-1">🇳🇱 {titleNl}</p>
                 <div className="ep-body text-sm" dangerouslySetInnerHTML={{ __html: rewriteImageSrcs(simpleMarkdownToHtml(editorial.content_nl), editorial.id) }} />
               </div>
             )}
             {editorial.content_fr && (
               <div>
-                <p className="text-xs font-semibold text-purple-700 mb-1">🇫🇷 {titleFr}</p>
+                <p className="text-xs font-semibold text-ink mb-1">🇫🇷 {titleFr}</p>
                 <div className="ep-body text-sm" dangerouslySetInnerHTML={{ __html: rewriteImageSrcs(simpleMarkdownToHtml(editorial.content_fr), editorial.id) }} />
               </div>
             )}

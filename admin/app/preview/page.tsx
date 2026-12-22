@@ -277,12 +277,12 @@ export default function PreviewPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-1 gap-3 flex-wrap">
-        <h1 className="text-2xl font-bold text-amber-900">Fetch &amp; Filter</h1>
+        <h1 className="text-3xl font-semibold text-ink">Fetch &amp; Filter</h1>
         <div className="flex gap-2">
           {fetching && (
             <button
               onClick={stopPipeline}
-              className="bg-red-500 hover:bg-red-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors"
+              className="bg-red-500 hover:bg-red-600 text-white font-medium px-4 py-2 text-sm transition-colors"
             >
               Stop
             </button>
@@ -290,21 +290,21 @@ export default function PreviewPage() {
           <button
             onClick={fetchNew}
             disabled={fetching}
-            className="bg-yellow-400 hover:bg-yellow-500 text-amber-900 font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+            className="bg-accent hover:bg-accent-strong text-ink font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50"
           >
             {fetching ? "Fetching…" : "Fetch new articles"}
           </button>
         </div>
       </div>
-      <p className="text-amber-700 text-sm mb-4">
+      <p className="text-soft text-sm mb-4">
         Review incoming articles. Approve the ones worth summarising, discard the rest.
       </p>
 
       {/* Active pipeline banner */}
       {fetching && (
-        <div className="bg-amber-100 border border-amber-300 rounded-xl px-5 py-3 mb-4 flex items-center gap-3">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
-          <span className="text-amber-800 text-sm font-medium">
+        <div className="bg-tint border border-rule-strong px-5 py-3 mb-4 flex items-center gap-3">
+          <span className="inline-block w-2.5 h-2.5 rounded-full bg-ink animate-pulse shrink-0" />
+          <span className="text-ink text-sm font-medium">
             {pipelineCounters.phase === "fetch"
               ? `Fetching articles from ${totalSources} sources…`
               : pipelineCounters.phase === "classify"
@@ -323,35 +323,35 @@ export default function PreviewPage() {
       )}
 
       {/* Manual URL input */}
-      <form onSubmit={addManualUrl} className="bg-white rounded-xl px-5 py-4 shadow-sm border border-yellow-200 mb-4 flex gap-3 items-center">
+      <form onSubmit={addManualUrl} className="bg-white px-5 py-4 border border-rule mb-4 flex gap-3 items-center">
         <input
           type="url"
           placeholder="Paste a URL to add manually…"
           value={manualUrl}
           onChange={e => { setManualUrl(e.target.value); setManualResult(null); }}
-          className="flex-1 border border-yellow-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-yellow-400 text-amber-900 placeholder:text-amber-300"
+          className="flex-1 border border-rule-strong px-3 py-2 text-sm focus:outline-none focus:border-ink text-ink placeholder:text-faint"
         />
         <button
           type="submit"
           disabled={manualLoading || !manualUrl.trim()}
-          className="bg-yellow-400 hover:bg-yellow-500 text-amber-900 font-medium px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50 shrink-0"
+          className="bg-accent hover:bg-accent-strong text-ink font-medium px-4 py-2 text-sm transition-colors disabled:opacity-50 shrink-0"
         >
           {manualLoading ? "Adding…" : "Add URL"}
         </button>
       </form>
       {manualResult && (
-        <div className={`rounded-lg px-4 py-2 text-sm mb-4 ${manualResult.ok ? "bg-green-50 border border-green-200 text-green-700" : "bg-red-50 border border-red-200 text-red-700"}`}>
+        <div className={`px-4 py-2 text-sm mb-4 ${manualResult.ok ? "bg-green-50 border border-green-200 text-green-700" : "bg-red-50 border border-red-200 text-red-700"}`}>
           {manualResult.message}
         </div>
       )}
 
       {/* ── Fetch log panel ── */}
       {(fetching || logs.length > 0) && (
-        <div className="bg-amber-950 rounded-xl mb-6 overflow-hidden shadow-lg">
+        <div className="bg-ink mb-6 overflow-hidden">
 
           {/* Progress bar */}
           <div className="px-4 pt-3 pb-2">
-            <div className="flex items-center justify-between text-xs text-amber-400 mb-1.5">
+            <div className="flex items-center justify-between text-xs text-console-muted mb-1.5">
               <span>
                 {fetching
                   ? progress < 50
@@ -365,9 +365,9 @@ export default function PreviewPage() {
               </span>
               <span>{progress}%</span>
             </div>
-            <div className="h-1.5 bg-amber-800 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-console-rule overflow-hidden">
               <div
-                className="h-full bg-yellow-400 rounded-full transition-all duration-300"
+                className="h-full bg-accent transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -375,41 +375,41 @@ export default function PreviewPage() {
 
           {/* Pipeline counters */}
           {(pipelineCounters.queued > 0 || pipelineCounters.classified > 0) && (
-            <div className="mx-4 mb-3 rounded-lg bg-amber-900/60 border border-amber-800 px-4 py-3">
+            <div className="mx-4 mb-3 bg-console-panel border border-console-rule px-4 py-3">
               <div className="flex items-center gap-3 text-xs flex-wrap">
                 <div className="flex items-center gap-1.5">
                   <span className="text-blue-300 font-semibold">{pipelineCounters.queued}</span>
-                  <span className="text-amber-500">fetched</span>
+                  <span className="text-console-muted">fetched</span>
                 </div>
-                <span className="text-amber-700">→</span>
+                <span className="text-console-muted">→</span>
                 <div className="flex items-center gap-1.5">
-                  <span className={`font-semibold ${pipelineCounters.queue_depth > 0 ? "text-yellow-300" : "text-amber-500"}`}>
+                  <span className={`font-semibold ${pipelineCounters.queue_depth > 0 ? "text-accent" : "text-console-muted"}`}>
                     {pipelineCounters.queue_depth}
                   </span>
-                  <span className="text-amber-500">in queue</span>
+                  <span className="text-console-muted">in queue</span>
                   {pipelineCounters.phase === "classify" && pipelineCounters.queue_depth > 0 && (
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse" />
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                   )}
                 </div>
-                <span className="text-amber-700">→</span>
+                <span className="text-console-muted">→</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-amber-300 font-semibold">{pipelineCounters.classified}</span>
-                  <span className="text-amber-500">classified</span>
+                  <span className="text-console font-semibold">{pipelineCounters.classified}</span>
+                  <span className="text-console-muted">classified</span>
                 </div>
-                <span className="text-amber-700">→</span>
+                <span className="text-console-muted">→</span>
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5">
                     <span className="text-green-400 font-semibold">{pipelineCounters.added}</span>
-                    <span className="text-amber-500">added</span>
+                    <span className="text-console-muted">added</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-red-400 font-semibold">{pipelineCounters.filtered}</span>
-                    <span className="text-amber-500">filtered</span>
+                    <span className="text-console-muted">filtered</span>
                   </div>
                   {pipelineCounters.errored > 0 && (
                     <div className="flex items-center gap-1.5">
                       <span className="text-orange-400 font-semibold">{pipelineCounters.errored}</span>
-                      <span className="text-amber-500">errored</span>
+                      <span className="text-console-muted">errored</span>
                     </div>
                   )}
                 </div>
@@ -424,51 +424,51 @@ export default function PreviewPage() {
           >
             {logs.map((line, i) => {
               if (line.type === "phase")
-                return <div key={i} className="text-yellow-200 font-bold mt-3 border-t border-amber-800 pt-2">▸ {line.label}</div>;
+                return <div key={i} className="text-accent font-bold mt-3 border-t border-console-rule pt-2">▸ {line.label}</div>;
               if (line.type === "start" && line.phase === "fetch-feeds")
-                return <div key={i} className="text-amber-400 mt-1">Found {line.totalSources} sources — scanning all</div>;
+                return <div key={i} className="text-console-muted mt-1">Found {line.totalSources} sources — scanning all</div>;
               if (line.type === "start" && line.phase === "classify")
-                return <div key={i} className="text-amber-400 mt-1">Queue depth: {line.queueDepth} — classifying batch of {line.batchSize}</div>;
+                return <div key={i} className="text-console-muted mt-1">Queue depth: {line.queueDepth} — classifying batch of {line.batchSize}</div>;
               if (line.type === "source")
                 return null;
               if (line.type === "item" && line.verdict === "queued")
                 return <div key={i} className="text-blue-300 pl-3">⏳ {line.title}</div>;
               if (line.type === "item")
-                return <div key={i} className="text-amber-300 pl-3">→ {line.title}{line.source ? <span className="text-amber-500"> · {line.source}</span> : null}</div>;
+                return <div key={i} className="text-console pl-3">→ {line.title}{line.source ? <span className="text-console-muted"> · {line.source}</span> : null}</div>;
               if (line.type === "result" && line.verdict === "added")
                 return <div key={i} className="text-green-400 pl-3">✓ {line.title}</div>;
               if (line.type === "result" && line.verdict === "filtered")
-                return <div key={i} className="text-red-400 pl-3">✗ {line.title}{line.reason ? <span className="text-red-600"> — {line.reason}</span> : null}</div>;
+                return <div key={i} className="text-red-400 pl-3">✗ {line.title}{line.reason ? <span className="text-red-400"> — {line.reason}</span> : null}</div>;
               if (line.type === "result" && line.verdict === "error")
-                return <div key={i} className="text-orange-400 pl-3">⚠ {line.title}{line.message ? <span className="text-orange-600"> — {line.message}</span> : null}</div>;
+                return <div key={i} className="text-orange-400 pl-3">⚠ {line.title}{line.message ? <span className="text-orange-400"> — {line.message}</span> : null}</div>;
               if (line.type === "source_done")
-                return <div key={i} className="text-amber-600 pl-3 pb-1">↳ +{line.queued} queued · {line.skipped} already known</div>;
+                return <div key={i} className="text-console-muted pl-3 pb-1">↳ +{line.queued} queued · {line.skipped} already known</div>;
               if (line.type === "source_error")
                 return <div key={i} className="text-orange-400 pl-3">⚠ {line.name}: {line.message}</div>;
               if (line.type === "done" && line.phase === "fetch-feeds")
                 return <div key={i} className="text-green-300 font-semibold mt-2">✅ Fetch done — {line.queued} queued · {line.skipped} skipped · queue depth {line.queueDepth}</div>;
               if (line.type === "done" && line.phase === "classify")
-                return <div key={i} className="text-green-300 font-semibold mt-2">✅ Classify done — {line.added} added · {line.filtered} filtered{line.errored ? ` · ${line.errored} errored` : ""} · queue depth {line.queueDepth}</div>;
+                return <div key={i} className="text-green-300 font-semibold mt-2">✅ Classify done — {line.added} added · {line.filtered} filtered{line.errored ?` · ${line.errored} errored` : ""} · queue depth {line.queueDepth}</div>;
               if (line.type === "fatal")
                 return <div key={i} className="text-red-300 font-semibold mt-2">💥 {line.message}</div>;
               if (line.type === "exporting")
-                return <div key={i} className="text-amber-400 mt-2">📤 Publishing rejection log to public site…</div>;
+                return <div key={i} className="text-console-muted mt-2">📤 Publishing rejection log to public site…</div>;
               if (line.type === "exported")
                 return <div key={i} className="text-green-400">✓ Public rejection log updated ({line.count} articles)</div>;
               if (line.type === "export_error")
                 return <div key={i} className="text-orange-400">⚠ Could not update public site: {line.message}</div>;
               return null;
             })}
-            {fetching && <div className="text-amber-700 animate-pulse mt-1">▌</div>}
+            {fetching && <div className="text-console-muted animate-pulse mt-1">▌</div>}
           </div>
 
           {/* Summary bar */}
           {hasAnyDone && (
-            <div className="border-t border-amber-800 px-4 py-2 flex gap-4 text-xs">
+            <div className="border-t border-console-rule px-4 py-2 flex gap-4 text-xs">
               <span className="text-green-400 font-semibold">+{totals.added} added</span>
               <span className="text-red-400">{totals.filtered} filtered</span>
               <span className="text-blue-300">{totals.queued} queued</span>
-              <span className="text-amber-600">{totals.skipped} skipped</span>
+              <span className="text-console-muted">{totals.skipped} skipped</span>
               {totals.errored > 0 && <span className="text-orange-400">{totals.errored} errored</span>}
             </div>
           )}
@@ -478,7 +478,7 @@ export default function PreviewPage() {
       {/* Article list */}
       <div className="flex flex-col gap-4">
         {articles.length === 0 && !fetching && (
-          <p className="text-amber-600 text-sm">
+          <p className="text-muted text-sm">
             No pending articles. Hit "Fetch new articles" to pull from your sources, or paste a URL above.
           </p>
         )}
@@ -488,7 +488,7 @@ export default function PreviewPage() {
           const body = (
           <>
             {article.duplicate_of && (
-              <div className="mb-3 flex items-start gap-2 bg-orange-50 border border-orange-200 rounded-lg px-3 py-2 text-xs text-orange-800">
+              <div className="mb-3 flex items-start gap-2 bg-orange-50 border border-orange-200 px-3 py-2 text-xs text-orange-800">
                 <span className="shrink-0">⚠</span>
                 <div className="min-w-0">
                   <p className="font-semibold">
@@ -510,52 +510,52 @@ export default function PreviewPage() {
             )}
             <div className="flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4">
               <div className="min-w-0">
-                <p className="text-xs text-amber-500 mb-1">
+                <p className="text-xs text-muted mb-1">
                   {article.source_name}
                   {article.source_language && (
-                    <span className="ml-2 inline-block bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded uppercase text-[10px] tracking-wide">
+                    <span className="ml-2 inline-block bg-tint text-soft px-1.5 py-0.5 uppercase text-[10px] tracking-wide">
                       {article.source_language}
                     </span>
                   )}
                 </p>
                 <a href={article.url} target="_blank" rel="noopener noreferrer"
-                  className="font-medium text-amber-900 hover:text-amber-600 transition-colors text-sm leading-snug">
+                  className="font-medium text-ink hover:text-muted transition-colors text-sm leading-snug">
                   {article.title}
                 </a>
                 {article.content && (
-                  <p className="text-xs text-amber-600 mt-2 line-clamp-3">{article.content}</p>
+                  <p className="text-xs text-muted mt-2 line-clamp-3">{article.content}</p>
                 )}
                 {(article.preview_title_en || article.preview_snippet_en) && (
-                  <div className="mt-2 border-l-2 border-blue-200 pl-2">
-                    <p className="text-[10px] text-blue-500 uppercase tracking-wide font-semibold">English preview</p>
+                  <div className="mt-2 border-l-2 border-accent pl-2">
+                    <p className="text-[10px] text-muted font-semibold">English preview</p>
                     {article.preview_title_en && (
-                      <p className="text-xs text-blue-800 font-medium mt-0.5">{article.preview_title_en}</p>
+                      <p className="text-xs text-ink font-medium mt-0.5">{article.preview_title_en}</p>
                     )}
                     {article.preview_snippet_en && (
-                      <p className="text-xs text-blue-700 mt-0.5">{article.preview_snippet_en}</p>
+                      <p className="text-xs text-soft mt-0.5">{article.preview_snippet_en}</p>
                     )}
                   </div>
                 )}
-                <p className="text-xs text-amber-400 mt-2">
+                <p className="text-xs text-muted mt-2">
                   {new Date(article.fetched_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                 </p>
                 {versions.length > 0 && (
                   <details className="mt-2 text-xs">
-                    <summary className="cursor-pointer text-amber-700 font-medium">
+                    <summary className="cursor-pointer text-soft font-medium">
                       Also covered by {versions.length} other {versions.length === 1 ? "outlet" : "outlets"}
                     </summary>
                     <ul className="mt-1.5 flex flex-col gap-1.5">
                       {versions.map(v => (
                         <li key={v.id} className="flex items-start gap-2">
                           <button onClick={() => updateStatus(v.id, "approved", article.id)}
-                            className="shrink-0 text-[11px] bg-green-50 hover:bg-green-100 text-green-700 px-2 py-0.5 rounded transition-colors">
+                            className="shrink-0 text-[11px] bg-green-50 hover:bg-green-100 text-green-700 px-2 py-0.5 transition-colors">
                             Use this one
                           </button>
                           <span className="min-w-0">
-                            <span className="text-amber-500">{v.source_name}</span>
+                            <span className="text-muted">{v.source_name}</span>
                             {" · "}
-                            <a href={v.url} target="_blank" rel="noopener noreferrer" className="text-amber-800 hover:text-amber-600">{v.title}</a>
-                            {v.preview_title_en && <span className="text-blue-700"> — {v.preview_title_en}</span>}
+                            <a href={v.url} target="_blank" rel="noopener noreferrer" className="text-ink hover:text-muted">{v.title}</a>
+                            {v.preview_title_en && <span className="text-soft"> — {v.preview_title_en}</span>}
                           </span>
                         </li>
                       ))}
@@ -565,11 +565,11 @@ export default function PreviewPage() {
               </div>
               <div className="flex gap-2 sm:shrink-0 flex-wrap">
                 <button onClick={() => updateStatus(article.id, "approved")}
-                  className="bg-green-100 hover:bg-green-200 text-green-700 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
+                  className="bg-green-100 hover:bg-green-200 text-green-700 text-xs font-medium px-3 py-1.5 transition-colors">
                   ✓ Approve
                 </button>
                 <button onClick={() => updateStatus(article.id, "discarded")}
-                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${article.duplicate_of ? "bg-orange-200 hover:bg-orange-300 text-orange-800" : "bg-gray-100 hover:bg-gray-200 text-gray-500"}`}>
+                  className={`text-xs font-medium px-3 py-1.5 transition-colors ${article.duplicate_of ? "bg-orange-200 hover:bg-orange-300 text-orange-800" : "bg-gray-100 hover:bg-gray-200 text-gray-500"}`}>
                   {versions.length > 0 ? `✕ Discard story (${versions.length + 1})` : "✕ Discard"}
                 </button>
               </div>
@@ -580,14 +580,14 @@ export default function PreviewPage() {
           // A story already decided on review arrives collapsed: visible, openable, out of the way.
           if (settled) {
             return (
-              <details key={article.id} className="bg-white/70 rounded-xl px-5 py-3 border border-dashed border-amber-200">
-                <summary className="cursor-pointer text-xs text-amber-600">
+              <details key={article.id} className="bg-white/70 px-5 py-3 border border-dashed border-rule">
+                <summary className="cursor-pointer text-xs text-muted">
                   <span className="font-semibold">
                     {article.story_state === "approved" ? "Already approved" : "You skipped this story"}
                   </span>
                   {article.story_history?.latest && <span className="italic"> — &ldquo;{article.story_history.latest}&rdquo;</span>}
                   <span> · new version: </span>
-                  <span className="text-amber-800">{article.preview_title_en || article.title}</span>
+                  <span className="text-ink">{article.preview_title_en || article.title}</span>
                   {versions.length > 0 && <span> (+{versions.length} more)</span>}
                 </summary>
                 <div className="mt-3">{body}</div>
@@ -596,7 +596,7 @@ export default function PreviewPage() {
           }
           return (
             <div key={article.id}
-              className={`bg-white rounded-xl p-5 shadow-sm border ${article.duplicate_of ? "border-orange-300 ring-1 ring-orange-100" : "border-yellow-200"}`}>
+              className={`bg-white p-5 border ${article.duplicate_of ? "border-orange-300 ring-1 ring-orange-100" : "border-rule"}`}>
               {body}
             </div>
           );

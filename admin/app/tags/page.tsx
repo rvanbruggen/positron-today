@@ -56,24 +56,24 @@ export default function TagsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-amber-900 mb-1">Tags</h1>
-      <p className="text-amber-700 text-sm mb-8">
+      <h1 className="text-3xl font-semibold text-ink mb-1">Tags</h1>
+      <p className="text-soft text-sm mb-8">
         Tags let you categorise articles. Each article can have multiple tags. Each tag gets an emoji for easy recognition.
       </p>
 
-      <div className="bg-white rounded-xl p-6 shadow-sm border border-yellow-200 mb-8">
-        <h2 className="font-semibold text-amber-900 mb-4">Add a tag</h2>
+      <div className="bg-white p-6 border border-rule mb-8">
+        <h2 className="text-xl font-semibold text-ink mb-4">Add a tag</h2>
         <form onSubmit={submit} className="flex flex-col gap-3">
           <div className="flex gap-3">
             <input
-              className="border border-yellow-200 rounded-lg px-3 py-2 text-sm flex-1 focus:outline-none focus:border-yellow-400"
+              className="border border-rule-strong px-3 py-2 text-sm flex-1 focus:outline-none focus:border-ink"
               placeholder="Tag name (e.g. Environment)"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               required
             />
             <input
-              className="border border-yellow-200 rounded-lg px-3 py-2 text-2xl w-16 text-center focus:outline-none focus:border-yellow-400"
+              className="border border-rule-strong px-3 py-2 text-2xl w-16 text-center focus:outline-none focus:border-ink"
               value={form.emoji}
               onChange={(e) => setForm({ ...form, emoji: e.target.value })}
               maxLength={2}
@@ -81,19 +81,19 @@ export default function TagsPage() {
             <button
               type="submit"
               disabled={loading}
-              className="bg-yellow-400 hover:bg-yellow-500 text-amber-900 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+              className="bg-accent hover:bg-accent-strong text-ink font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50"
             >
               {loading ? "Adding..." : "Add tag"}
             </button>
           </div>
           <div className="flex gap-2 flex-wrap">
-            <span className="text-xs text-amber-500">Quick pick:</span>
+            <span className="text-xs text-muted">Quick pick:</span>
             {EMOJI_SUGGESTIONS.map((e) => (
               <button
                 key={e}
                 type="button"
                 onClick={() => setForm({ ...form, emoji: e })}
-                className={`text-lg hover:scale-125 transition-transform ${form.emoji === e ? "ring-2 ring-yellow-400 rounded" : ""}`}
+                className={`text-lg hover:scale-125 transition-transform ${form.emoji === e ? "ring-2 ring-ink " : ""}`}
               >
                 {e}
               </button>
@@ -105,18 +105,18 @@ export default function TagsPage() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {tags.length === 0 && (
-          <p className="text-amber-600 text-sm col-span-3">No tags yet. Add one above.</p>
+          <p className="text-muted text-sm col-span-3">No tags yet. Add one above.</p>
         )}
         {tags.map((tag) => (
           <div
             key={tag.id}
-            className="bg-white rounded-xl px-4 py-3 shadow-sm border border-yellow-200 flex items-center justify-between"
+            className="bg-white px-4 py-3 border border-rule flex items-center justify-between"
           >
             <div className="flex items-center gap-2">
               <span className="text-xl">{tag.emoji}</span>
               <div>
-                <p className="font-medium text-amber-900 text-sm">{tag.name}</p>
-                <p className="text-xs text-amber-400">/{tag.slug}</p>
+                <p className="font-medium text-ink text-sm">{tag.name}</p>
+                <p className="text-xs text-muted">/{tag.slug}</p>
               </div>
             </div>
             <button

@@ -24,49 +24,48 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-amber-900 mb-1">Dashboard</h1>
-      <p className="text-amber-700 text-sm mb-8">
+      <h1 className="text-3xl font-semibold text-ink mb-1">Dashboard</h1>
+      <p className="text-soft text-sm mb-8">
         Good morning! Here&apos;s where things stand.
       </p>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
         {[
-          { label: "Active sources", value: stats.sources, href: "/sources", emoji: "📡" },
-          { label: "Topics", value: stats.topics, href: "/topics", emoji: "🏷️" },
-          { label: "Pending review", value: stats.pending, href: "/preview", emoji: "📬" },
-          { label: "Ready to publish", value: stats.scheduled, href: "/scheduled", emoji: "📅" },
+          { label: "Active sources", value: stats.sources, href: "/sources" },
+          { label: "Topics", value: stats.topics, href: "/topics" },
+          { label: "Pending review", value: stats.pending, href: "/preview" },
+          { label: "Ready to publish", value: stats.scheduled, href: "/scheduled" },
         ].map((stat) => (
           <Link
             key={stat.label}
             href={stat.href}
-            className="bg-white rounded-xl p-5 shadow-sm border border-yellow-200 hover:border-yellow-400 transition-colors"
+            className="bg-white p-5 border border-rule hover:border-ink transition-colors"
           >
-            <div className="text-2xl mb-1">{stat.emoji}</div>
-            <div className="text-3xl font-bold text-amber-900">{stat.value}</div>
-            <div className="text-sm text-amber-600 mt-1">{stat.label}</div>
+            <div className="font-serif text-4xl font-semibold text-ink">{stat.value}</div>
+            <div className="text-sm text-muted mt-1">{stat.label}</div>
           </Link>
         ))}
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-yellow-200">
-          <h2 className="font-semibold text-amber-900 mb-3">Quick actions</h2>
+        <div className="bg-white p-6 border border-rule">
+          <h2 className="text-xl font-semibold text-ink mb-3">Quick actions</h2>
           <div className="flex flex-col gap-2">
-            <Link href="/preview" className="text-sm text-amber-700 hover:text-amber-900">
+            <Link href="/preview" className="text-sm text-soft hover:text-ink">
               → Fetch &amp; review new articles manually
             </Link>
-            <Link href="/sources" className="text-sm text-amber-700 hover:text-amber-900">
+            <Link href="/sources" className="text-sm text-soft hover:text-ink">
               → Add a new source
             </Link>
-            <Link href="/scheduled" className="text-sm text-amber-700 hover:text-amber-900">
+            <Link href="/scheduled" className="text-sm text-soft hover:text-ink">
               → View upcoming publications
             </Link>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-yellow-200">
-          <h2 className="font-semibold text-amber-900 mb-3">About this system</h2>
-          <p className="text-sm text-amber-700 leading-relaxed">
+        <div className="bg-white p-6 border border-rule">
+          <h2 className="text-xl font-semibold text-ink mb-3">About this system</h2>
+          <p className="text-sm text-soft leading-relaxed">
             Positiviteiten curates positive news from around the world. Add sources,
             fetch articles, write summaries in Dutch, French and English, then publish
             to the public site.

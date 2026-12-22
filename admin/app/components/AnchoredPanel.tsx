@@ -88,7 +88,7 @@ export default function AnchoredPanel({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       style={{ position: "fixed", top: 0, left: 0, width, visibility: "hidden" }}
-      className="z-50 bg-white rounded-xl shadow-lg border border-yellow-200 text-left"
+      className="z-50 bg-white shadow-lg border border-ink text-left"
     >
       {children}
     </div>,

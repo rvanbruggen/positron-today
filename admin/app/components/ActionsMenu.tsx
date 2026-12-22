@@ -41,7 +41,7 @@ export default function ActionsMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Actions"
-        className="inline-flex items-center gap-1 px-2 h-7 rounded bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-medium transition-colors whitespace-nowrap"
+        className="inline-flex items-center gap-1 px-2 h-7 bg-tint hover:bg-tint-strong text-ink text-xs font-medium transition-colors whitespace-nowrap"
       >
         {busy ? "⏳" : done ? "✓" : null}
         {/* Just the arrow on phones, where the table is already tight. */}
@@ -51,20 +51,20 @@ export default function ActionsMenu({
       <AnchoredPanel anchor={anchor} open={open} onClose={close} width={250}>
         <ul role="menu" className="py-1">
           {items.map((item) => (
-            <li key={item.key} role="none" className={item.separated ? "border-t border-yellow-100 mt-1 pt-1" : ""}>
+            <li key={item.key} role="none" className={item.separated ? "border-t border-rule mt-1 pt-1" : ""}>
               <button
                 role="menuitem"
                 type="button"
                 disabled={item.disabled}
                 onClick={() => { setOpen(false); item.onSelect(); }}
                 className={`w-full flex items-start gap-2.5 px-3 py-1.5 text-left text-sm transition-colors disabled:opacity-40 disabled:cursor-default ${
-                  item.danger ? "text-red-600 hover:bg-red-50" : "text-amber-900 hover:bg-amber-50"
+                  item.danger ? "text-red-600 hover:bg-red-50" : "text-ink hover:bg-panel"
                 }`}
               >
                 <span aria-hidden className="w-4 shrink-0 text-center leading-5">{item.icon}</span>
                 <span className="min-w-0">
                   <span className="block leading-5">{item.label}</span>
-                  {item.hint && <span className="block text-[11px] text-amber-500 leading-tight">{item.hint}</span>}
+                  {item.hint && <span className="block text-[11px] text-muted leading-tight">{item.hint}</span>}
                 </span>
               </button>
             </li>

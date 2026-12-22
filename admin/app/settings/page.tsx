@@ -112,14 +112,14 @@ const ANTHROPIC_MODELS = [
 const OPENAI_FALLBACK_MODEL = "gpt-6-luna";
 
 const PLATFORM_META: Record<string, { label: string; emoji: string; color: string }> = {
-  bluesky:   { label: "Bluesky",   emoji: "🦋", color: "bg-sky-100 text-sky-700" },
-  x:         { label: "X",         emoji: "✖",  color: "bg-gray-100 text-gray-700" },
-  threads:   { label: "Threads",   emoji: "🧵", color: "bg-gray-100 text-gray-800" },
-  facebook:  { label: "Facebook",  emoji: "👤", color: "bg-blue-100 text-blue-700" },
-  instagram: { label: "Instagram", emoji: "📸", color: "bg-pink-100 text-pink-700" },
-  tiktok:    { label: "TikTok",    emoji: "🎵", color: "bg-gray-100 text-gray-800" },
+  bluesky:   { label: "Bluesky",   emoji: "🦋", color: "bg-tint text-ink" },
+  x:         { label: "X",         emoji: "✖",  color: "bg-tint text-ink" },
+  threads:   { label: "Threads",   emoji: "🧵", color: "bg-tint text-ink" },
+  facebook:  { label: "Facebook",  emoji: "👤", color: "bg-tint text-ink" },
+  instagram: { label: "Instagram", emoji: "📸", color: "bg-tint text-ink" },
+  tiktok:    { label: "TikTok",    emoji: "🎵", color: "bg-tint text-ink" },
   youtube:   { label: "YouTube",   emoji: "▶️", color: "bg-red-100 text-red-700" },
-  linkedin:  { label: "LinkedIn",  emoji: "💼", color: "bg-blue-100 text-blue-800" },
+  linkedin:  { label: "LinkedIn",  emoji: "💼", color: "bg-tint text-ink" },
 };
 
 const PROVIDER_LABELS: Record<Provider, string> = {
@@ -149,7 +149,7 @@ function formatPrice(m: OpenRouterModelOption | undefined): string {
 const GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite";
 
 function Badge({ ok }: { ok: boolean | null }) {
-  if (ok === null) return <span className="text-xs text-amber-400">checking…</span>;
+  if (ok === null) return <span className="text-xs text-muted">checking…</span>;
   return ok
     ? <span className="text-xs text-green-600 font-medium">● reachable</span>
     : <span className="text-xs text-red-500 font-medium">● unreachable</span>;
@@ -556,12 +556,12 @@ export default function SettingsPage() {
 
   if (loadError) {
     return (
-      <div className="bg-red-50 border border-red-200 rounded-xl p-5 max-w-xl">
+      <div className="bg-red-50 border border-red-200 p-5 max-w-xl">
         <p className="font-semibold text-red-700 mb-1">Could not load settings</p>
         <p className="text-sm text-red-600 mb-3">{loadError}</p>
         <p className="text-xs text-red-500">
-          Restart the admin dev server (<code className="font-mono bg-red-100 px-1 rounded">npm run dev</code>) so the
-          database migration that creates the <code className="font-mono bg-red-100 px-1 rounded">settings</code> table runs,
+          Restart the admin dev server (<code className="font-mono bg-red-100 px-1">npm run dev</code>) so the
+          database migration that creates the <code className="font-mono bg-red-100 px-1">settings</code> table runs,
           then reload this page.
         </p>
       </div>
@@ -569,7 +569,7 @@ export default function SettingsPage() {
   }
 
   if (!settings) {
-    return <p className="text-amber-600 text-sm">Loading settings…</p>;
+    return <p className="text-muted text-sm">Loading settings…</p>;
   }
 
   const filterHasOverride = settings.filter_prompt_override !== "";
@@ -587,7 +587,7 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-2xl font-bold text-amber-900 mb-8">Settings</h1>
+      <h1 className="text-3xl font-semibold text-ink mb-8">Settings</h1>
 
       {/* ── Model choices ──
           Every task that calls a model is picked here, next to the provider
@@ -595,26 +595,26 @@ export default function SettingsPage() {
           lives in the "How to choose" pop-up, not on the page. */}
       <div className="mb-10">
         <div className="flex items-center justify-between gap-3 mb-3">
-          <h2 className="text-base font-semibold text-amber-900">🧠 Model choices</h2>
+          <h2 className="text-xl font-semibold text-ink">Model choices</h2>
           <button
             type="button"
             onClick={() => setModelHelpOpen(true)}
-            className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+            className="text-xs bg-tint hover:bg-tint-strong text-ink font-medium px-3 py-1.5 transition-colors whitespace-nowrap"
           >
             ⓘ How to choose
           </button>
         </div>
 
-        <div className="bg-white border border-yellow-200 rounded-xl divide-y divide-yellow-100">
+        <div className="bg-white border border-rule divide-y divide-rule">
           {MODEL_SLOTS.map(slot => (
             <div key={slot.key} className="p-5">
               <div className="flex items-baseline justify-between gap-3 mb-2">
-                <p className="text-sm font-semibold text-amber-900">{slot.label}</p>
+                <p className="text-sm font-semibold text-ink">{slot.label}</p>
                 {slot.key === "fold" && settings.fold_enabled !== "true" && (
-                  <span className="text-xs text-amber-400">folding is off</span>
+                  <span className="text-xs text-muted">folding is off</span>
                 )}
                 {slot.key === "neverskip" && !settings.neverskip_run_time && (
-                  <span className="text-xs text-amber-400">weekly run is off</span>
+                  <span className="text-xs text-muted">weekly run is off</span>
                 )}
               </div>
               <ProviderRow
@@ -631,8 +631,8 @@ export default function SettingsPage() {
           ))}
 
           {/* Provider connections */}
-          <div className="p-5 bg-amber-50/40">
-            <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-3">Provider connections</p>
+          <div className="p-5 bg-panel/40">
+            <p className="text-xs font-semibold text-soft mb-3">Provider connections</p>
             <div className="space-y-3">
               <ConnectionRow name="Gemini" envVar="GEMINI_API_KEY" ok={geminiOk} checking={checkingGemini} error={geminiError} onTest={() => checkGemini()} />
               <ConnectionRow name="OpenAI" envVar="OPENAI_API_KEY" ok={openaiOk} checking={checkingOpenai} error={openaiError} onTest={() => checkOpenai()} />
@@ -656,20 +656,20 @@ export default function SettingsPage() {
               {/* OpenRouter host settings, sent as `provider` with every call */}
               <div className="pl-1">
                 <div className="flex items-center justify-between gap-3 mb-1">
-                  <label className="text-xs font-medium text-amber-700">
-                    OpenRouter host settings <span className="font-normal text-amber-500">(JSON, see How to choose)</span>
+                  <label className="text-xs font-medium text-soft">
+                    OpenRouter host settings <span className="font-normal text-muted">(JSON, see How to choose)</span>
                   </label>
                   <button
                     type="button"
                     onClick={() => patch("openrouter_provider_prefs", DEFAULT_OPENROUTER_PROVIDER_PREFS)}
-                    className="text-xs text-amber-600 hover:text-amber-800 underline"
+                    className="text-xs text-muted hover:text-ink underline"
                   >
                     Reset
                   </button>
                 </div>
                 <textarea
                   rows={5}
-                  className="w-full border border-yellow-200 rounded-lg px-2 py-1 text-xs font-mono bg-white focus:outline-none focus:border-yellow-400 resize-y"
+                  className="w-full border border-rule-strong px-2 py-1 text-xs font-mono bg-white focus:outline-none focus:border-ink resize-y"
                   value={settings.openrouter_provider_prefs ?? ""}
                   onChange={e => patch("openrouter_provider_prefs", e.target.value)}
                   placeholder="{} — empty means OpenRouter's default routing, any host"
@@ -687,7 +687,7 @@ export default function SettingsPage() {
                 detail={ollamaModels.length > 0 ? <>{ollamaModels.length} pulled models</> : null}
                 input={
                   <input
-                    className="border border-yellow-200 rounded-lg px-2 py-1 text-xs flex-1 min-w-[180px] bg-white focus:outline-none focus:border-yellow-400 font-mono"
+                    className="border border-rule-strong px-2 py-1 text-xs flex-1 min-w-[180px] bg-white focus:outline-none focus:border-ink font-mono"
                     value={settings.ollama_base_url}
                     onChange={e => patch("ollama_base_url", e.target.value)}
                     placeholder="http://localhost:11434"
@@ -696,17 +696,17 @@ export default function SettingsPage() {
               />
               {ollamaOk === false && (
                 <p className="text-xs text-red-600">
-                  Ollama is not running — start it with <code className="font-mono bg-red-100 px-1 rounded">ollama serve</code>.
+                  Ollama is not running — start it with <code className="font-mono bg-red-100 px-1">ollama serve</code>.
                 </p>
               )}
             </div>
           </div>
 
           <div className="p-5 flex items-center gap-4">
-            <button onClick={save} disabled={saving} className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
+            <button onClick={save} disabled={saving} className="bg-ink hover:bg-ink-soft text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50">
               {saving ? "Saving…" : "Save model choices"}
             </button>
-            {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
+            {saveMsg && <p className="text-sm text-muted">{saveMsg}</p>}
           </div>
         </div>
       </div>
@@ -730,17 +730,17 @@ export default function SettingsPage() {
 
       {/* ── Prompts ── */}
       <div className="mb-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-3">Prompts</h2>
-        <div className="bg-white border border-yellow-200 rounded-xl p-5 space-y-6">
+        <h2 className="text-xl font-semibold text-ink mb-3">Prompts</h2>
+        <div className="bg-white border border-rule p-5 space-y-6">
           {/* Filter instructions */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-medium text-amber-700">
+              <label className="block text-xs font-medium text-soft">
                 Positivity filter instructions
                 {filterHasOverride ? " — custom" : " — default"}
               </label>
               {filterHasOverride && (
-                <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-medium">
+                <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 font-medium">
                   customised
                 </span>
               )}
@@ -750,24 +750,24 @@ export default function SettingsPage() {
               readOnly={!filterHasOverride}
               value={filterInstructionsPreview}
               onChange={e => patch("filter_prompt_override", e.target.value)}
-              className={`w-full border rounded-lg px-3 py-2 text-xs font-mono leading-relaxed focus:outline-none resize-y transition-colors ${
+              className={`w-full border px-3 py-2 text-xs font-mono leading-relaxed focus:outline-none resize-y transition-colors ${
                 filterHasOverride
                   ? "border-orange-300 bg-white focus:border-orange-400"
-                  : "border-yellow-200 bg-amber-50 text-amber-700 cursor-default"
+                  : "border-rule bg-panel text-soft cursor-default"
               }`}
             />
             <div className="flex gap-2 mt-2">
               {!filterHasOverride ? (
                 <button
                   onClick={() => patch("filter_prompt_override", DEFAULT_FILTER_INSTRUCTIONS)}
-                  className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
+                  className="text-xs bg-tint hover:bg-tint-strong text-ink font-medium px-3 py-1.5 transition-colors"
                 >
                   Customise instructions
                 </button>
               ) : (
                 <button
                   onClick={() => patch("filter_prompt_override", "")}
-                  className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
+                  className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-3 py-1.5 transition-colors"
                 >
                   Reset to default
                 </button>
@@ -776,14 +776,14 @@ export default function SettingsPage() {
           </div>
 
           {/* Summarise style */}
-          <div className="pt-5 border-t border-yellow-100">
+          <div className="pt-5 border-t border-rule">
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-medium text-amber-700">
+              <label className="block text-xs font-medium text-soft">
                 Summarisation voice &amp; style
                 {summariseHasOverride ? " — custom" : " — default"}
               </label>
               {summariseHasOverride && (
-                <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-medium">
+                <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 font-medium">
                   customised
                 </span>
               )}
@@ -793,24 +793,24 @@ export default function SettingsPage() {
               readOnly={!summariseHasOverride}
               value={summariseStylePreview}
               onChange={e => patch("summarise_style_override", e.target.value)}
-              className={`w-full border rounded-lg px-3 py-2 text-xs font-mono leading-relaxed focus:outline-none resize-y transition-colors ${
+              className={`w-full border px-3 py-2 text-xs font-mono leading-relaxed focus:outline-none resize-y transition-colors ${
                 summariseHasOverride
                   ? "border-orange-300 bg-white focus:border-orange-400"
-                  : "border-yellow-200 bg-amber-50 text-amber-700 cursor-default"
+                  : "border-rule bg-panel text-soft cursor-default"
               }`}
             />
             <div className="flex gap-2 mt-2">
               {!summariseHasOverride ? (
                 <button
                   onClick={() => patch("summarise_style_override", DEFAULT_SUMMARISE_STYLE)}
-                  className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
+                  className="text-xs bg-tint hover:bg-tint-strong text-ink font-medium px-3 py-1.5 transition-colors"
                 >
                   ✎ Customise style
                 </button>
               ) : (
                 <button
                   onClick={() => patch("summarise_style_override", "")}
-                  className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-3 py-1.5 rounded-lg transition-colors"
+                  className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-3 py-1.5 transition-colors"
                 >
                   ↩ Reset to default
                 </button>
@@ -818,26 +818,26 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 pt-4 border-t border-yellow-100">
-            <button onClick={save} disabled={saving} className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50">
+          <div className="flex items-center gap-4 pt-4 border-t border-rule">
+            <button onClick={save} disabled={saving} className="bg-ink hover:bg-ink-soft text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50">
               {saving ? "Saving…" : "Save"}
             </button>
-            {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
+            {saveMsg && <p className="text-sm text-muted">{saveMsg}</p>}
           </div>
         </div>
       </div>
 
       {/* ── Analytics ── */}
-      <div className="mt-6 bg-white border border-yellow-200 rounded-xl p-5 flex items-center justify-between">
+      <div className="mt-6 bg-white border border-rule p-5 flex items-center justify-between">
         <div>
-          <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-0.5">Analytics</p>
-          <p className="text-xs text-amber-600">Umami — privacy-friendly, no cookies</p>
+          <p className="text-xs font-semibold text-soft mb-0.5">Analytics</p>
+          <p className="text-xs text-muted">Umami — privacy-friendly, no cookies</p>
         </div>
         <a
           href="https://cloud.umami.is/analytics/eu/websites"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-lg transition-colors whitespace-nowrap"
+          className="text-sm bg-tint hover:bg-tint-strong text-ink font-medium px-4 py-2 transition-colors whitespace-nowrap"
         >
           Open Umami dashboard ↗
         </a>
@@ -845,14 +845,14 @@ export default function SettingsPage() {
 
       {/* ── Positronitron ── */}
       <div className="mt-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-0.5">⚡ Positronitron</h2>
-        <p className="text-xs text-amber-600 mb-3">
+        <h2 className="text-xl font-semibold text-ink mb-0.5">Positronitron</h2>
+        <p className="text-xs text-muted mb-3">
           Autonomous publishing mode. A scheduled job can handle any combination of fetching,
           filtering, summarising and publishing — pick how far the pipeline runs on its own.
         </p>
-        <div className={`border rounded-xl p-5 transition-colors ${settings?.positronitron_mode && settings.positronitron_mode !== "off" ? "bg-green-50 border-green-300" : "bg-white border-yellow-200"}`}>
+        <div className={`border p-5 transition-colors ${settings?.positronitron_mode && settings.positronitron_mode !== "off" ? "bg-green-50 border-green-300" : "bg-white border-rule"}`}>
           <div className="mb-4">
-            <label className="text-xs text-amber-700 font-medium block mb-2">Automation mode</label>
+            <label className="text-xs text-soft font-medium block mb-2">Automation mode</label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {POSITRONITRON_MODES.map((m) => {
                 const selected = settings?.positronitron_mode === m;
@@ -862,43 +862,43 @@ export default function SettingsPage() {
                     key={m}
                     type="button"
                     onClick={() => setSettings((s) => s ? { ...s, positronitron_mode: m } : s)}
-                    className={`text-left border rounded-lg px-3 py-2 transition-colors ${selected ? "bg-green-500 border-green-600 text-white" : "bg-white border-yellow-200 text-amber-800 hover:border-yellow-400"}`}
+                    className={`text-left border px-3 py-2 transition-colors ${selected ? "bg-green-500 border-green-600 text-white" : "bg-white border-rule text-ink hover:border-ink"}`}
                     aria-pressed={selected}
                   >
                     <div className="flex items-baseline gap-2">
                       <span className="text-sm font-semibold">{meta.label}</span>
-                      <span className={`text-[11px] ${selected ? "text-green-100" : "text-amber-500"}`}>{meta.tagline}</span>
+                      <span className={`text-[11px] ${selected ? "text-green-100" : "text-muted"}`}>{meta.tagline}</span>
                     </div>
-                    <p className={`text-[11px] mt-1 leading-snug ${selected ? "text-green-50" : "text-amber-600"}`}>{meta.description}</p>
+                    <p className={`text-[11px] mt-1 leading-snug ${selected ? "text-green-50" : "text-muted"}`}>{meta.description}</p>
                   </button>
                 );
               })}
             </div>
           </div>
           <div className={`flex items-center gap-3 ${settings?.positronitron_mode === "off" ? "opacity-50" : ""}`}>
-            <label className="text-xs text-amber-700 font-medium whitespace-nowrap">Articles per batch:</label>
+            <label className="text-xs text-soft font-medium whitespace-nowrap">Articles per batch:</label>
             <input
               type="number"
               min={1}
               max={10}
               value={settings?.positronitron_count ?? "3"}
               onChange={(e) => setSettings((s) => s ? { ...s, positronitron_count: e.target.value } : s)}
-              className="border border-yellow-200 rounded px-2 py-1 text-sm w-16 text-amber-800 focus:outline-none focus:border-yellow-400"
+              className="border border-rule-strong px-2 py-1 text-sm w-16 text-ink focus:outline-none focus:border-ink"
             />
-            <span className="text-xs text-amber-500">most positive articles selected per run</span>
+            <span className="text-xs text-muted">most positive articles selected per run</span>
           </div>
-          <div className={`mt-4 pt-4 border-t border-yellow-100 ${settings?.positronitron_mode === "off" ? "opacity-50" : ""}`}>
-            <label className="text-xs text-amber-700 font-medium">Source confidence weights:</label>
+          <div className={`mt-4 pt-4 border-t border-rule ${settings?.positronitron_mode === "off" ? "opacity-50" : ""}`}>
+            <label className="text-xs text-soft font-medium">Source confidence weights:</label>
             <div className="flex items-center gap-3 mt-1.5 flex-wrap">
               {weightsInfo ? (
-                <span className="text-xs text-amber-600">
+                <span className="text-xs text-muted">
                   {weightsInfo.source_count} sources, {(weightsInfo.global_confidence * 100).toFixed(1)}% global confidence
-                  <span className="text-amber-400 ml-1">
+                  <span className="text-muted ml-1">
                     (computed {new Date(weightsInfo.computed_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })})
                   </span>
                 </span>
               ) : (
-                <span className="text-xs text-amber-400">Not yet computed</span>
+                <span className="text-xs text-muted">Not yet computed</span>
               )}
               <button
                 onClick={async () => {
@@ -921,19 +921,19 @@ export default function SettingsPage() {
                   }
                 }}
                 disabled={weightsComputing}
-                className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+                className="text-xs bg-tint hover:bg-tint-strong text-ink font-medium px-3 py-1.5 transition-colors disabled:opacity-50 whitespace-nowrap"
               >
                 {weightsComputing ? "Computing…" : "Recompute weights"}
               </button>
-              {weightsMsg && <span className="text-xs text-amber-600">{weightsMsg}</span>}
+              {weightsMsg && <span className="text-xs text-muted">{weightsMsg}</span>}
             </div>
-            <p className="text-[11px] text-amber-400 mt-1">
+            <p className="text-[11px] text-muted mt-1">
               Weights are auto-recomputed when switching to full automation. Recompute manually after a batch of approvals/discards.
             </p>
           </div>
 
           <div className={`mt-4 ${settings?.positronitron_mode === "off" ? "opacity-50" : ""}`}>
-            <label className="text-xs text-amber-700 font-medium">Run schedule:</label>
+            <label className="text-xs text-soft font-medium">Run schedule:</label>
             <div className="flex flex-wrap items-center gap-2 mt-1.5">
               {runTimes.map((time, i) => (
                 <div key={i} className="flex items-center gap-1">
@@ -945,7 +945,7 @@ export default function SettingsPage() {
                       updated[i] = e.target.value;
                       setRunTimes(updated);
                     }}
-                    className="border border-yellow-200 rounded px-2 py-1 text-sm text-amber-800 focus:outline-none focus:border-yellow-400"
+                    className="border border-rule-strong px-2 py-1 text-sm text-ink focus:outline-none focus:border-ink"
                   />
                   {runTimes.length > 1 && (
                     <button
@@ -958,10 +958,10 @@ export default function SettingsPage() {
               ))}
               <button
                 onClick={() => setRunTimes([...runTimes, "12:00"])}
-                className="text-xs text-amber-600 hover:text-amber-800 border border-dashed border-yellow-300 rounded px-2 py-1"
+                className="text-xs text-muted hover:text-ink border border-dashed border-rule-strong px-2 py-1"
               >+ Add time</button>
             </div>
-            <p className="text-[11px] text-amber-400 mt-1">Add as many daily run times as you like. Changes take effect after saving.</p>
+            <p className="text-[11px] text-muted mt-1">Add as many daily run times as you like. Changes take effect after saving.</p>
           </div>
 
           {/* ── Active prompts preview ──
@@ -970,41 +970,41 @@ export default function SettingsPage() {
               so editing the textareas higher up on this page is what changes
               what shows here — but until a user opens those sections it isn't
               obvious that auto picks them up. */}
-          <div className={`mt-4 pt-4 border-t border-yellow-100 ${settings?.positronitron_mode === "off" ? "opacity-50" : ""}`}>
-            <div className="text-xs text-amber-700 font-medium mb-2">
+          <div className={`mt-4 pt-4 border-t border-rule ${settings?.positronitron_mode === "off" ? "opacity-50" : ""}`}>
+            <div className="text-xs text-soft font-medium mb-2">
               Prompts the next auto run will use
             </div>
 
-            <details className="mb-2 border border-yellow-200 rounded-lg bg-amber-50">
+            <details className="mb-2 border border-rule bg-panel">
               <summary className="cursor-pointer px-3 py-2 text-xs select-none">
-                <span className="font-medium text-amber-800">Positivity filter:</span>{" "}
-                <span className="text-amber-600">
+                <span className="font-medium text-ink">Positivity filter:</span>{""}
+                <span className="text-muted">
                   {filterHasOverride ? "custom override" : "default"}
                 </span>
               </summary>
-              <pre className="px-3 py-2 text-[11px] text-amber-700 whitespace-pre-wrap font-mono leading-relaxed border-t border-yellow-200 bg-white rounded-b-lg overflow-x-auto">{filterInstructionsPreview}</pre>
+              <pre className="px-3 py-2 text-[11px] text-soft whitespace-pre-wrap font-mono leading-relaxed border-t border-rule bg-white overflow-x-auto">{filterInstructionsPreview}</pre>
             </details>
 
-            <details className="border border-yellow-200 rounded-lg bg-amber-50">
+            <details className="border border-rule bg-panel">
               <summary className="cursor-pointer px-3 py-2 text-xs select-none">
-                <span className="font-medium text-amber-800">Summarisation style:</span>{" "}
-                <span className="text-amber-600">
+                <span className="font-medium text-ink">Summarisation style:</span>{""}
+                <span className="text-muted">
                   {summariseHasOverride ? "custom override" : "default style"}
                 </span>
               </summary>
-              <pre className="px-3 py-2 text-[11px] text-amber-700 whitespace-pre-wrap font-mono leading-relaxed border-t border-yellow-200 bg-white rounded-b-lg overflow-x-auto">{summariseStylePreview}</pre>
+              <pre className="px-3 py-2 text-[11px] text-soft whitespace-pre-wrap font-mono leading-relaxed border-t border-rule bg-white overflow-x-auto">{summariseStylePreview}</pre>
             </details>
 
-            <p className="text-[11px] text-amber-500 mt-2 leading-relaxed">
+            <p className="text-[11px] text-muted mt-2 leading-relaxed">
               These are the prompts auto runs will use right now. Both manual and auto modes read the same values — edit them in the <span className="font-medium">Prompts</span> section near the top of this page.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 mt-4 pt-3 border-t border-yellow-100">
+          <div className="flex items-center gap-3 mt-4 pt-3 border-t border-rule">
             <button
               onClick={save}
               disabled={saving}
-              className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+              className="bg-ink hover:bg-ink-soft text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50"
             >
               {saving ? "Saving…" : "Save"}
             </button>
@@ -1023,14 +1023,14 @@ export default function SettingsPage() {
                 }
               }}
               disabled={ptronRunning}
-              className="bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+              className="bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50"
             >
               {ptronRunning ? "Running…" : "▶ Run now"}
             </button>
-            {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
-            {ptronResult && <p className="text-sm text-amber-600">{ptronResult}</p>}
+            {saveMsg && <p className="text-sm text-muted">{saveMsg}</p>}
+            {ptronResult && <p className="text-sm text-muted">{ptronResult}</p>}
           </div>
-          <p className="text-[11px] text-amber-400 mt-3">
+          <p className="text-[11px] text-muted mt-3">
             Schedule: {runTimes.join(", ")} daily. A separate publish job handles the actual publishing of any articles Positronitron schedules.
           </p>
         </div>
@@ -1038,17 +1038,17 @@ export default function SettingsPage() {
 
       {/* ── Social publishing ── */}
       <div className="mt-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-0.5">Social publishing</h2>
-        <p className="text-xs text-amber-600 mb-3">
+        <h2 className="text-xl font-semibold text-ink mb-0.5">Social publishing</h2>
+        <p className="text-xs text-muted mb-3">
           Choose which connected accounts the 📣 button posts to. Connect new accounts in the{" "}
           <a href="https://app.postforme.dev" target="_blank" rel="noopener noreferrer"
-            className="underline hover:text-amber-800">Post for Me dashboard ↗</a>.
+            className="underline hover:text-ink">Post for Me dashboard ↗</a>.
         </p>
-        <div className="bg-white border border-yellow-200 rounded-xl p-5">
+        <div className="bg-white border border-rule p-5">
           {socialLoading ? (
-            <p className="text-sm text-amber-500">Loading accounts…</p>
+            <p className="text-sm text-muted">Loading accounts…</p>
           ) : socialAccounts.length === 0 ? (
-            <p className="text-sm text-amber-500">
+            <p className="text-sm text-muted">
               No accounts found. Connect them in the{" "}
               <a href="https://app.postforme.dev" target="_blank" rel="noopener noreferrer"
                 className="underline">Post for Me dashboard</a>.
@@ -1056,40 +1056,40 @@ export default function SettingsPage() {
           ) : (
             <div className="space-y-2">
               {socialAccounts.map((acct) => {
-                const meta = PLATFORM_META[acct.platform] ?? { label: acct.platform, emoji: "🌐", color: "bg-gray-100 text-gray-700" };
+                const meta = PLATFORM_META[acct.platform] ?? { label: acct.platform, emoji: "🌐", color: "bg-tint text-ink" };
                 const enabled = enabledIds.has(acct.id);
                 return (
                   <label key={acct.id}
-                    className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
-                      enabled ? "border-yellow-300 bg-yellow-50" : "border-yellow-100 hover:bg-amber-50/50"
+                    className={`flex items-center gap-3 p-3 border cursor-pointer transition-colors ${
+                      enabled ? "border-rule-strong bg-panel" : "border-rule hover:bg-panel/50"
                     }`}>
                     <input
                       type="checkbox"
                       checked={enabled}
                       onChange={() => toggleSocialAccount(acct.id)}
-                      className="accent-amber-600 w-4 h-4 shrink-0"
+                      className="accent-ink w-4 h-4 shrink-0"
                     />
                     {acct.profile_photo_url ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img src={acct.profile_photo_url} alt="" className="w-8 h-8 rounded-full shrink-0 object-cover" />
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-base shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-tint flex items-center justify-center text-base shrink-0">
                         {meta.emoji}
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${meta.color}`}>
+                        <span className={`text-xs font-semibold px-2 py-0.5 ${meta.color}`}>
                           {meta.emoji} {meta.label}
                         </span>
                         {acct.status !== "connected" && (
                           <span className="text-xs text-red-500">● {acct.status}</span>
                         )}
                         {acct.platform === "instagram" && enabled && (
-                          <span className="text-xs text-pink-500 italic">uses generated card image</span>
+                          <span className="text-xs text-muted italic">uses generated card image</span>
                         )}
                       </div>
-                      <p className="text-xs text-amber-600 mt-0.5 truncate">@{acct.username}</p>
+                      <p className="text-xs text-muted mt-0.5 truncate">@{acct.username}</p>
                     </div>
                   </label>
                 );
@@ -1098,12 +1098,12 @@ export default function SettingsPage() {
                 <button
                   onClick={saveSocialAccounts}
                   disabled={socialSaving}
-                  className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+                  className="bg-ink hover:bg-ink-soft text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50"
                 >
                   {socialSaving ? "Saving…" : "Save"}
                 </button>
-                {socialSaveMsg && <p className="text-sm text-amber-600">{socialSaveMsg}</p>}
-                <p className="text-xs text-amber-400 ml-auto">
+                {socialSaveMsg && <p className="text-sm text-muted">{socialSaveMsg}</p>}
+                <p className="text-xs text-muted ml-auto">
                   {enabledIds.size} of {socialAccounts.length} enabled
                 </p>
               </div>
@@ -1114,17 +1114,17 @@ export default function SettingsPage() {
 
       {/* ── Substack cross-posting ── */}
       <div className="mt-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-0.5">Substack cross-posting</h2>
-        <p className="text-xs text-amber-600 mb-3">
+        <h2 className="text-xl font-semibold text-ink mb-0.5">Substack cross-posting</h2>
+        <p className="text-xs text-muted mb-3">
           Articles with the Substack toggle enabled are automatically cross-posted to{" "}
           <a href="https://positrontoday.substack.com" target="_blank" rel="noopener noreferrer"
-            className="underline hover:text-amber-800">positrontoday.substack.com ↗</a>{" "}
-          after publishing. Requires a valid <code className="font-mono bg-amber-50 px-1 rounded text-xs">SUBSTACK_SID</code> cookie.
+            className="underline hover:text-ink">positrontoday.substack.com ↗</a>{""}
+          after publishing. Requires a valid <code className="font-mono bg-panel px-1 text-xs">SUBSTACK_SID</code> cookie.
         </p>
-        <div className={`border rounded-xl p-5 transition-colors ${
+        <div className={`border p-5 transition-colors ${
           substackOk === true ? "bg-green-50 border-green-300" :
           substackOk === false ? "bg-red-50 border-red-300" :
-          "bg-white border-yellow-200"
+          "bg-white border-rule"
         }`}>
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-3">
@@ -1132,7 +1132,7 @@ export default function SettingsPage() {
                 {substackOk === true ? "🟢" : substackOk === false ? "🔴" : "⏳"}
               </span>
               <div>
-                <p className="text-sm font-medium text-amber-900">
+                <p className="text-sm font-medium text-ink">
                   {substackOk === null ? "Checking Substack connection…" :
                    substackOk ? "Substack connected" :
                    "Substack disconnected"}
@@ -1165,18 +1165,18 @@ export default function SettingsPage() {
                 }
               }}
               disabled={substackChecking}
-              className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+              className="text-sm bg-tint hover:bg-tint-strong text-ink font-medium px-4 py-2 transition-colors disabled:opacity-50 whitespace-nowrap"
             >
               {substackChecking ? "Checking…" : "Re-check"}
             </button>
           </div>
           {substackPending !== null && substackPending > 0 && (
-            <p className="mt-3 text-xs text-amber-800">
+            <p className="mt-3 text-xs text-ink">
               {substackPending} published article{substackPending === 1 ? "" : "s"} waiting to be cross-posted.
             </p>
           )}
           {substackLastFailure && (
-            <div className="mt-3 bg-red-50 border border-red-200 rounded-lg p-3 text-xs text-red-700">
+            <div className="mt-3 bg-red-50 border border-red-200 p-3 text-xs text-red-700">
               <p className="font-semibold mb-1">
                 Last cross-post failed · {new Date(substackLastFailure.at).toLocaleString("en-GB", { timeZone: "Europe/Brussels" })}
               </p>
@@ -1185,12 +1185,12 @@ export default function SettingsPage() {
             </div>
           )}
           {substackOk === false && (
-            <div className="mt-4 bg-red-50 border border-red-200 rounded-lg p-3 text-xs text-red-700">
+            <div className="mt-4 bg-red-50 border border-red-200 p-3 text-xs text-red-700">
               <p className="font-semibold mb-1">How to fix:</p>
               <ol className="list-decimal ml-4 space-y-1">
                 <li>Sign into <a href="https://substack.com" target="_blank" rel="noopener noreferrer" className="underline">substack.com</a> in your browser</li>
-                <li>Open DevTools → Application → Cookies → find <code className="font-mono bg-red-100 px-1 rounded">substack.sid</code></li>
-                <li>Copy the value and update <code className="font-mono bg-red-100 px-1 rounded">SUBSTACK_SID</code> in your environment variables</li>
+                <li>Open DevTools → Application → Cookies → find <code className="font-mono bg-red-100 px-1">substack.sid</code></li>
+                <li>Copy the value and update <code className="font-mono bg-red-100 px-1">SUBSTACK_SID</code> in your environment variables</li>
                 <li>Restart the admin server, then re-check</li>
               </ol>
             </div>
@@ -1200,14 +1200,14 @@ export default function SettingsPage() {
 
       {/* ── Digest publishing ── */}
       <div className="mt-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-0.5">📬 Digest publishing</h2>
-        <p className="text-xs text-amber-600 mb-3">
+        <h2 className="text-xl font-semibold text-ink mb-0.5">Digest publishing</h2>
+        <p className="text-xs text-muted mb-3">
           Post a polaroid collage of 3–5 hand-picked articles to social media on a schedule.
           Pick articles for the digest on the History page using the 📬 button.
         </p>
-        <div className={`border rounded-xl p-5 transition-colors ${digestTimes.length > 0 ? "bg-teal-50 border-teal-300" : "bg-white border-yellow-200"}`}>
+        <div className={`border p-5 transition-colors ${digestTimes.length > 0 ? "bg-white border-ink border-l-4 border-l-accent" : "bg-white border-rule"}`}>
           <div className="mb-4">
-            <label className="text-xs text-amber-700 font-medium">Digest schedule:</label>
+            <label className="text-xs text-soft font-medium">Digest schedule:</label>
             <div className="flex flex-wrap items-center gap-2 mt-1.5">
               {digestTimes.map((time, i) => (
                 <div key={i} className="flex items-center gap-1">
@@ -1219,7 +1219,7 @@ export default function SettingsPage() {
                       updated[i] = e.target.value;
                       setDigestTimes(updated);
                     }}
-                    className="border border-yellow-200 rounded px-2 py-1 text-sm text-amber-800 focus:outline-none focus:border-yellow-400"
+                    className="border border-rule-strong px-2 py-1 text-sm text-ink focus:outline-none focus:border-ink"
                   />
                   <button
                     onClick={() => setDigestTimes(digestTimes.filter((_, j) => j !== i))}
@@ -1230,10 +1230,10 @@ export default function SettingsPage() {
               ))}
               <button
                 onClick={() => setDigestTimes([...digestTimes, "12:00"])}
-                className="text-xs text-amber-600 hover:text-amber-800 border border-dashed border-yellow-300 rounded px-2 py-1"
+                className="text-xs text-muted hover:text-ink border border-dashed border-rule-strong px-2 py-1"
               >+ Add time</button>
             </div>
-            <p className="text-[11px] text-amber-400 mt-1">
+            <p className="text-[11px] text-muted mt-1">
               {digestTimes.length === 0
                 ? "No scheduled times — add one to enable automatic digest posting."
                 : "Digest posts at these times daily (if at least 3 articles are picked; up to 5 are included). Save to apply."}
@@ -1241,28 +1241,28 @@ export default function SettingsPage() {
           </div>
 
           <div className="flex items-center gap-2 mb-4 text-sm">
-            <span className="text-xs text-amber-700 font-medium">Pending articles:</span>
-            <span className={`text-xs font-bold px-2 py-0.5 rounded ${
+            <span className="text-xs text-soft font-medium">Pending articles:</span>
+            <span className={`text-xs font-bold px-2 py-0.5 ${
               digestPending !== null && digestPending >= 3
-                ? "bg-teal-100 text-teal-700"
-                : "bg-amber-100 text-amber-700"
+                ? "bg-green-100 text-green-700"
+                : "bg-tint text-soft"
             }`}>
               {digestPending ?? "…"} / 3 min (up to 5)
             </span>
           </div>
 
-          <div className="flex items-center gap-3 pt-3 border-t border-yellow-100">
+          <div className="flex items-center gap-3 pt-3 border-t border-rule">
             <button
               onClick={save}
               disabled={saving}
-              className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+              className="bg-ink hover:bg-ink-soft text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50"
             >
               {saving ? "Saving…" : "Save"}
             </button>
             <button
               onClick={() => window.open("/api/post-social-digest?preview=image", "_blank")}
               disabled={digestPending !== null && digestPending < 3}
-              className="bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+              className="bg-tint hover:bg-tint-strong text-ink font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50"
             >
               Preview collage
             </button>
@@ -1286,52 +1286,52 @@ export default function SettingsPage() {
                 }
               }}
               disabled={digestRunning || (digestPending !== null && digestPending < 3)}
-              className="bg-teal-600 hover:bg-teal-700 text-white font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+              className="bg-ink hover:bg-ink-soft text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50"
             >
-              {digestRunning ? "Posting…" : "📬 Post digest now"}
+              {digestRunning ? "Posting…" : "Post digest now"}
             </button>
-            {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
-            {digestResult && <p className="text-sm text-teal-700">{digestResult}</p>}
+            {saveMsg && <p className="text-sm text-muted">{saveMsg}</p>}
+            {digestResult && <p className="text-sm text-ink">{digestResult}</p>}
           </div>
         </div>
       </div>
 
       {/* ── Story folding ── */}
       <div className="mt-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-0.5">🗂️ Story folding</h2>
-        <p className="text-xs text-amber-600 mb-3">
+        <h2 className="text-xl font-semibold text-ink mb-0.5">Story folding</h2>
+        <p className="text-xs text-muted mb-3">
           The same news event arrives from many outlets and languages — one story reached the queue
           21 times in three weeks. After each pipeline run, newly accepted articles are matched to the
           stories already in the queue, so each story shows up once in Preview with its other versions
           one click away. A later version of a story you already approved is filed under it and stays
           out of the queue. Nothing is deleted. One short model call per run.
         </p>
-        <div className={`border rounded-xl p-5 space-y-5 transition-colors ${settings.fold_enabled === "true" ? "bg-teal-50 border-teal-300" : "bg-white border-yellow-200"}`}>
-          <label className="flex items-center gap-3 text-sm text-amber-800">
+        <div className={`border p-5 space-y-5 transition-colors ${settings.fold_enabled === "true" ? "bg-white border-ink border-l-4 border-l-accent" : "bg-white border-rule"}`}>
+          <label className="flex items-center gap-3 text-sm text-ink">
             <input
               id="fold-enabled"
               type="checkbox"
               checked={settings.fold_enabled === "true"}
               onChange={e => patch("fold_enabled", e.target.checked ? "true" : "false")}
-              className="w-4 h-4 accent-teal-500"
+              className="w-4 h-4 accent-ink"
             />
             <span className="font-medium">Fold repeats of the same story into one card</span>
           </label>
 
-          <div className="pt-4 border-t border-yellow-100 flex items-center gap-2 flex-wrap">
-            <label htmlFor="fold-window" className="text-xs text-amber-700 font-medium">Match against stories from the last</label>
+          <div className="pt-4 border-t border-rule flex items-center gap-2 flex-wrap">
+            <label htmlFor="fold-window" className="text-xs text-soft font-medium">Match against stories from the last</label>
             <input
               id="fold-window"
               type="number"
               min={1}
               max={30}
-              className="w-16 border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
+              className="w-16 border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink"
               value={settings.fold_window_days}
               onChange={e => patch("fold_window_days", e.target.value)}
             />
-            <span className="text-xs text-amber-700">days</span>
+            <span className="text-xs text-soft">days</span>
           </div>
-          <p className="text-xs text-amber-500 -mt-3">
+          <p className="text-xs text-muted -mt-3">
             99% of repeats arrived within 5 days of the story&apos;s first article. Save to apply.
           </p>
         </div>
@@ -1339,19 +1339,19 @@ export default function SettingsPage() {
 
       {/* ── Necessary Negativity ── */}
       <div className="mt-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-0.5">⚠️ Necessary Negativity</h2>
-        <p className="text-xs text-amber-600 mb-3">
+        <h2 className="text-xl font-semibold text-ink mb-0.5">Necessary Negativity</h2>
+        <p className="text-xs text-muted mb-3">
           Once a week, the consequential stories are pulled back out of the reject pile for climate,
           tech &amp; AI, and division &amp; social tension — ranked by consequence rather than by tone,
           then written up in English, Dutch and French. Six model calls per week.
         </p>
-        <div className={`border rounded-xl p-5 space-y-5 transition-colors ${settings.neverskip_run_time ? "bg-teal-50 border-teal-300" : "bg-white border-yellow-200"}`}>
+        <div className={`border p-5 space-y-5 transition-colors ${settings.neverskip_run_time ? "bg-white border-ink border-l-4 border-l-accent" : "bg-white border-rule"}`}>
           {/* Schedule (the model is picked under Model choices) */}
           <div>
-            <label className="block text-xs text-amber-700 font-medium mb-1">Weekly schedule</label>
+            <label className="block text-xs text-soft font-medium mb-1">Weekly schedule</label>
             <div className="flex gap-2 flex-wrap items-center">
               <select
-                className="border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
+                className="border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink"
                 value={settings.neverskip_run_time ? settings.neverskip_run_time.split(" ")[0] : ""}
                 onChange={e => {
                   const day = e.target.value;
@@ -1368,24 +1368,24 @@ export default function SettingsPage() {
               <input
                 type="time"
                 disabled={!settings.neverskip_run_time}
-                className="border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400 disabled:bg-amber-50 disabled:text-amber-400"
+                className="border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink disabled:bg-panel disabled:text-muted"
                 value={settings.neverskip_run_time.split(" ")[1] || "06:00"}
                 onChange={e => {
                   const day = settings.neverskip_run_time.split(" ")[0] || "1";
                   patch("neverskip_run_time", `${day} ${e.target.value}`);
                 }}
               />
-              <label className="text-xs text-amber-700 font-medium ml-2">Max per theme:</label>
+              <label className="text-xs text-soft font-medium ml-2">Max per theme:</label>
               <input
                 type="number"
                 min={1}
                 max={10}
-                className="w-16 border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
+                className="w-16 border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink"
                 value={settings.neverskip_count}
                 onChange={e => patch("neverskip_count", e.target.value)}
               />
             </div>
-            <p className="text-xs text-amber-500 mt-2">
+            <p className="text-xs text-muted mt-2">
               {settings.neverskip_run_time
                 ? "Covers the week that just ended. A missed run (restart, downtime) is picked up on the next tick or the next boot — a week is never generated twice. Save to apply."
                 : "Off — no weekly page is generated. Save to apply."}
@@ -1394,29 +1394,29 @@ export default function SettingsPage() {
 
           {/* Last completed week — published or not */}
           {nsStatus && (
-            <div className="flex items-center gap-2 flex-wrap pt-4 border-t border-yellow-100">
-              <span className="text-xs text-amber-700 font-medium">Last completed week ({nsStatus.week}):</span>
-              <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
-                nsStatus.published === true  ? "bg-teal-100 text-teal-700"
-                : nsStatus.published === false ? "bg-amber-100 text-amber-700"
+            <div className="flex items-center gap-2 flex-wrap pt-4 border-t border-rule">
+              <span className="text-xs text-soft font-medium">Last completed week ({nsStatus.week}):</span>
+              <span className={`text-xs font-semibold px-2 py-0.5 ${
+                nsStatus.published === true  ? "bg-green-100 text-green-700"
+                : nsStatus.published === false ? "bg-tint text-soft"
                 : "bg-gray-100 text-gray-600"
               }`}>
                 {nsStatus.published === true ? "published"
                   : nsStatus.published === false ? "not yet generated"
                   : "unknown"}
               </span>
-              <span className="text-xs text-amber-500">
+              <span className="text-xs text-muted">
                 A manual run takes a couple of minutes — you can navigate away, and this tells you afterwards whether it landed.
               </span>
             </div>
           )}
 
           {/* Save + manual run */}
-          <div className="flex items-center gap-3 flex-wrap pt-4 border-t border-yellow-100">
+          <div className="flex items-center gap-3 flex-wrap pt-4 border-t border-rule">
             <button
               onClick={save}
               disabled={saving}
-              className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50"
+              className="bg-ink hover:bg-ink-soft text-white font-medium px-5 py-2 text-sm transition-colors disabled:opacity-50"
             >
               {saving ? "Saving…" : "Save"}
             </button>
@@ -1444,38 +1444,38 @@ export default function SettingsPage() {
                 }
               }}
               disabled={nsRunning}
-              className="px-4 py-2 rounded-lg text-sm font-medium bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 disabled:opacity-50 transition-colors"
+              className="px-4 py-2 text-sm font-medium bg-tint text-ink border border-rule-strong hover:bg-tint-strong disabled:opacity-50 transition-colors"
             >
-              {nsRunning ? "Generating…" : "⚠️ Generate last week now"}
+              {nsRunning ? "Generating…" : "Generate last week now"}
             </button>
-            {saveMsg && <p className="text-sm text-amber-600">{saveMsg}</p>}
-            {nsResult && <p className="text-sm text-teal-700">{nsResult}</p>}
+            {saveMsg && <p className="text-sm text-muted">{saveMsg}</p>}
+            {nsResult && <p className="text-sm text-ink">{nsResult}</p>}
           </div>
         </div>
       </div>
 
       {/* ── Editorial audio ── */}
       <div className="mt-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-0.5">🎙 Editorial audio</h2>
-        <p className="text-xs text-amber-600 mb-3">
+        <h2 className="text-xl font-semibold text-ink mb-0.5">Editorial audio</h2>
+        <p className="text-xs text-muted mb-3">
           Reads each editorial aloud with ElevenLabs text-to-speech and commits the MP3 alongside
           the article, so the page gets an audio player. Off by default: the cloned voice is a
           professional voice, which ElevenLabs only serves on a paid Creator-tier plan or above.
           Switching this on without one makes every generation fail with a 403.
         </p>
-        <div className={`border rounded-xl p-5 space-y-3 transition-colors ${settings.editorial_audio_enabled === "true" ? "bg-teal-50 border-teal-300" : "bg-white border-yellow-200"}`}>
-          <label className="flex items-center gap-3 text-sm text-amber-800">
+        <div className={`border p-5 space-y-3 transition-colors ${settings.editorial_audio_enabled === "true" ? "bg-white border-ink border-l-4 border-l-accent" : "bg-white border-rule"}`}>
+          <label className="flex items-center gap-3 text-sm text-ink">
             <input
               type="checkbox"
               checked={settings.editorial_audio_enabled === "true"}
               onChange={e => patch("editorial_audio_enabled", e.target.checked ? "true" : "false")}
-              className="w-4 h-4 accent-teal-500"
+              className="w-4 h-4 accent-ink"
             />
             <span className="font-medium">Generate audio for editorials</span>
           </label>
-          <p className="text-xs text-amber-600">
+          <p className="text-xs text-muted">
             {settings.editorial_audio_enabled === "true"
-              ? "On — publishing an editorial generates an MP3, and the 🎙 Generate Audio button is available on the editorial page. Requires ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID on the server."
+              ? "On — publishing an editorial generates an MP3, and the Generate Audio button is available on the editorial page. Requires ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID on the server."
               : "Off — no ElevenLabs calls are made. Editorials publish without audio; MP3s generated earlier stay on the site and keep playing."}
           </p>
         </div>
@@ -1483,37 +1483,37 @@ export default function SettingsPage() {
 
       {/* ── Data & Migration ── */}
       <div className="mt-8">
-        <h2 className="text-base font-semibold text-amber-900 mb-0.5">Data &amp; migration</h2>
-        <p className="text-xs text-amber-600 mb-3">
+        <h2 className="text-xl font-semibold text-ink mb-0.5">Data &amp; migration</h2>
+        <p className="text-xs text-muted mb-3">
           Download a full backup of your database or restore from a previous backup.
           Use this to migrate between local and cloud environments.
         </p>
-        <div className="bg-white border border-yellow-200 rounded-xl p-5 space-y-5">
+        <div className="bg-white border border-rule p-5 space-y-5">
 
           {/* Backup */}
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div>
-              <p className="text-sm font-medium text-amber-900">Download backup</p>
-              <p className="text-xs text-amber-500 mt-0.5">
+              <p className="text-sm font-medium text-ink">Download backup</p>
+              <p className="text-xs text-muted mt-0.5">
                 Exports sources, topics, articles, tags, rejections, and settings as a JSON file.
               </p>
             </div>
             <button
               onClick={downloadBackup}
               disabled={backingUp}
-              className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+              className="text-sm bg-tint hover:bg-tint-strong text-ink font-medium px-4 py-2 transition-colors disabled:opacity-50 whitespace-nowrap"
             >
               {backingUp ? "Preparing…" : "⬇ Download backup"}
             </button>
           </div>
 
-          <hr className="border-yellow-100" />
+          <hr className="border-rule" />
 
           {/* Restore */}
           <div>
-            <p className="text-sm font-medium text-amber-900 mb-0.5">Restore from backup</p>
-            <p className="text-xs text-amber-500 mb-3">
-              ⚠ Replaces <strong>all</strong> current data. Choose a <code className="font-mono bg-amber-50 px-1 rounded">.json</code> backup file exported from this admin.
+            <p className="text-sm font-medium text-ink mb-0.5">Restore from backup</p>
+            <p className="text-xs text-muted mb-3">
+              ⚠ Replaces <strong>all</strong> current data. Choose a <code className="font-mono bg-panel px-1">.json</code> backup file exported from this admin.
             </p>
             <div className="flex items-center gap-3 flex-wrap">
               <input
@@ -1525,12 +1525,12 @@ export default function SettingsPage() {
                   const file = e.target.files?.[0];
                   if (file) restoreBackup(file);
                 }}
-                className="text-sm text-amber-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-yellow-200 file:text-xs file:font-medium file:text-amber-800 file:bg-amber-50 hover:file:bg-amber-100 file:cursor-pointer disabled:opacity-50"
+                className="text-sm text-soft file:mr-3 file:py-1.5 file:px-3 file:border file:border-rule file:text-xs file:font-medium file:text-ink file:bg-panel hover:file:bg-tint file:cursor-pointer disabled:opacity-50"
               />
-              {restoring && <span className="text-xs text-amber-500">Restoring…</span>}
+              {restoring && <span className="text-xs text-muted">Restoring…</span>}
             </div>
             {restoreMsg && (
-              <div className={`mt-3 text-xs rounded-lg px-3 py-2 border ${
+              <div className={`mt-3 text-xs px-3 py-2 border ${
                 restoreOk
                   ? "bg-green-50 border-green-200 text-green-700"
                   : "bg-red-50 border-red-200 text-red-700"
@@ -1543,15 +1543,15 @@ export default function SettingsPage() {
       </div>
 
       {/* ── Account ── */}
-      <div className="mt-8 bg-white border border-yellow-200 rounded-xl p-5 flex items-center justify-between">
+      <div className="mt-8 bg-white border border-rule p-5 flex items-center justify-between">
         <div>
-          <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-0.5">Session</p>
-          <p className="text-xs text-amber-500">Sign out of the admin panel</p>
+          <p className="text-xs font-semibold text-soft mb-0.5">Session</p>
+          <p className="text-xs text-muted">Sign out of the admin panel</p>
         </div>
         <button
           onClick={logout}
           disabled={loggingOut}
-          className="text-sm bg-red-50 hover:bg-red-100 text-red-600 font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+          className="text-sm bg-red-50 hover:bg-red-100 text-red-600 font-medium px-4 py-2 transition-colors disabled:opacity-50 whitespace-nowrap"
         >
           {loggingOut ? "Signing out…" : "Sign out"}
         </button>
@@ -1576,9 +1576,9 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
     <div className="flex gap-3 flex-wrap items-start">
       {/* Provider picker */}
       <div className="flex-1 min-w-[160px]">
-        <label className="block text-xs text-amber-600 mb-1 font-medium">Provider</label>
+        <label className="block text-xs text-muted mb-1 font-medium">Provider</label>
         <select
-          className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
+          className="w-full border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink"
           value={provider}
           onChange={e => {
             const p = e.target.value as Provider;
@@ -1599,10 +1599,10 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
 
       {/* Model picker */}
       <div className="flex-1 min-w-[200px]">
-        <label className="block text-xs text-amber-600 mb-1 font-medium">Model</label>
+        <label className="block text-xs text-muted mb-1 font-medium">Model</label>
         {provider === "anthropic" ? (
           <select
-            className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
+            className="w-full border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink"
             value={model}
             onChange={e => onModelChange(e.target.value)}
           >
@@ -1613,7 +1613,7 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
         ) : provider === "openai" ? (
           openaiModels.length > 0 ? (
             <select
-              className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
+              className="w-full border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink"
               value={model}
               onChange={e => onModelChange(e.target.value)}
             >
@@ -1625,7 +1625,7 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
             </select>
           ) : (
             <input
-              className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:border-yellow-400"
+              className="w-full border border-rule-strong px-3 py-2 text-sm font-mono focus:outline-none focus:border-ink"
               placeholder="e.g. gpt-6-luna"
               value={model}
               onChange={e => onModelChange(e.target.value)}
@@ -1634,7 +1634,7 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
         ) : provider === "gemini" ? (
           geminiModels.length > 0 ? (
             <select
-              className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
+              className="w-full border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink"
               value={model}
               onChange={e => onModelChange(e.target.value)}
             >
@@ -1646,7 +1646,7 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
             </select>
           ) : (
             <input
-              className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:border-yellow-400"
+              className="w-full border border-rule-strong px-3 py-2 text-sm font-mono focus:outline-none focus:border-ink"
               placeholder="e.g. gemini-3.1-flash-lite"
               value={model}
               onChange={e => onModelChange(e.target.value)}
@@ -1655,7 +1655,7 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
         ) : provider === "openrouter" ? (
           <>
             <input
-              className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:border-yellow-400"
+              className="w-full border border-rule-strong px-3 py-2 text-sm font-mono focus:outline-none focus:border-ink"
               list="openrouter-model-options"
               placeholder="e.g. anthropic/claude-haiku-4.5"
               value={model}
@@ -1664,13 +1664,13 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
             {openrouterModels.length > 0 && (() => {
               const match = openrouterModels.find(m => m.id === model);
               return match
-                ? <p className="text-xs text-amber-500 mt-1">{describeModel(match)}</p>
+                ? <p className="text-xs text-muted mt-1">{describeModel(match)}</p>
                 : <p className="text-xs text-red-500 mt-1">Not in OpenRouter&apos;s model list.</p>;
             })()}
           </>
         ) : ollamaModels.length > 0 ? (
           <select
-            className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-yellow-400"
+            className="w-full border border-rule-strong px-3 py-2 text-sm bg-white focus:outline-none focus:border-ink"
             value={model}
             onChange={e => onModelChange(e.target.value)}
           >
@@ -1680,23 +1680,23 @@ function ProviderRow({ provider, model, ollamaModels, geminiModels, openaiModels
           </select>
         ) : (
           <input
-            className="w-full border border-yellow-200 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:border-yellow-400"
+            className="w-full border border-rule-strong px-3 py-2 text-sm font-mono focus:outline-none focus:border-ink"
             placeholder="e.g. llama3.2:3b"
             value={model}
             onChange={e => onModelChange(e.target.value)}
           />
         )}
         {provider === "ollama" && ollamaModels.length === 0 && (
-          <p className="text-xs text-amber-500 mt-1">Test the Ollama connection below to populate the model list.</p>
+          <p className="text-xs text-muted mt-1">Test the Ollama connection below to populate the model list.</p>
         )}
         {provider === "openai" && openaiModels.length === 0 && (
-          <p className="text-xs text-amber-500 mt-1">Test the OpenAI connection below to populate the model list.</p>
+          <p className="text-xs text-muted mt-1">Test the OpenAI connection below to populate the model list.</p>
         )}
         {provider === "openrouter" && openrouterModels.length === 0 && (
-          <p className="text-xs text-amber-500 mt-1">Test the OpenRouter connection below to load the model list.</p>
+          <p className="text-xs text-muted mt-1">Test the OpenRouter connection below to load the model list.</p>
         )}
         {provider === "gemini" && geminiModels.length === 0 && (
-          <p className="text-xs text-amber-500 mt-1">Test the Gemini connection below to populate the model list.</p>
+          <p className="text-xs text-muted mt-1">Test the Gemini connection below to populate the model list.</p>
         )}
       </div>
     </div>
@@ -1716,20 +1716,20 @@ function ConnectionRow({ name, envVar, ok, checking, error, onTest, detail, inpu
   return (
     <div>
       <div className="flex items-center gap-3 flex-wrap">
-        <span className="text-sm font-medium text-amber-900 w-24">{name}</span>
+        <span className="text-sm font-medium text-ink w-24">{name}</span>
         {input ?? (
-          <code className="font-mono text-xs text-amber-600 flex-1 min-w-[180px]">{envVar}</code>
+          <code className="font-mono text-xs text-muted flex-1 min-w-[180px]">{envVar}</code>
         )}
         <button
           onClick={onTest}
           disabled={checking}
-          className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+          className="text-xs bg-tint hover:bg-tint-strong text-ink font-medium px-3 py-1.5 transition-colors disabled:opacity-50 whitespace-nowrap"
         >
           {checking ? "Checking…" : "Test"}
         </button>
         <span className="w-24"><Badge ok={ok} /></span>
       </div>
-      {detail && <p className="text-xs text-amber-500 mt-1 ml-[108px]">{detail}</p>}
+      {detail && <p className="text-xs text-muted mt-1 ml-[108px]">{detail}</p>}
       {error && <p className="text-xs text-red-500 mt-1 ml-[108px]">{error}</p>}
     </div>
   );
@@ -1753,15 +1753,15 @@ function Modal({ title, onClose, children }: {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[85vh] flex flex-col"
+        className="bg-white border border-ink max-w-2xl w-full max-h-[85vh] flex flex-col"
         onClick={e => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-yellow-200">
-          <h2 className="text-lg font-semibold text-amber-900">{title}</h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-rule">
+          <h2 className="text-lg font-semibold text-ink">{title}</h2>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="text-amber-500 hover:text-amber-800 text-xl leading-none px-2"
+            className="text-muted hover:text-ink text-xl leading-none px-2"
           >✕</button>
         </div>
         <div className="overflow-y-auto px-6 py-5">{children}</div>
@@ -1771,14 +1771,14 @@ function Modal({ title, onClose, children }: {
 }
 
 function HelpHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-xs font-semibold text-amber-700 uppercase tracking-wide mt-6 mb-2 first:mt-0">{children}</h3>;
+  return <h3 className="text-xs font-semibold text-soft mt-6 mb-2 first:mt-0">{children}</h3>;
 }
 
 function HelpItem({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-3">
-      <p className="text-sm font-semibold text-amber-900">{title}</p>
-      <div className="text-sm text-amber-700 leading-relaxed">{children}</div>
+      <p className="text-sm font-semibold text-ink">{title}</p>
+      <div className="text-sm text-soft leading-relaxed">{children}</div>
     </div>
   );
 }
@@ -1788,7 +1788,7 @@ function ModelChips({ models }: { models: string[] }) {
   return (
     <div className="flex flex-wrap gap-1.5 mt-1.5">
       {models.map(m => (
-        <span key={m} className="text-xs font-mono bg-amber-50 border border-yellow-200 text-amber-800 px-2 py-0.5 rounded">{m}</span>
+        <span key={m} className="text-xs font-mono bg-panel border border-rule text-ink px-2 py-0.5">{m}</span>
       ))}
     </div>
   );
@@ -1802,7 +1802,7 @@ function ModelHelp({ geminiModels, openaiModels, ollamaModels }: {
   return (
     <div>
       <HelpHeading>How it works</HelpHeading>
-      <p className="text-sm text-amber-700 leading-relaxed mb-2">
+      <p className="text-sm text-soft leading-relaxed mb-2">
         Each task picks its own provider and model. Changes take effect as soon as you save — no
         restart needed. API keys are read from environment variables; changing a key does need an
         admin server restart. You only need a working connection for the providers you actually use.

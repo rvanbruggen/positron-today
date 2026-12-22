@@ -66,10 +66,10 @@ function TagPills({
           <button
             key={tag.id}
             onClick={() => onToggle(articleId, tag, sel)}
-            className={`text-xs px-2 py-0.5 rounded-full border transition-colors ${
+            className={`text-xs px-2 py-0.5 border transition-colors ${
               sel
-                ? "bg-yellow-400 border-yellow-500 text-amber-900 font-semibold"
-                : "bg-white border-yellow-200 text-amber-600 hover:border-yellow-400"
+                ? "bg-accent border-ink text-ink font-semibold"
+                : "bg-white border-rule text-muted hover:border-ink"
             }`}
           >
             {tag.emoji} {tag.name}
@@ -388,19 +388,19 @@ export default function ScheduledClient({
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-amber-900 mb-1">Summarise &amp; Publish</h1>
-      <p className="text-amber-700 text-sm mb-8">
+      <h1 className="text-3xl font-semibold text-ink mb-1">Summarise &amp; Publish</h1>
+      <p className="text-soft text-sm mb-8">
         Approved articles waiting for summarisation or publishing.
       </p>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-2 text-sm text-red-700 mb-6">
+        <div className="bg-red-50 border border-red-200 px-4 py-2 text-sm text-red-700 mb-6">
           {error}
         </div>
       )}
 
       {articles.length === 0 ? (
-        <p className="text-amber-600 text-sm">
+        <p className="text-muted text-sm">
           Nothing here yet. Approve articles in Preview to queue them.
         </p>
       ) : (
@@ -410,19 +410,19 @@ export default function ScheduledClient({
           {drafts.length > 0 && (
             <div>
               <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
-                <h2 className="text-sm font-semibold text-amber-700 uppercase tracking-wide">
+                <h2 className="text-xl font-semibold text-soft">
                   Drafts — needs summarisation ({drafts.length})
                 </h2>
                 {drafts.length > 1 && (
                   summarisingAll ? (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-amber-700">
+                      <span className="text-xs text-soft">
                         Summarising on the server…
                         {summariseJob ? ` (${summariseJob.done}/${summariseJob.total})` : ""}
                       </span>
                       <button
                         onClick={stopSummariseAll}
-                        className="bg-white border border-yellow-300 hover:bg-yellow-50 text-amber-800 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors whitespace-nowrap"
+                        className="bg-white border border-rule-strong hover:bg-panel text-ink font-semibold px-3 py-1.5 text-xs transition-colors whitespace-nowrap"
                       >
                         Stop
                       </button>
@@ -431,19 +431,19 @@ export default function ScheduledClient({
                     <button
                       onClick={summariseAll}
                       disabled={summarising.size > 0}
-                      className="bg-yellow-400 hover:bg-yellow-500 text-amber-900 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors disabled:opacity-50 whitespace-nowrap"
+                      className="bg-accent hover:bg-accent-strong text-ink font-semibold px-3 py-1.5 text-xs transition-colors disabled:opacity-50 whitespace-nowrap"
                     >
-                      ✨ Summarise all ({drafts.length})
+                      Summarise all ({drafts.length})
                     </button>
                   )
                 )}
               </div>
               {summarisingAll && (
-                <div className="mb-3 rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-2 text-xs text-amber-800">
+                <div className="mb-3 border border-rule bg-panel px-4 py-2 text-xs text-ink">
                   Running server-side — you can safely close this tab; summarisation
                   will continue and the queue will update when it finishes.
                   {summariseJob?.current_title && (
-                    <span className="block mt-1 text-amber-600 truncate">
+                    <span className="block mt-1 text-muted truncate">
                       Now: {summariseJob.current_title}
                     </span>
                   )}
@@ -456,33 +456,33 @@ export default function ScheduledClient({
               )}
               <div className="flex flex-col gap-3">
                 {drafts.map((a) => (
-                  <div key={a.id} className="bg-white rounded-xl px-5 py-4 shadow-sm border border-yellow-200">
+                  <div key={a.id} className="bg-white px-5 py-4 border border-rule">
                     <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
                       <div className="min-w-0 flex-1">
                         <a
                           href={a.source_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-amber-900 text-sm hover:text-amber-600 transition-colors block leading-snug"
+                          className="font-medium text-ink text-sm hover:text-muted transition-colors block leading-snug"
                         >
                           {a.raw_title ?? a.source_url}
                         </a>
-                        <p className="text-xs text-amber-500 mt-0.5">
+                        <p className="text-xs text-muted mt-0.5">
                           {a.source_name}
                           {a.source_language && !["en", "nl", "fr"].includes(a.source_language) && (
-                            <span className="ml-2 inline-block bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded uppercase text-[10px] tracking-wide">
+                            <span className="ml-2 inline-block bg-tint text-soft px-1.5 py-0.5 uppercase text-[10px] tracking-wide">
                               {a.source_language}
                             </span>
                           )}
                         </p>
                         {a.source_language && !["en", "nl", "fr"].includes(a.source_language) && (a.preview_title_en || a.preview_snippet_en) && (
-                          <div className="mt-1.5 border-l-2 border-blue-200 pl-2">
-                            <p className="text-[10px] text-blue-500 uppercase tracking-wide font-semibold">English preview</p>
+                          <div className="mt-1.5 border-l-2 border-accent pl-2">
+                            <p className="text-[10px] text-muted font-semibold">English preview</p>
                             {a.preview_title_en && (
-                              <p className="text-xs text-blue-800 font-medium mt-0.5">{a.preview_title_en}</p>
+                              <p className="text-xs text-ink font-medium mt-0.5">{a.preview_title_en}</p>
                             )}
                             {a.preview_snippet_en && (
-                              <p className="text-xs text-blue-700 mt-0.5">{a.preview_snippet_en}</p>
+                              <p className="text-xs text-soft mt-0.5">{a.preview_snippet_en}</p>
                             )}
                           </div>
                         )}
@@ -491,9 +491,9 @@ export default function ScheduledClient({
                         <button
                           onClick={() => summarise(a.id)}
                           disabled={summarising.has(a.id) || summarisingAll}
-                          className="bg-yellow-400 hover:bg-yellow-500 text-amber-900 font-medium px-4 py-1.5 rounded-lg text-sm transition-colors disabled:opacity-50 whitespace-nowrap"
+                          className="bg-accent hover:bg-accent-strong text-ink font-medium px-4 py-1.5 text-sm transition-colors disabled:opacity-50 whitespace-nowrap"
                         >
-                          {summarising.has(a.id) ? "Summarising..." : "Summarise ✨"}
+                          {summarising.has(a.id) ? "Summarising..." : "Summarise"}
                         </button>
                         <button
                           onClick={() => remove(a.id)}
@@ -514,17 +514,17 @@ export default function ScheduledClient({
           {scheduled.length > 0 && (
             <div>
               <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
-                <h2 className="text-sm font-semibold text-amber-700 uppercase tracking-wide">
+                <h2 className="text-xl font-semibold text-soft">
                   Ready to publish ({scheduled.length})
                 </h2>
                 <div className="flex items-center gap-2 flex-wrap">
                   {/* Suggest Schedule */}
-                  <div className="flex items-center gap-1.5 bg-white border border-yellow-200 rounded-lg px-2 py-1">
-                    <span className="text-xs text-amber-600">Every</span>
+                  <div className="flex items-center gap-1.5 bg-white border border-rule px-2 py-1">
+                    <span className="text-xs text-muted">Every</span>
                     <select
                       value={suggestInterval}
                       onChange={(e) => setSuggestInterval(Number(e.target.value))}
-                      className="text-xs text-amber-800 border-none bg-transparent focus:outline-none font-medium"
+                      className="text-xs text-ink border-none bg-transparent focus:outline-none font-medium"
                     >
                       {[15, 30, 45, 60, 90, 120].map((m) => (
                         <option key={m} value={m}>{m} min</option>
@@ -533,9 +533,9 @@ export default function ScheduledClient({
                     <button
                       onClick={suggestSchedule}
                       disabled={suggesting}
-                      className="text-xs bg-amber-400 hover:bg-amber-500 text-amber-900 font-semibold px-2.5 py-0.5 rounded-md transition-colors disabled:opacity-50 whitespace-nowrap"
+                      className="text-xs bg-accent hover:bg-accent-strong text-ink font-semibold px-2.5 py-0.5 transition-colors disabled:opacity-50 whitespace-nowrap"
                     >
-                      {suggesting ? "Scheduling…" : "📅 Suggest schedule"}
+                      {suggesting ? "Scheduling…" : "Suggest schedule"}
                     </button>
                   </div>
                   {/* Language switcher */}
@@ -544,8 +544,8 @@ export default function ScheduledClient({
                       <button
                         key={lang}
                         onClick={() => setPreviewLang(lang)}
-                        className={`text-xs px-2 py-1 rounded font-medium uppercase transition-colors ${
-                          previewLang === lang ? "bg-yellow-400 text-amber-900" : "text-amber-600 hover:text-amber-900"
+                        className={`text-xs px-2 py-1 font-medium uppercase transition-colors ${
+                          previewLang === lang ? "bg-accent text-ink" : "text-muted hover:text-ink"
                         }`}
                       >
                         {lang}
@@ -556,17 +556,17 @@ export default function ScheduledClient({
               </div>
               <div className="flex flex-col gap-3">
                 {scheduled.map((a) => (
-                  <div key={a.id} className={`bg-white rounded-xl px-5 py-4 shadow-sm border ${missingTranslations(a).length > 0 ? "border-orange-300" : "border-yellow-200"}`}>
+                  <div key={a.id} className={`bg-white px-5 py-4 border ${missingTranslations(a).length > 0 ? "border-orange-300" : "border-rule"}`}>
                     {missingTranslations(a).length > 0 && (
-                      <div className="flex items-center gap-1.5 mb-2 text-xs text-orange-700 bg-orange-50 border border-orange-200 rounded-lg px-3 py-1.5">
+                      <div className="flex items-center gap-1.5 mb-2 text-xs text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1.5">
                         <span>⚠️</span>
                         <span>Missing translations: {missingTranslations(a).join(", ")}</span>
                         <button
                           onClick={() => summarise(a.id)}
                           disabled={summarising.has(a.id)}
-                          className="ml-auto bg-orange-400 hover:bg-orange-500 text-white font-medium px-2.5 py-0.5 rounded text-xs transition-colors disabled:opacity-50 whitespace-nowrap"
+                          className="ml-auto bg-orange-400 hover:bg-orange-500 text-white font-medium px-2.5 py-0.5 text-xs transition-colors disabled:opacity-50 whitespace-nowrap"
                         >
-                          {summarising.has(a.id) ? "Re-summarising..." : "Re-summarise ✨"}
+                          {summarising.has(a.id) ? "Re-summarising..." : "Re-summarise"}
                         </button>
                       </div>
                     )}
@@ -579,7 +579,7 @@ export default function ScheduledClient({
                               src={a.image_url}
                               alt=""
                               loading="lazy"
-                              className="w-20 h-20 rounded-lg object-cover shrink-0 border border-yellow-200 bg-yellow-50"
+                              className="w-20 h-20 object-cover shrink-0 border border-rule bg-panel"
                               onError={(e) => { e.currentTarget.style.display = "none"; }}
                             />
                           ) : null}
@@ -591,27 +591,27 @@ export default function ScheduledClient({
                               href={a.source_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-amber-900 text-sm hover:text-amber-600 transition-colors block leading-snug"
+                              className="font-semibold text-ink text-sm hover:text-muted transition-colors block leading-snug"
                             >
                               {String(a[titleKey] ?? a.source_url)}
                             </a>
-                            <p className="text-xs text-amber-600 leading-relaxed mt-1">
+                            <p className="text-xs text-muted leading-relaxed mt-1">
                               {String(a[summaryKey] ?? "")}
                             </p>
-                            <p className="text-xs text-amber-400 mt-1">
+                            <p className="text-xs text-muted mt-1">
                               {a.source_name}
                               {a.positivity_score != null && (
                                 <span
-                                  className={`ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                  className={`ml-2 inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold ${
                                     a.positivity_score >= 8
                                       ? "bg-green-100 text-green-700"
                                       : a.positivity_score >= 6
-                                      ? "bg-yellow-100 text-yellow-700"
+                                      ? "bg-accent-soft text-ink"
                                       : "bg-orange-100 text-orange-700"
                                   }`}
                                   title={`Positivity score: ${a.positivity_score}/10`}
                                 >
-                                  ☀️ {a.positivity_score}/10
+                                  {a.positivity_score}/10
                                 </span>
                               )}
                             </p>
@@ -654,7 +654,7 @@ export default function ScheduledClient({
                               e.target.value = current;
                             }
                           }}
-                          className="border border-yellow-200 rounded px-2 py-1 text-xs text-amber-800 focus:outline-none focus:border-yellow-400"
+                          className="border border-rule-strong px-2 py-1 text-xs text-ink focus:outline-none focus:border-ink"
                         />
                         {/* One-tap digest toggle. Also promotes the article to
                              the wide card on the public site (the server couples
@@ -664,18 +664,18 @@ export default function ScheduledClient({
                           onClick={() => setDigestPick(a.id, !a.digest_pick)}
                           aria-pressed={!!a.digest_pick}
                           title="Include in the next social digest and promote to the wide card on the public site"
-                          className={`w-full sm:w-auto px-3 py-2 rounded-lg text-xs font-semibold transition-colors border ${
+                          className={`w-full sm:w-auto px-3 py-2 text-xs font-semibold transition-colors border ${
                             a.digest_pick
-                              ? "bg-teal-500 hover:bg-teal-600 text-white border-teal-500"
-                              : "bg-white hover:bg-teal-50 text-teal-700 border-teal-300"
+                              ? "bg-ink hover:bg-ink-soft text-white border-ink"
+                              : "bg-white hover:bg-panel text-ink border-rule-strong"
                           }`}
                         >
-                          {a.digest_pick ? "📬 In digest ✓" : "📬 Add to digest"}
+                          {a.digest_pick ? "In digest ✓" : "Add to digest"}
                         </button>
                         {a.featured && (
                           <span
                             title="Featured (wide card) — edit in the article's Edit dialog"
-                            className="text-[10px] text-amber-500 font-medium"
+                            className="text-[10px] text-muted font-medium"
                           >
                             ⭐ Featured
                           </span>
@@ -684,14 +684,14 @@ export default function ScheduledClient({
                         {isQueued(a.publish_date ?? null) ? (
                           /* ── Queued: waiting for cron ── */
                           <div className="flex flex-col items-end gap-1.5">
-                            <span className="text-xs bg-sky-50 border border-sky-200 text-sky-700 rounded-lg px-2.5 py-1 font-medium whitespace-nowrap">
+                            <span className="text-xs bg-sky-50 border border-sky-200 text-sky-700 px-2.5 py-1 font-medium whitespace-nowrap">
                               ⏰ {formatSlot(a.publish_date!)} · {timeUntil(a.publish_date!)}
                             </span>
                             <div className="flex gap-2 items-center">
                               <button
                                 onClick={() => setEditingId(a.id)}
                                 disabled={publishing.has(a.id)}
-                                className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg transition-colors disabled:opacity-50 font-medium"
+                                className="text-xs bg-tint hover:bg-tint-strong text-ink px-2.5 py-1 transition-colors disabled:opacity-50 font-medium"
                               >
                                 Edit
                               </button>
@@ -699,7 +699,7 @@ export default function ScheduledClient({
                                 onClick={() => publish(a.id)}
                                 disabled={publishing.has(a.id) || published.has(a.id)}
                                 title="Override: publish immediately without waiting for the scheduled time"
-                                className="text-xs text-amber-500 hover:text-amber-800 underline transition-colors disabled:opacity-50 whitespace-nowrap"
+                                className="text-xs text-muted hover:text-ink underline transition-colors disabled:opacity-50 whitespace-nowrap"
                               >
                                 {published.has(a.id) ? "Published! ✓" : publishing.has(a.id) ? "Publishing…" : "publish now ↑"}
                               </button>
@@ -718,14 +718,14 @@ export default function ScheduledClient({
                             <button
                               onClick={() => setEditingId(a.id)}
                               disabled={publishing.has(a.id)}
-                              className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg transition-colors disabled:opacity-50 font-medium"
+                              className="text-xs bg-tint hover:bg-tint-strong text-ink px-2.5 py-1 transition-colors disabled:opacity-50 font-medium"
                             >
                               Edit
                             </button>
                             <button
                               onClick={() => publish(a.id)}
                               disabled={publishing.has(a.id) || published.has(a.id)}
-                              className="bg-green-400 hover:bg-green-500 text-green-900 font-medium px-3 py-1 rounded-lg text-xs transition-colors disabled:opacity-50"
+                              className="bg-green-400 hover:bg-green-500 text-green-900 font-medium px-3 py-1 text-xs transition-colors disabled:opacity-50"
                             >
                               {published.has(a.id) ? "Published! ✓" : publishing.has(a.id) ? "Publishing..." : "Publish →"}
                             </button>

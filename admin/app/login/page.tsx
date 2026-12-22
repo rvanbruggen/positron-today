@@ -35,17 +35,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-yellow-50 flex items-center justify-center p-4">
+    <div className="py-16 bg-white flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         {/* Logo / title */}
         <div className="text-center mb-8">
-          <div className="text-4xl mb-3">✨</div>
-          <h1 className="text-2xl font-bold text-amber-900">Positron Admin</h1>
-          <p className="text-sm text-amber-600 mt-1">Enter your admin key to continue</p>
+          <h1 className="text-3xl font-semibold text-ink">Positron Admin</h1>
+          <p className="text-sm text-muted mt-1">Enter your admin key to continue</p>
         </div>
 
-        <form onSubmit={submit} className="bg-white border border-yellow-200 rounded-2xl shadow-sm p-7">
-          <label className="block text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1.5">
+        <form onSubmit={submit} className="bg-white border border-rule p-7">
+          <label className="block text-xs font-semibold text-soft mb-1.5">
             Admin key
           </label>
           <input
@@ -55,11 +54,11 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your admin secret"
-            className="w-full border border-yellow-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-yellow-400 font-mono mb-4"
+            className="w-full border border-rule-strong px-3 py-2.5 text-sm focus:outline-none focus:border-ink font-mono mb-4"
           />
 
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2 mb-4">
+            <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-3 py-2 mb-4">
               {error}
             </div>
           )}
@@ -67,7 +66,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading || !password}
-            className="w-full bg-amber-900 hover:bg-amber-800 disabled:opacity-50 text-yellow-300 font-semibold py-2.5 rounded-lg text-sm transition-colors"
+            className="w-full bg-ink hover:bg-ink-soft disabled:opacity-50 text-white font-semibold py-2.5 text-sm transition-colors"
           >
             {loading ? "Signing in…" : "Sign in →"}
           </button>

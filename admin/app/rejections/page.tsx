@@ -34,11 +34,11 @@ type BackfillEvent =
   | { type: "fatal"; message: string };
 
 function CategoryBadge({ slug }: { slug: string | null }) {
-  if (!slug) return <span className="text-xs text-amber-300 italic">uncategorised</span>;
+  if (!slug) return <span className="text-xs text-faint italic">uncategorised</span>;
   const cat = CATEGORY_MAP.get(slug);
-  if (!cat) return <span className="text-xs text-amber-300 italic">{slug}</span>;
+  if (!cat) return <span className="text-xs text-faint italic">{slug}</span>;
   return (
-    <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full border font-medium ${cat.color}`}>
+    <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 border font-medium ${cat.color}`}>
       {cat.emoji} {cat.label}
     </span>
   );
@@ -260,16 +260,16 @@ export default function RejectionsPage() {
     <div>
       {/* Header */}
       <div className="flex items-start justify-between gap-4 mb-1 flex-wrap">
-        <h1 className="text-2xl font-bold text-amber-900">Rejection Log</h1>
+        <h1 className="text-3xl font-semibold text-ink">Rejection Log</h1>
         <div className="flex flex-col items-end gap-1">
           <button onClick={exportToSite} disabled={exporting || items.length === 0}
-            className="bg-amber-900 hover:bg-amber-800 text-yellow-300 font-medium px-4 py-1.5 rounded-lg text-sm transition-colors disabled:opacity-50">
+            className="bg-ink hover:bg-ink-soft text-white font-medium px-4 py-1.5 text-sm transition-colors disabled:opacity-50">
             {exporting ? "Exporting..." : "Export to public site →"}
           </button>
-          {exportMsg && <p className="text-xs text-amber-600">{exportMsg}</p>}
+          {exportMsg && <p className="text-xs text-muted">{exportMsg}</p>}
         </div>
       </div>
-      <p className="text-amber-700 text-sm mb-6">
+      <p className="text-soft text-sm mb-6">
         Articles filtered out by the AI positivity check. Override to send to the review queue.
       </p>
 
@@ -277,24 +277,24 @@ export default function RejectionsPage() {
       {total > 0 && (
         <div className="flex gap-4 mb-6 flex-wrap items-start">
           {/* Total */}
-          <div className="bg-white rounded-xl p-4 border border-yellow-200 text-center min-w-[110px]">
-            <p className="text-3xl font-bold text-amber-900">{total}</p>
-            <p className="text-xs text-amber-600 mt-0.5">articles rejected</p>
+          <div className="bg-white p-4 border border-rule text-center min-w-[110px]">
+            <p className="text-3xl font-bold text-ink">{total}</p>
+            <p className="text-xs text-muted mt-0.5">articles rejected</p>
           </div>
 
           {/* Per-source */}
-          <div className="bg-white rounded-xl p-4 border border-yellow-200 flex-1 min-w-[200px]">
-            <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-3">Top sources</p>
+          <div className="bg-white p-4 border border-rule flex-1 min-w-[200px]">
+            <p className="text-xs font-semibold text-soft mb-3">Top sources</p>
             <div className="flex flex-col gap-1.5">
               {topSources.map(({ source: src, count }) => {
                 const pct = total > 0 ? Math.round((count / total) * 100) : 0;
                 return (
                   <div key={src} className="flex items-center gap-2">
-                    <span className="text-xs text-amber-800 w-32 truncate shrink-0">{src}</span>
-                    <div className="flex-1 h-2 bg-amber-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-amber-400 rounded-full" style={{ width: `${pct}%` }} />
+                    <span className="text-xs text-ink w-32 truncate shrink-0">{src}</span>
+                    <div className="flex-1 h-2 bg-tint overflow-hidden">
+                      <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
                     </div>
-                    <span className="text-xs text-amber-600 w-14 text-right shrink-0">{count} ({pct}%)</span>
+                    <span className="text-xs text-muted w-14 text-right shrink-0">{count} ({pct}%)</span>
                   </div>
                 );
               })}
@@ -303,8 +303,8 @@ export default function RejectionsPage() {
 
           {/* Per-category */}
           {Object.keys(byCat).length > 0 && (
-            <div className="bg-white rounded-xl p-4 border border-yellow-200 flex-1 min-w-[200px]">
-              <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-3">By category</p>
+            <div className="bg-white p-4 border border-rule flex-1 min-w-[200px]">
+              <p className="text-xs font-semibold text-soft mb-3">By category</p>
               <div className="flex flex-col gap-1.5">
                 {REJECTION_CATEGORIES.filter(c => byCat[c.slug]).map(cat => {
                   const count = byCat[cat.slug] ?? 0;
@@ -312,10 +312,10 @@ export default function RejectionsPage() {
                   return (
                     <div key={cat.slug} className="flex items-center gap-2">
                       <span className="text-xs w-36 truncate shrink-0">{cat.emoji} {cat.label}</span>
-                      <div className="flex-1 h-2 bg-amber-100 rounded-full overflow-hidden">
-                        <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: cat.colorHex }} />
+                      <div className="flex-1 h-2 bg-tint overflow-hidden">
+                        <div className="h-full" style={{ width: `${pct}%`, backgroundColor: cat.colorHex }} />
                       </div>
-                      <span className="text-xs text-amber-600 w-14 text-right shrink-0">{count} ({pct}%)</span>
+                      <span className="text-xs text-muted w-14 text-right shrink-0">{count} ({pct}%)</span>
                     </div>
                   );
                 })}
@@ -326,11 +326,11 @@ export default function RejectionsPage() {
       )}
 
       {/* Backfill panel */}
-      <div className="bg-white rounded-xl border border-yellow-200 p-4 mb-6">
+      <div className="bg-white border border-rule p-4 mb-6">
         <div className="flex items-center justify-between gap-4 mb-2 flex-wrap">
           <div>
-            <p className="text-sm font-semibold text-amber-900">Backfill categories</p>
-            <p className="text-xs text-amber-600 mt-0.5">
+            <p className="text-sm font-semibold text-ink">Backfill categories</p>
+            <p className="text-xs text-muted mt-0.5">
               {uncategorisedCount > 0
                 ? `${uncategorisedCount} article${uncategorisedCount !== 1 ? "s" : ""} still need a category. Uses the configured filter provider (Ollama recommended).`
                 : "All articles have been categorised. ✓"}
@@ -339,20 +339,20 @@ export default function RejectionsPage() {
           <div className="flex gap-2 shrink-0">
             {backfilling ? (
               <button onClick={stopBackfill}
-                className="bg-red-100 hover:bg-red-200 text-red-800 font-medium px-4 py-1.5 rounded-lg text-sm transition-colors whitespace-nowrap">
+                className="bg-red-100 hover:bg-red-200 text-red-800 font-medium px-4 py-1.5 text-sm transition-colors whitespace-nowrap">
                 ⏹ Stop
               </button>
             ) : (
               <button onClick={startBackfill}
                 disabled={uncategorisedCount === 0}
-                className="bg-amber-100 hover:bg-amber-200 text-amber-900 font-medium px-4 py-1.5 rounded-lg text-sm transition-colors disabled:opacity-50 whitespace-nowrap">
+                className="bg-tint hover:bg-tint-strong text-ink font-medium px-4 py-1.5 text-sm transition-colors disabled:opacity-50 whitespace-nowrap">
                 Backfill now
               </button>
             )}
             <button onClick={resetCategories}
               disabled={backfilling || resetting}
               title="Clear all categories and re-run backfill"
-              className="bg-white hover:bg-red-50 text-red-600 border border-red-200 font-medium px-3 py-1.5 rounded-lg text-sm transition-colors disabled:opacity-50 whitespace-nowrap">
+              className="bg-white hover:bg-red-50 text-red-600 border border-red-200 font-medium px-3 py-1.5 text-sm transition-colors disabled:opacity-50 whitespace-nowrap">
               {resetting ? "Resetting…" : "Reset"}
             </button>
           </div>
@@ -361,13 +361,13 @@ export default function RejectionsPage() {
         {backfillLog.length > 0 && (
           <>
             {backfillProgress && !backfillDone && (
-              <div className="w-full h-1.5 bg-amber-100 rounded-full overflow-hidden mb-2">
-                <div className="h-full bg-amber-400 rounded-full transition-all duration-300"
+              <div className="w-full h-1.5 bg-tint overflow-hidden mb-2">
+                <div className="h-full bg-accent transition-all duration-300"
                   style={{ width: `${Math.round((backfillProgress.processed / backfillProgress.total) * 100)}%` }} />
               </div>
             )}
             <div ref={logRef}
-              className="bg-amber-950 rounded-lg p-3 text-xs font-mono text-amber-200 max-h-40 overflow-y-auto leading-relaxed">
+              className="bg-ink p-3 text-xs font-mono text-console max-h-40 overflow-y-auto leading-relaxed">
               {backfillLog.map((line, i) => <div key={i}>{line}</div>)}
             </div>
           </>
@@ -375,15 +375,15 @@ export default function RejectionsPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl px-5 py-3 shadow-sm border border-yellow-200 mb-5 flex flex-wrap gap-4 items-center">
+      <div className="bg-white px-5 py-3 border border-rule mb-5 flex flex-wrap gap-4 items-center">
         <input
-          className="border border-yellow-200 rounded-lg px-3 py-1.5 text-sm flex-1 min-w-[200px] focus:outline-none focus:border-yellow-400"
+          className="border border-rule-strong px-3 py-1.5 text-sm flex-1 min-w-[200px] focus:outline-none focus:border-ink"
           placeholder="Filter by title, source, or reason…"
           value={filter}
           onChange={e => setFilter(e.target.value)}
         />
         <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)}
-          className="border border-yellow-200 rounded-lg px-3 py-1.5 text-sm bg-white focus:outline-none focus:border-yellow-400">
+          className="border border-rule-strong px-3 py-1.5 text-sm bg-white focus:outline-none focus:border-ink">
           <option value="all">All categories</option>
           {REJECTION_CATEGORIES.map(c => (
             <option key={c.slug} value={c.slug}>{c.emoji} {c.label}</option>
@@ -397,13 +397,13 @@ export default function RejectionsPage() {
         />
         {(filter || categoryFilter !== "all" || modelFilter !== "all" || promptFilter !== "all") && (
           <button onClick={() => { setFilter(""); setCategoryFilter("all"); setModelFilter("all"); setPromptFilter("all"); setCurrentPage(1); }}
-            className="text-xs text-amber-500 hover:text-amber-700 transition-colors">
+            className="text-xs text-muted hover:text-soft transition-colors">
             Clear ✕
           </button>
         )}
-        <span className="text-sm text-amber-500 ml-auto">
+        <span className="text-sm text-muted ml-auto">
           {shown.length} of {items.length}
-          {total > items.length && <span className="ml-1 text-amber-400">(most recent {items.length} of {total})</span>}
+          {total > items.length && <span className="ml-1 text-muted">(most recent {items.length} of {total})</span>}
         </span>
       </div>
 
@@ -412,54 +412,54 @@ export default function RejectionsPage() {
         const totalPages = Math.ceil(shown.length / PAGE_SIZE);
         const pageItems = shown.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
         return shown.length === 0 ? (
-        <p className="text-amber-600 text-sm">
+        <p className="text-muted text-sm">
           {items.length === 0 ? "No rejections yet — fetch some articles first." : "No matches."}
         </p>
       ) : (
         <>
-        <div className="bg-white rounded-xl shadow-sm border border-yellow-200 overflow-x-auto">
+        <div className="bg-white border border-rule overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-yellow-100 bg-amber-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide">
-                  <button onClick={() => handleSort("title")} className="flex items-center hover:text-amber-900 transition-colors">
+              <tr className="border-b border-rule bg-panel">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft">
+                  <button onClick={() => handleSort("title")} className="flex items-center hover:text-ink transition-colors">
                     Title<SortIcon col="title" />
                   </button>
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide hidden md:table-cell">
-                  <button onClick={() => handleSort("source")} className="flex items-center hover:text-amber-900 transition-colors">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft hidden md:table-cell">
+                  <button onClick={() => handleSort("source")} className="flex items-center hover:text-ink transition-colors">
                     Source<SortIcon col="source" />
                   </button>
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide hidden lg:table-cell">
-                  <button onClick={() => handleSort("category")} className="flex items-center hover:text-amber-900 transition-colors">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft hidden lg:table-cell">
+                  <button onClick={() => handleSort("category")} className="flex items-center hover:text-ink transition-colors">
                     Category<SortIcon col="category" />
                   </button>
                 </th>
-                <th className="text-center px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide hidden lg:table-cell">
-                  <button onClick={() => handleSort("score")} className="flex items-center justify-center hover:text-amber-900 transition-colors">
+                <th className="text-center px-4 py-2.5 text-xs font-semibold text-soft hidden lg:table-cell">
+                  <button onClick={() => handleSort("score")} className="flex items-center justify-center hover:text-ink transition-colors">
                     Score<SortIcon col="score" />
                   </button>
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide hidden md:table-cell">Decision</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide whitespace-nowrap">
-                  <button onClick={() => handleSort("date")} className="flex items-center hover:text-amber-900 transition-colors">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft hidden md:table-cell">Decision</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-soft whitespace-nowrap">
+                  <button onClick={() => handleSort("date")} className="flex items-center hover:text-ink transition-colors">
                     Date<SortIcon col="date" />
                   </button>
                 </th>
-                <th className="text-right px-4 py-2.5 text-xs font-semibold text-amber-700 uppercase tracking-wide">Actions</th>
+                <th className="text-right px-4 py-2.5 text-xs font-semibold text-soft">Actions</th>
               </tr>
             </thead>
             <tbody>
               {pageItems.map((item, i) => {
                 const isLast = i === pageItems.length - 1;
                 return (
-                  <tr key={item.id} className={`${!isLast ? "border-b border-yellow-50" : ""} hover:bg-amber-50/40 transition-colors`}>
+                  <tr key={item.id} className={`${!isLast ? "border-b border-rule" : ""} hover:bg-panel/40 transition-colors`}>
 
                     {/* Title */}
                     <td className="px-4 py-2.5 max-w-xs">
                       <a href={item.url} target="_blank" rel="noopener noreferrer"
-                        className="font-medium text-amber-900 hover:text-amber-600 transition-colors line-clamp-2 leading-snug block">
+                        className="font-medium text-ink hover:text-muted transition-colors line-clamp-2 leading-snug block">
                         {item.title}
                       </a>
                       {item.rejection_reason && (
@@ -473,7 +473,7 @@ export default function RejectionsPage() {
 
                     {/* Source */}
                     <td className="px-4 py-2.5 hidden md:table-cell">
-                      <span className="text-xs text-amber-500 whitespace-nowrap">{item.source_name}</span>
+                      <span className="text-xs text-muted whitespace-nowrap">{item.source_name}</span>
                     </td>
 
                     {/* Category */}
@@ -484,15 +484,15 @@ export default function RejectionsPage() {
                     {/* Score */}
                     <td className="px-4 py-2.5 text-center hidden lg:table-cell">
                       {item.positivity_score != null ? (
-                        <span className={`inline-block text-xs font-bold px-1.5 py-0.5 rounded ${
+                        <span className={`inline-block text-xs font-bold px-1.5 py-0.5 ${
                           item.positivity_score <= 3 ? "bg-red-100 text-red-700" :
-                          item.positivity_score <= 6 ? "bg-amber-100 text-amber-700" :
+                          item.positivity_score <= 6 ? "bg-tint text-soft" :
                           "bg-green-100 text-green-700"
                         }`}>
                           {item.positivity_score}
                         </span>
                       ) : (
-                        <span className="text-amber-300 text-xs">—</span>
+                        <span className="text-faint text-xs">—</span>
                       )}
                     </td>
 
@@ -502,11 +502,11 @@ export default function RejectionsPage() {
                     </td>
 
                     {/* Date */}
-                    <td className="px-4 py-2.5 text-xs text-amber-500 whitespace-nowrap">
+                    <td className="px-4 py-2.5 text-xs text-muted whitespace-nowrap">
                       {item.source_pub_date ? (
                         <div>
                           <div title="Original source date">{item.source_pub_date.slice(0, 10)}</div>
-                          <div className="text-amber-300 text-[10px]" title="Date and time fetched by us (Brussels local time)">fetched {formatRejectionTimestamp(item.fetched_at)}</div>
+                          <div className="text-faint text-[10px]" title="Date and time fetched by us (Brussels local time)">fetched {formatRejectionTimestamp(item.fetched_at)}</div>
                         </div>
                       ) : (
                         <span title="Date and time fetched by us (Brussels local time)">{formatRejectionTimestamp(item.fetched_at)}</span>
@@ -517,7 +517,7 @@ export default function RejectionsPage() {
                     <td className="px-4 py-2.5">
                       <div className="flex items-center gap-2 justify-end whitespace-nowrap">
                         <button onClick={() => approve(item.id)}
-                          className="text-xs bg-yellow-100 hover:bg-yellow-200 text-amber-800 font-medium px-2 py-1 rounded transition-colors">
+                          className="text-xs bg-accent-soft hover:bg-accent text-ink font-medium px-2 py-1 transition-colors">
                           Override ↑
                         </button>
                         <button onClick={() => remove(item.id)}
@@ -535,21 +535,21 @@ export default function RejectionsPage() {
           </div>
 
           {totalPages > 1 && (
-            <div className="flex items-center justify-between mt-4 text-sm text-amber-700">
+            <div className="flex items-center justify-between mt-4 text-sm text-soft">
               <button
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="px-3 py-1.5 rounded-lg border border-yellow-200 bg-white disabled:opacity-40 hover:border-yellow-400 transition-colors text-xs font-medium"
+                className="px-3 py-1.5 border border-rule bg-white disabled:opacity-40 hover:border-ink transition-colors text-xs font-medium"
               >
                 ← Previous
               </button>
-              <span className="text-xs text-amber-500">
+              <span className="text-xs text-muted">
                 Page {currentPage} of {totalPages} &nbsp;·&nbsp; {shown.length} results
               </span>
               <button
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1.5 rounded-lg border border-yellow-200 bg-white disabled:opacity-40 hover:border-yellow-400 transition-colors text-xs font-medium"
+                className="px-3 py-1.5 border border-rule bg-white disabled:opacity-40 hover:border-ink transition-colors text-xs font-medium"
               >
                 Next →
               </button>
