@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="newspaper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,7 +43,7 @@
 
   {# ── PWA ── #}
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#f59e0b">
+  <meta name="theme-color" content="#ffcc14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -72,65 +72,14 @@
       }
       // Apply immediately so CSS hides the wrong-language spans before first paint.
       document.documentElement.setAttribute('data-lang', lang);
-
-      // Resolve theme: ?theme= link param (this visit only), then localStorage,
-      // default 'classic'. No FOUC — set on <html> before the body renders so
-      // themes.css overrides apply on first paint.
-      // A ?theme= link (e.g. from personal.bruggen.com) is kept in sessionStorage,
-      // so it lasts while the visitor browses but never overwrites the colours
-      // they picked themselves. Choosing a theme in the nav clears it (setTheme).
-      var VALID_THEMES = ['classic', 'mono', 'mondrian', 'modern', 'newspaper'];
-      var urlTheme = new URLSearchParams(window.location.search).get('theme');
-      try {
-        if (urlTheme && VALID_THEMES.indexOf(urlTheme) !== -1) sessionStorage.setItem('positron-today-theme-visit', urlTheme);
-      } catch (e) {}
-      var visitTheme = null;
-      try { visitTheme = sessionStorage.getItem('positron-today-theme-visit'); } catch (e) {}
-      var theme = (urlTheme && VALID_THEMES.indexOf(urlTheme) !== -1 && urlTheme)
-        || visitTheme || localStorage.getItem('positron-today-theme') || 'classic';
-      if (VALID_THEMES.indexOf(theme) === -1) theme = 'classic';
-      document.documentElement.setAttribute('data-theme', theme);
-      _syncThemeColor(theme);
     })();
 
-    // Browser/status-bar colour on phones: match the top bar.
-    function _syncThemeColor(theme) {
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', theme === 'newspaper' ? '#ffcc14' : '#f59e0b');
-    }
-
-    // Newspaper theme: the menu button opens the page links (and, on phones,
-    // the language and colour choices).
+    // The menu button opens the page links (and, on phones,
+    // the language choices).
     function toggleNewspaperMenu(btn) {
       var open = document.documentElement.classList.toggle('np-menu-open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-
-    // Set the active theme. Persists to localStorage. Page content does not
-    // need JS re-rendering: CSS in themes.css keys off html[data-theme="..."].
-    function setTheme(theme) {
-      var VALID_THEMES = ['classic', 'mono', 'mondrian', 'modern', 'newspaper'];
-      if (VALID_THEMES.indexOf(theme) === -1) theme = 'classic';
-      document.documentElement.setAttribute('data-theme', theme);
-      _syncThemeColor(theme);
-      localStorage.setItem('positron-today-theme', theme);
-      try { sessionStorage.removeItem('positron-today-theme-visit'); } catch (e) {}
-    }
-
-    // Modern Mondrian travels with the visitor: while it is active, links to
-    // the bruggen.com sites get ?theme=modern, so they open in the same palette
-    // (they also send ?theme=modern back here). Set at click time because the
-    // theme can change from the nav while the page is open.
-    function carryModernTheme(e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a || document.documentElement.getAttribute('data-theme') !== 'modern') return;
-      try {
-        var u = new URL(a.href);
-        if (/(^|\.)bruggen\.com$/.test(u.hostname)) { u.searchParams.set('theme', 'modern'); a.href = u.href; }
-      } catch (err) {}
-    }
-    document.addEventListener('click', carryModernTheme, true);
-    document.addEventListener('auxclick', carryModernTheme, true);
 
     // Updates the page URL to reflect the active language without a reload.
     // English is the default so it gets no param (cleaner URLs).
@@ -173,18 +122,6 @@
       position: relative;
     }
 
-    /* ── Watermark — large faint logo behind all content ── */
-    .page-watermark {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -44%);
-      width: 680px;
-      height: 680px;
-      opacity: 0.10;
-      pointer-events: none;
-      z-index: 0;
-    }
     nav, main, footer { position: relative; z-index: 1; }
 
     /* ── Nav ── */
@@ -255,57 +192,13 @@
 </head>
 <body>
 
-  <!-- Large faint logo watermark (dark amber = good contrast on cream) -->
-  <div class="page-watermark" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
-      <!-- Three orbital ellipses -->
-      <ellipse cx="50" cy="50" rx="47" ry="16" fill="none" stroke="#78350f" stroke-width="4"/>
-      <ellipse cx="50" cy="50" rx="47" ry="16" fill="none" stroke="#78350f" stroke-width="4" transform="rotate(60 50 50)"/>
-      <ellipse cx="50" cy="50" rx="47" ry="16" fill="none" stroke="#78350f" stroke-width="4" transform="rotate(120 50 50)"/>
-      <!-- Nucleus -->
-      <circle cx="50" cy="50" r="13" fill="#78350f"/>
-      <!-- Plus sign (positron = positive charge) -->
-      <rect x="43.5" y="47" width="13" height="6" rx="2" fill="#fffbeb"/>
-      <rect x="47" y="43.5" width="6" height="13" rx="2" fill="#fffbeb"/>
-    </svg>
-  </div>
-
   <nav>
-    <button type="button" class="np-only np-icon-btn np-menu-btn" onclick="toggleNewspaperMenu(this)" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <button type="button" class="np-icon-btn np-menu-btn" onclick="toggleNewspaperMenu(this)" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <a href="/" class="brand">
-      <!-- Classic: amber atom with + nucleus -->
-      <svg class="brand-logo-classic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#f59e0b" stroke-width="5"/>
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#f59e0b" stroke-width="5" transform="rotate(60 50 50)"/>
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#f59e0b" stroke-width="5" transform="rotate(120 50 50)"/>
-        <circle cx="50" cy="50" r="13" fill="#f59e0b"/>
-        <rect x="43.5" y="47" width="13" height="6" rx="2" fill="white" opacity="0.95"/>
-        <rect x="47" y="43.5" width="6" height="13" rx="2" fill="white" opacity="0.95"/>
-      </svg>
-      <!-- Mono: black atom, no plus (clean modern mark) -->
-      <svg class="brand-logo-mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#111" stroke-width="5"/>
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#111" stroke-width="5" transform="rotate(60 50 50)"/>
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#111" stroke-width="5" transform="rotate(120 50 50)"/>
-        <circle cx="50" cy="50" r="10" fill="#111"/>
-      </svg>
-      <!-- Mondrian: positron atom rendered in De Stijl palette.
-           Three orbitals in red / blue / black (primary + neutral), yellow
-           nucleus with a bold black plus — same atomic structure as the
-           classic logo, restyled with thick strokes and primary colors.
-           Colours come from the --md-* variables, so Modern Mondrian recolours it. -->
-      <svg class="brand-logo-mondrian" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" style="stroke: var(--md-red, #e63946)" stroke-width="7"/>
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" style="stroke: var(--md-blue, #1d4ed8)" stroke-width="7" transform="rotate(60 50 50)"/>
-        <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#111111" stroke-width="7" transform="rotate(120 50 50)"/>
-        <circle cx="50" cy="50" r="15" style="fill: var(--md-yellow, #facc15)" stroke="#111111" stroke-width="5"/>
-        <rect x="42.5" y="46.5" width="15" height="7" fill="#111111"/>
-        <rect x="46.5" y="42.5" width="7" height="15" fill="#111111"/>
-      </svg>
-      <!-- Newspaper: black atom, yellow plus on a black nucleus -->
-      <svg class="brand-logo-newspaper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="33" height="33" aria-hidden="true">
+      <!-- Black atom, yellow plus on a black nucleus -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="33" height="33" aria-hidden="true">
         <g fill="none" stroke="#121212" stroke-width="6"><ellipse cx="50" cy="50" rx="46" ry="16"/><ellipse cx="50" cy="50" rx="46" ry="16" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="46" ry="16" transform="rotate(120 50 50)"/></g>
         <circle cx="50" cy="50" r="22" fill="#ffcc14"/>
         <circle cx="50" cy="50" r="19" fill="#121212"/>
@@ -347,33 +240,17 @@
       </a>
     </div>
     <div class="nav-lang">
-      <div class="np-only np-langs">
+      <div class="np-langs">
         <button type="button" data-l="en" lang="en" onclick="setLang('en')">English</button>
         <button type="button" data-l="nl" lang="nl" onclick="setLang('nl')">Nederlands</button>
         <button type="button" data-l="fr" lang="fr" onclick="setLang('fr')">Français</button>
       </div>
-      <select class="nav-select" id="nav-lang-select" aria-label="Language"
-              onchange="if(this.value){setLang(this.value);}this.selectedIndex=0;">
-        <option value="" selected>Language</option>
-        <option value="en">English</option>
-        <option value="nl">Nederlands</option>
-        <option value="fr">Français</option>
-      </select>
-      <select class="nav-select" id="nav-theme-select" aria-label="Colours"
-              onchange="if(this.value){setTheme(this.value);}this.selectedIndex=0;">
-        <option value="" selected>Colours</option>
-        <option value="classic">Classic</option>
-        <option value="mono">Mono</option>
-        <option value="mondrian">Mondrian</option>
-        <option value="modern">Modern Mondrian</option>
-        <option value="newspaper">Newspaper</option>
-      </select>
     </div>
-    <a href="/#search" class="np-only np-icon-btn np-search-btn" aria-label="Search">
+    <a href="/#search" class="np-icon-btn np-search-btn" aria-label="Search">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </a>
   </nav>
-  <div class="np-only np-topics">
+  <div class="np-topics">
     <div class="np-topics-list" role="navigation" aria-label="Topics">
       {% for tag in collections.tagCounts | topTopics(10) %}<a href="/archive/by-topic/{{ tag | slugify }}/">{{ tag }}</a>{% endfor %}
     </div>
@@ -384,7 +261,7 @@
     </p>
   </div>
   <script>
-    // Today's date in the Newspaper theme's topic bar, in all three languages.
+    // Today's date in the topic bar, in all three languages.
     [['en', 'en-GB'], ['nl', 'nl-BE'], ['fr', 'fr-BE']].forEach(function(l) {
       var d = new Date().toLocaleDateString(l[1], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       document.querySelector('.np-date .t-' + l[0]).textContent = d.charAt(0).toUpperCase() + d.slice(1);
@@ -394,7 +271,7 @@
     {{ content | safe }}
   </main>
   <footer>
-    <div class="np-only np-footlinks">
+    <div class="np-footlinks">
       <a href="/about/">
         <span class="t-en">About</span>
         <span class="t-nl">Over deze site</span>
@@ -442,9 +319,6 @@
     // Restore saved language on every page load.
     // setLang is already defined in <head> (or overridden by a page-specific
     // script for about/contact), so it is always available here.
-    // Theme is already applied in <head> before first paint; no restore needed.
-    // The dropdowns always show their placeholder label ("Language" / "Colours")
-    // so we deliberately do NOT sync them to the active value.
     (function() {
       var lang = localStorage.getItem('positron-today-lang') || 'en';
       if (lang !== 'en') setLang(lang);

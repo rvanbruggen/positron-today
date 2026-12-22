@@ -244,7 +244,7 @@ with attribution ("Source: …") baked into the card itself.
 
 ### 6.1 Fonts
 
-The Newspaper theme uses two typefaces, Newsreader and Libre Franklin,
+The site uses two typefaces, Newsreader and Libre Franklin,
 served from positron.today itself (`site/src/assets/fonts/`) so that no
 visitor data goes to a font provider. Both are licensed under the
 **SIL Open Font License 1.1**, which permits this. The copyright notices

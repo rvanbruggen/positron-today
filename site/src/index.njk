@@ -125,85 +125,6 @@ title: Home
   .tbtn-lime   { background:#ecfccb; color:#365314; }
   .tbtn-pink   { background:#fce7f3; color:#831843; }
 
-  /* ────────── Homepage layout ──────────
-     The page has three regions:
-       - .home-top-featured  : top 2 featured cards (always visible)
-       - .home-rail-featured : featured #3+ (desktop only — right rail)
-       - .home-main-feed     : regulars + dup'd rest-featured, Masonry-laid
-     Three breakpoints:
-       - desktop ≥1100px: 60/40 grid, main on the left, featured regions on
-         the right rail (top-featured above, rail-featured below).
-       - tablet  700–1099px: stacked; top-featured renders as a 2-col row
-         above the 2-col main feed. Rail hidden.
-       - mobile  <700px: single column; top-featured stacked at top. Rail
-         hidden. On tablet+mobile, featured #3+ appears inside the main feed
-         as regular-styled cards (via .feed-dup-featured — hidden on desktop
-         so cards don't double up).                                        */
-  .home-layout {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr;
-    grid-template-areas: "top" "main" "rail";
-  }
-  .home-top-featured  { grid-area: top;  display: flex; flex-direction: column; gap: 1rem; }
-  .home-rail-featured { grid-area: rail; display: flex; flex-direction: column; gap: 1rem; }
-  .home-main-feed     { grid-area: main; margin: 0 -0.5rem; }
-
-  /* Main-feed Masonry columns: 1 below 480px, 2 everywhere above.
-     Much simpler than the old 1/2/3/4-tier system because the outer layout
-     (not the card count) now handles viewport adaptation. */
-  .home-main-feed .grid-sizer,
-  .home-main-feed .card { width: calc(100% - 1rem); margin: 0.5rem; box-sizing: border-box; }
-  .home-main-feed .grid-sizer { height: 0; padding: 0; margin: 0.5rem; visibility: hidden; }
-  @media (min-width: 480px) {
-    .home-main-feed .grid-sizer,
-    .home-main-feed .card { width: calc(50% - 1rem); }
-  }
-
-  /* Tablet: rail hidden, top-featured becomes a 2-col row. */
-  @media (min-width: 700px) and (max-width: 1099px) {
-    .home-top-featured { flex-direction: row; }
-    .home-top-featured > .card { flex: 1 1 0; min-width: 0; }
-    .home-rail-featured { display: none; }
-  }
-
-  /* Mobile: rail hidden (top-featured stays as flex column, 2 cards stacked) */
-  @media (max-width: 699px) {
-    .home-rail-featured { display: none; }
-  }
-
-  /* Desktop: 60/40 split, featured regions live in the right rail.
-     main spans both grid rows so the feed uses the full height of the right
-     column regardless of which side is taller. The .feed-dup-featured hide
-     removes the duplicates from Masonry on desktop — they only exist in the
-     DOM so tablet/mobile can show featured #3+ inline as regular cards. */
-  @media (min-width: 1100px) {
-    .home-layout {
-      grid-template-columns: 6fr 4fr;
-      grid-template-areas:
-        "main top"
-        "main rail";
-      grid-template-rows: auto 1fr;
-    }
-    .home-main-feed .feed-dup-featured { display: none !important; }
-  }
-
-  /* ────────── Featured card display treatment ──────────
-     Same card template as regulars, but when a card lives inside a featured
-     region it renders with a larger headline, no emoji, and image-only
-     framing. Differentiation is purely visual — width is dictated by the
-     enclosing region, not by the card itself, which is why Masonry no
-     longer has to deal with mixed widths. */
-  .card-featured-display .card-emoji { display: none; }
-  .card-featured-display .card-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-  @media (min-width: 640px) {
-    .card-featured-display .card-title { font-size: 1.25rem; }
-  }
-
   .card {
     position: relative;
     border-radius: 1rem; padding: 1.1rem; border: 2px solid transparent;
@@ -265,9 +186,7 @@ title: Home
   .card-summary { font-size: 0.825rem; line-height: 1.55; opacity: 0.85; }
   .card-meta { font-size: 0.7rem; margin-top: auto; padding-top: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem; }
   /* Mute source/date text without dimming the .card-permalink icon
-     (otherwise parent opacity stacks with .card-permalink's own 0.4 and
-     the icon becomes invisible on Classic — Mono/Mondrian dodge this
-     via their own .card-meta { opacity: 1 } override in themes.css). */
+     (otherwise parent opacity stacks with .card-permalink's own 0.4). */
   .card-meta > span:not(.card-meta-right),
   .card-meta-right > span { opacity: 0.6; }
   .empty { color: #b45309; font-size: 0.9rem; }
@@ -285,22 +204,8 @@ title: Home
   .card-lime    { background:#ecfccb; border-color:#a3e635; color:#365314; }
   .card-pink    { background:#fce7f3; border-color:#f472b6; color:#831843; }
 
-  /* ────────── Mobile (<700px) compact layout ──────────
-     The goal on phones is that several articles are visible as soon as
-     the page opens, rather than one full card filling the viewport.
-     Two layouts kick in together:
-
-       - Top-featured becomes a 2-col row of hero TILES: image on top,
-         title below, nothing else. Both featured #1 and featured #2
-         get this treatment — the "lead story" idea is preserved by
-         visual prominence (larger image, featured font weight), but
-         both fit above the fold.
-
-       - Everything else becomes compact ROWS: 80×80 thumbnail on the
-         left, title on the right. The main feed is also forced to 1
-         column so rows are full-width and easy to tap.
-
-     Mobile also swaps the active card-link: every card links to the
+  /* ────────── Card links on mobile (<700px) ──────────
+     Mobile swaps the active card-link: every card links to the
      Positron intermediate page (post.url) rather than jumping straight
      to the external source. Rationale: tapping an external link from a
      standalone PWA drops the user out of the app shell, and on mobile
@@ -310,78 +215,6 @@ title: Home
   .card-link-mobile { display: none; }
 
   @media (max-width: 699px) {
-    /* ─── Top-featured: 2-col hero tiles ─── */
-    .home-top-featured {
-      flex-direction: row;
-      gap: 0.5rem;
-    }
-    .home-top-featured > .card {
-      flex: 1 1 0;
-      min-width: 0;
-      padding: 0.5rem;
-      gap: 0.3rem;
-    }
-    .home-top-featured .card-img {
-      width: calc(100% + 1rem);
-      margin: -0.5rem -0.5rem 0.25rem;
-      aspect-ratio: 16 / 9;
-      border-radius: 0.5rem 0.5rem 0 0;
-    }
-    .home-top-featured .card-emoji,
-    .home-top-featured .card-tags,
-    .home-top-featured .card-summary,
-    .home-top-featured .card-meta {
-      display: none;
-    }
-    .home-top-featured .card-title {
-      font-size: 0.85rem;
-      line-height: 1.3;
-      font-weight: 700;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    /* ─── Main feed + rest-featured dupes: compact rows ─── */
-    .card.card-mobile-compact {
-      flex-direction: row;
-      gap: 0.75rem;
-      padding: 0.75rem;
-      align-items: center;
-    }
-    .card.card-mobile-compact .card-img {
-      width: 80px;
-      height: 80px;
-      aspect-ratio: 1 / 1;
-      margin: 0;
-      border-radius: 0.5rem;
-      flex-shrink: 0;
-      object-fit: cover;
-    }
-    .card.card-mobile-compact .card-emoji,
-    .card.card-mobile-compact .card-tags,
-    .card.card-mobile-compact .card-summary,
-    .card.card-mobile-compact .card-meta {
-      display: none;
-    }
-    .card.card-mobile-compact .card-title {
-      font-size: 0.95rem;
-      line-height: 1.35;
-      font-weight: 600;
-      flex: 1;
-      min-width: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    /* Force 1-col main feed on phones so compact rows are full-width and
-       comfortable to tap. Overrides the 480px+ 2-col Masonry rule. */
-    .home-main-feed .grid-sizer,
-    .home-main-feed .card { width: calc(100% - 1rem); }
-
     /* Swap card-link routing: in-PWA link active, external link disabled. */
     .card-link-desktop { display: none; }
     .card-link-mobile { display: block; }
@@ -410,17 +243,9 @@ title: Home
   {% set mainFeedLimit = 58 %}
   {% set mainFeedPosts = collections.homeMainFeedItems | limit(mainFeedLimit) %}
 
-  {# Desktop right rail: featured #3 onward. Capped because trimRailToFeed()
-     only ever leaves ~15 visible (it trims the rail to the feed's height);
-     rendering every featured post ever made the homepage 6+ MB and froze
-     the page while the trim ran. 30 leaves headroom to fill the column. #}
-  {% set railFeaturedLimit = 30 %}
-  {% set railFeaturedPosts = collections.homeRestFeatured | limit(railFeaturedLimit) %}
-
-  {# Tags shown in the filter picker: union across all three regions on the
-     current page (top-featured + rail-featured + main-feed shown items). #}
+  {# Tags shown in the filter picker: every topic in the list below. #}
   {% set seenTags = [] %}
-  {% for post in (collections.homeTopFeatured.concat(railFeaturedPosts).concat(mainFeedPosts)) %}
+  {% for post in (collections.homeTopFeatured.concat(mainFeedPosts)) %}
     {% if post.data.tags and post.data.tags.length > 0 %}
       {% for tag in post.data.tags %}
         {% if tag and tag != "" and tag not in seenTags %}
@@ -432,14 +257,8 @@ title: Home
     {% endif %}
   {% endfor %}
 
-  {# ────────── Card render macro ──────────
-     Single definition reused across all three homepage regions. The
-     extraClass argument injects a region-specific modifier:
-       - 'card-featured-display' : larger headline + no emoji (featured look)
-       - 'feed-dup-featured'     : main-feed duplicate of a rest-featured
-                                    post, hidden on desktop via CSS
-       - ''                       : regular card                          #}
-  {% macro card(post, extraClass) %}
+  {# One story in the filtered list below the front page. #}
+  {% macro card(post) %}
     {% if post.data.tags and post.data.tags.length > 0 %}
       {% set cardTags = post.data.tags %}
     {% elif post.data.topic %}
@@ -449,7 +268,7 @@ title: Home
     {% endif %}
     {% set firstTag = cardTags[0] if cardTags.length > 0 else "" %}
     <article
-      class="card card-{{ firstTag | topicColor }}{% if extraClass %} {{ extraClass }}{% endif %}"
+      class="card card-{{ firstTag | topicColor }}"
       data-tags="{{ cardTags | join(',') }}"
       data-date="{{ post.date | dateMonthKey }}"
       data-sitedate="{{ post.date | dateIso }}"
@@ -552,11 +371,10 @@ title: Home
     </button>
   </div>
 
-  {# ────────── Newspaper theme front page ──────────
-     Only shown when html[data-theme="newspaper"] (styles in themes.css); the
-     card layout below is hidden then, and reappears as a plain list when a
-     topic or date filter is active. Photos are lazy, so whichever layout is
-     hidden never downloads its images.
+  {# ────────── Front page ──────────
+     Styles in assets/themes.css. The plain story list further down
+     (.home-layout) takes its place while a topic or date filter is active.
+     Photos are lazy, so whichever is hidden never downloads its images.
      kind: 'lead' | 'photo' (photo above the text) | 'text' (small photo beside
      the headline on phones, no photo on desktop). #}
   {% macro npStory(post, kind) %}
@@ -637,29 +455,9 @@ title: Home
   </div>
 
   <div class="home-layout">
-    <section class="home-top-featured">
-      {% for post in collections.homeTopFeatured %}
-        {{ card(post, 'card-featured-display') }}
-      {% endfor %}
-    </section>
-
-    <section class="home-rail-featured">
-      {% for post in railFeaturedPosts %}
-        {{ card(post, 'card-featured-display') }}
-      {% endfor %}
-    </section>
-
     <section class="home-main-feed" id="card-grid">
-      <div class="grid-sizer"></div>
-      {% for post in mainFeedPosts %}
-        {# Rest-featured duplicates render with regular styling but get the
-           .feed-dup-featured class so CSS hides them on desktop (where the
-           same posts are shown in the rail with featured styling). #}
-        {% if post.data.featured %}
-          {{ card(post, 'feed-dup-featured card-mobile-compact') }}
-        {% else %}
-          {{ card(post, 'card-mobile-compact') }}
-        {% endif %}
+      {% for post in collections.homeTopFeatured.concat(mainFeedPosts) %}
+        {{ card(post) }}
       {% endfor %}
     </section>
   </div>
@@ -749,7 +547,7 @@ title: Home
       var dateMatch = !cutoff || cardDate >= cutoff;
       var show = tagMatch && dateMatch;
       card.style.display = show ? '' : 'none';
-      if (show && !card.classList.contains('feed-dup-featured')) visible++;
+      if (show) visible++;
     });
     var noMatch = document.getElementById('no-match');
     if (noMatch) noMatch.classList.toggle('visible', visible === 0);
@@ -784,7 +582,7 @@ title: Home
     var searchInp = document.getElementById('search-input');
     if (searchInp) searchInp.classList.toggle('has-value', searchInp.value.length > 0);
 
-    // Newspaper theme: swap the front page for the filtered list
+    // Swap the front page for the filtered list
     document.documentElement.classList.toggle('np-filtering', activeTags.size > 0 || activeDateRange !== 'all');
 
     // Clear button
@@ -967,7 +765,7 @@ title: Home
     });
   })();
 
-  // Newspaper theme: the search button in the top bar opens the search and
+  // The search button in the top bar opens the search and
   // filter bar here. From other pages it arrives as /#search.
   function openNewspaperSearch(toggle) {
     var root = document.documentElement;
@@ -1007,95 +805,4 @@ title: Home
     if (activeTags.size > 0 || activeDateRange !== 'all') applyFilters();
     else updateFilterUI();
   })();
-</script>
-
-<script defer src="https://unpkg.com/masonry-layout@4.2.2/dist/masonry.pkgd.min.js"></script>
-<script defer src="https://unpkg.com/imagesloaded@5.0.0/imagesloaded.pkgd.min.js"></script>
-<script>
-  // Initialize Masonry on the main feed only. The top-featured and
-  // rail-featured regions are simple flex stacks — they don't need Masonry
-  // because every card in them is the same width. The libraries load with
-  // `defer`, which runs them just before DOMContentLoaded, so wait for that.
-  document.addEventListener('DOMContentLoaded', function() {
-  var grid = document.getElementById('card-grid');
-  if (grid && window.Masonry) {
-    var msnry = new Masonry(grid, {
-      itemSelector: '.card',
-      columnWidth: '.grid-sizer',
-      percentPosition: true,
-      transitionDuration: '0.2s'
-    });
-    // Re-layout after all images load
-    imagesLoaded(grid, function() {
-      msnry.layout();
-      trimRailToFeed();
-    });
-    // Re-layout whenever a card changes size. Masonry positions cards
-    // absolutely from the heights it last measured, so switching theme or
-    // language (different borders / text length) would otherwise leave cards
-    // touching or overlapping.
-    if (window.ResizeObserver) {
-      var _sizeTimer = null;
-      var cardObserver = new ResizeObserver(function() {
-        clearTimeout(_sizeTimer);
-        _sizeTimer = setTimeout(function() {
-          msnry.layout();
-          trimRailToFeed();
-        }, 50);
-      });
-      grid.querySelectorAll('.card').forEach(function(c) { cardObserver.observe(c); });
-    }
-    // Re-layout after filters hide/show cards
-    var _baseApply = window.applyFilters;
-    window.applyFilters = function() {
-      _baseApply();
-      setTimeout(function() {
-        msnry.layout();
-        trimRailToFeed();
-      }, 50);
-    };
-    // Expose for manual re-layout if needed
-    window.msnry = msnry;
-  }
-  });
-
-  // Trim the desktop featured rail so it ends at roughly the same vertical
-  // position as the main feed — prevents a very tall rail leaving a big
-  // white-space hole at the bottom of the left column when there are many
-  // featured articles but few regulars. Only active on desktop (≥1100px);
-  // tablet/mobile hide the rail entirely via CSS.
-  function trimRailToFeed() {
-    var rail = document.querySelector('.home-rail-featured');
-    var feed = document.getElementById('card-grid');
-    if (!rail || !feed) return;
-
-    var cards = rail.querySelectorAll('.card');
-    // Always reset before re-measuring so resize from desktop → tablet → desktop
-    // doesn't leave stale hidden cards.
-    cards.forEach(function(c) { c.style.display = ''; });
-
-    if (window.innerWidth < 1100) return;
-
-    // Hide every rail card whose *bottom* extends past the main feed's
-    // bottom, so both columns end roughly together. The rail is a single
-    // flex column, so once one card overflows, every card after it does too.
-    // Measure everything first (one layout pass), then hide in a separate
-    // write loop. Interleaving reads and writes would force a full re-layout
-    // per card (layout thrashing), which used to freeze the page for seconds.
-    var feedBottom = feed.getBoundingClientRect().bottom;
-    var firstOverflow = -1;
-    for (var i = 0; i < cards.length; i++) {
-      if (cards[i].getBoundingClientRect().bottom > feedBottom + 8) { firstOverflow = i; break; }
-    }
-    if (firstOverflow === -1) return;
-    for (var j = firstOverflow; j < cards.length; j++) cards[j].style.display = 'none';
-  }
-
-  // Re-run trim on resize (debounced). Keeps the rail in step when the user
-  // drags the window across the 1100px breakpoint or simply changes width.
-  var _trimTimer = null;
-  window.addEventListener('resize', function() {
-    clearTimeout(_trimTimer);
-    _trimTimer = setTimeout(trimRailToFeed, 120);
-  });
 </script>

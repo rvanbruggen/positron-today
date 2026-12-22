@@ -454,10 +454,8 @@ title: Positivity Score
 
     ctx.clearRect(0, 0, W, H);
 
-    // Theme-aware colors for chart axes
-    var theme = document.documentElement.getAttribute('data-theme') || 'classic';
-    var gridColor = (theme === 'mono' || theme === 'newspaper') ? '#e5e5e5' : (theme === 'mondrian' || theme === 'modern') ? '#e5e5e5' : '#fde68a';
-    var labelColor = (theme === 'mono' || theme === 'newspaper') ? '#555555' : (theme === 'mondrian' || theme === 'modern') ? '#111111' : '#b45309';
+    var gridColor = '#e5e5e5';
+    var labelColor = '#555555';
 
     // Y axis (dynamic, rounded to nearest 10)
     var yStep = yMax <= 30 ? 5 : 10;
