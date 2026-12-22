@@ -225,9 +225,10 @@ Go to **Admin → Settings** to choose which AI provider and model to use for ea
 
 Additional settings available in the Settings page:
 
-- **Filter threshold** (1–10 slider) — controls how strict the positivity filter is. 1–2 = very lenient (almost everything passes), 5 = balanced (default), 8–10 = very strict. A live prompt preview updates as you drag the slider.
-- **Custom filter prompt** — override the auto-generated filter instructions entirely with your own prompt.
-- **Summarisation style/voice** — override the default summarisation style with custom instructions.
+- **Positivity filter instructions**: the default is a detailed set of rejection rules, `DEFAULT_FILTER_INSTRUCTIONS` in [`admin/lib/prompts.ts`](admin/lib/prompts.ts). Click **Customise instructions** to replace it with your own text, or **Reset to default** to go back.
+- **Summarisation voice & style**: the default is `DEFAULT_SUMMARISE_STYLE` in the same file, and can be customised the same way.
+
+  Customised prompts are stored in the database, not in this repository. To keep the published prompts in step with what actually runs, make lasting changes in `prompts.ts`.
 - **Ollama base URL** — change the Ollama server endpoint (default: `http://localhost:11434`).
 
 #### Step 3 — Fetch new articles
