@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-22T05:17:51.369Z",
-  "total_rejected": 248102,
+  "exported_at": "2026-12-22T08:20:26.670Z",
+  "total_rejected": 248103,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4489
+      "count": 4490
     },
     {
       "category": "climate-environment",
@@ -346,8 +346,8 @@
     },
     {
       "source": "Smithsonian Magazine",
-      "negative": 45,
-      "total": 63
+      "negative": 46,
+      "total": 64
     },
     {
       "source": "Hugging Face",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "Smithsonian Magazine",
+      "title": "Meet Roger, a 35-Year-Old Chimpanzee Who Just Made History After Becoming the First of His Species to Receive a Pacemaker",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.smithsonianmag.com/smart-news/meet-roger-a-35-year-old-chimpanzee-who-just-made-history-after-becoming-the-first-of-his-species-to-receive-a-pacemaker-180990092/",
+      "date": "2026-12-22 09:20",
+      "positivity_score": null
+    },
     {
       "source": "RNZ (New Zealand)",
       "title": "Tongan man charged with murder of NZ woman who went missing",
@@ -9406,15 +9415,6 @@
       "url": "https://www.euronews.com/2026/12/21/australian-comedian-says-no-laws-broken-after-planting-tracking-device-on-uk-aircraft-carr",
       "date": "2026-12-21 10:28",
       "positivity_score": 2
-    },
-    {
-      "source": "Euronews",
-      "title": "Thousands of Santas run and ride across southern Europe",
-      "reason": "Festive charity runs and Santa parades are feel-good event-coverage padding with no substance beyond the seasonal spectacle; a reader elsewhere has no meaningful takeaway.",
-      "category": "soft-news-filler",
-      "url": "https://www.euronews.com/video/2026/12/21/thousands-of-santas-run-and-ride-across-southern-europe",
-      "date": "2026-12-21 10:28",
-      "positivity_score": 3
     }
   ]
 }
