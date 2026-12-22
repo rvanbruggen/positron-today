@@ -79,7 +79,7 @@
       // A ?theme= link (e.g. from personal.bruggen.com) is kept in sessionStorage,
       // so it lasts while the visitor browses but never overwrites the colours
       // they picked themselves. Choosing a theme in the nav clears it (setTheme).
-      var VALID_THEMES = ['classic', 'mono', 'mondrian', 'modern'];
+      var VALID_THEMES = ['classic', 'mono', 'mondrian', 'modern', 'newspaper'];
       var urlTheme = new URLSearchParams(window.location.search).get('theme');
       try {
         if (urlTheme && VALID_THEMES.indexOf(urlTheme) !== -1) sessionStorage.setItem('positron-today-theme-visit', urlTheme);
@@ -90,14 +90,29 @@
         || visitTheme || localStorage.getItem('positron-today-theme') || 'classic';
       if (VALID_THEMES.indexOf(theme) === -1) theme = 'classic';
       document.documentElement.setAttribute('data-theme', theme);
+      _syncThemeColor(theme);
     })();
+
+    // Browser/status-bar colour on phones: match the top bar.
+    function _syncThemeColor(theme) {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', theme === 'newspaper' ? '#ffcc14' : '#f59e0b');
+    }
+
+    // Newspaper theme: the menu button opens the page links (and, on phones,
+    // the language and colour choices).
+    function toggleNewspaperMenu(btn) {
+      var open = document.documentElement.classList.toggle('np-menu-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
 
     // Set the active theme. Persists to localStorage. Page content does not
     // need JS re-rendering: CSS in themes.css keys off html[data-theme="..."].
     function setTheme(theme) {
-      var VALID_THEMES = ['classic', 'mono', 'mondrian', 'modern'];
+      var VALID_THEMES = ['classic', 'mono', 'mondrian', 'modern', 'newspaper'];
       if (VALID_THEMES.indexOf(theme) === -1) theme = 'classic';
       document.documentElement.setAttribute('data-theme', theme);
+      _syncThemeColor(theme);
       localStorage.setItem('positron-today-theme', theme);
       try { sessionStorage.removeItem('positron-today-theme-visit'); } catch (e) {}
     }
@@ -256,6 +271,9 @@
   </div>
 
   <nav>
+    <button type="button" class="np-only np-icon-btn np-menu-btn" onclick="toggleNewspaperMenu(this)" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <a href="/" class="brand">
       <!-- Classic: amber atom with + nucleus -->
       <svg class="brand-logo-classic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
@@ -286,9 +304,16 @@
         <rect x="42.5" y="46.5" width="15" height="7" fill="#111111"/>
         <rect x="46.5" y="42.5" width="7" height="15" fill="#111111"/>
       </svg>
+      <!-- Newspaper: black atom, yellow plus on a black nucleus -->
+      <svg class="brand-logo-newspaper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="33" height="33" aria-hidden="true">
+        <g fill="none" stroke="#121212" stroke-width="6"><ellipse cx="50" cy="50" rx="46" ry="16"/><ellipse cx="50" cy="50" rx="46" ry="16" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="46" ry="16" transform="rotate(120 50 50)"/></g>
+        <circle cx="50" cy="50" r="22" fill="#ffcc14"/>
+        <circle cx="50" cy="50" r="19" fill="#121212"/>
+        <path d="M50 38v24M38 50h24" stroke="#ffcc14" stroke-width="7.5"/>
+      </svg>
       Positron Today
     </a>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-links">
       <a href="/about/">
         <span class="t-en">About</span>
         <span class="t-nl">Over deze site</span>
@@ -322,6 +347,11 @@
       </a>
     </div>
     <div class="nav-lang">
+      <div class="np-only np-langs">
+        <button type="button" data-l="en" lang="en" onclick="setLang('en')">English</button>
+        <button type="button" data-l="nl" lang="nl" onclick="setLang('nl')">Nederlands</button>
+        <button type="button" data-l="fr" lang="fr" onclick="setLang('fr')">Français</button>
+      </div>
       <select class="nav-select" id="nav-lang-select" aria-label="Language"
               onchange="if(this.value){setLang(this.value);}this.selectedIndex=0;">
         <option value="" selected>Language</option>
@@ -336,13 +366,67 @@
         <option value="mono">Mono</option>
         <option value="mondrian">Mondrian</option>
         <option value="modern">Modern Mondrian</option>
+        <option value="newspaper">Newspaper</option>
       </select>
     </div>
+    <a href="/#search" class="np-only np-icon-btn np-search-btn" aria-label="Search">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </a>
   </nav>
+  <div class="np-only np-topics">
+    <div class="np-topics-list" role="navigation" aria-label="Topics">
+      {% for tag in collections.tagCounts | topTopics(10) %}<a href="/archive/by-topic/{{ tag | slugify }}/">{{ tag }}</a>{% endfor %}
+    </div>
+    <p class="np-date">
+      <span class="t-en"></span>
+      <span class="t-nl" style="display:none"></span>
+      <span class="t-fr" style="display:none"></span>
+    </p>
+  </div>
+  <script>
+    // Today's date in the Newspaper theme's topic bar, in all three languages.
+    [['en', 'en-GB'], ['nl', 'nl-BE'], ['fr', 'fr-BE']].forEach(function(l) {
+      var d = new Date().toLocaleDateString(l[1], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.querySelector('.np-date .t-' + l[0]).textContent = d.charAt(0).toUpperCase() + d.slice(1);
+    });
+  </script>
   <main>
     {{ content | safe }}
   </main>
   <footer>
+    <div class="np-only np-footlinks">
+      <a href="/about/">
+        <span class="t-en">About</span>
+        <span class="t-nl">Over deze site</span>
+        <span class="t-fr">À propos</span>
+      </a>
+      <a href="/editorials/">
+        <span class="t-en">Editorials</span>
+        <span class="t-nl">Columns</span>
+        <span class="t-fr">Éditoriaux</span>
+      </a>
+      <a href="/archive/">
+        <span class="t-en">Archive</span>
+        <span class="t-nl">Archief</span>
+        <span class="t-fr">Archives</span>
+      </a>
+      <a href="/score/">
+        <span class="t-en">Positivity Score</span>
+        <span class="t-nl">Positiviteitsscore</span>
+        <span class="t-fr">Score de positivité</span>
+      </a>
+      <a href="/negativity/">
+        <span class="t-en">What gets skipped</span>
+        <span class="t-nl">Wat wordt overgeslagen</span>
+        <span class="t-fr">Ce qui est ignoré</span>
+      </a>
+      <a href="/contact/">Contact</a>
+      <a href="/install/">
+        <span class="t-en">Install</span>
+        <span class="t-nl">Installeer</span>
+        <span class="t-fr">Installer</span>
+      </a>
+    </div>
     Positron Today &nbsp;·&nbsp;
     <span class="t-en">positive news, every day</span>
     <span class="t-nl">positief nieuws, elke dag</span>

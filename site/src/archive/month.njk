@@ -224,5 +224,15 @@ permalink: "archive/{{ month.key | replace('-', '/') }}/"
       transitionDuration: '0.2s'
     });
     imagesLoaded(grid, function() { msnry.layout(); });
+    // Re-layout whenever a card changes size (theme or language switch),
+    // because Masonry positions cards from the heights it last measured.
+    if (window.ResizeObserver) {
+      var sizeTimer = null;
+      var cardObserver = new ResizeObserver(function() {
+        clearTimeout(sizeTimer);
+        sizeTimer = setTimeout(function() { msnry.layout(); }, 50);
+      });
+      grid.querySelectorAll('.card').forEach(function(c) { cardObserver.observe(c); });
+    }
   }
 </script>

@@ -242,6 +242,16 @@ with attribution ("Source: …") baked into the card itself.
   contain **no image elements at all** — only title text, newly-written
   summary text, and the link to the positron.today detail page.
 
+### 6.1 Fonts
+
+The Newspaper theme uses two typefaces, Newsreader and Libre Franklin,
+served from positron.today itself (`site/src/assets/fonts/`) so that no
+visitor data goes to a font provider. Both are licensed under the
+**SIL Open Font License 1.1**, which permits this. The copyright notices
+and licence texts are in the same folder (`OFL-Newsreader.txt`,
+`OFL-LibreFranklin.txt`). The fonts stay under that licence; the
+repository's MIT License does not apply to them.
+
 ---
 
 ## 7. Takedown path

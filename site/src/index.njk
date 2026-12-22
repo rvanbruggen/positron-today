@@ -552,6 +552,90 @@ title: Home
     </button>
   </div>
 
+  {# ────────── Newspaper theme front page ──────────
+     Only shown when html[data-theme="newspaper"] (styles in themes.css); the
+     card layout below is hidden then, and reappears as a plain list when a
+     topic or date filter is active. Photos are lazy, so whichever layout is
+     hidden never downloads its images.
+     kind: 'lead' | 'photo' (photo above the text) | 'text' (small photo beside
+     the headline on phones, no photo on desktop). #}
+  {% macro npStory(post, kind) %}
+    {% set d = post.data %}
+    <article class="np-story np-{{ kind }}{% if not d.image_url %} np-noimg{% endif %}">
+      <a class="card-link card-link-desktop" href="{{ d.source_url }}" target="_blank" rel="noopener noreferrer"
+         aria-label="{{ d.title | striptags | replace('\"','') }} — read at {{ d.source_name }} (opens in a new tab)"></a>
+      <a class="card-link card-link-mobile" href="{{ post.url | url }}" aria-label="{{ d.title | striptags | replace('\"','') }}"></a>
+      {% if d.image_url %}<img class="np-img" src="{{ d.image_url }}" alt="" loading="lazy" onerror="this.parentNode.classList.add('np-noimg')">{% endif %}
+      <div class="np-body">
+        <h2 class="np-headline">
+          <span class="t-en">{{ d.title }}</span>
+          <span class="t-nl" style="display:none">{{ d.title_nl or d.title }}</span>
+          <span class="t-fr" style="display:none">{{ d.title_fr or d.title }}</span>
+        </h2>
+        {% if d.summary %}
+        <p class="np-summary">
+          <span class="t-en">{{ d.summary | plainText | firstSentence }}</span>
+          <span class="t-nl" style="display:none">{{ (d.summary_nl or d.summary) | plainText | firstSentence }}</span>
+          <span class="t-fr" style="display:none">{{ (d.summary_fr or d.summary) | plainText | firstSentence }}</span>
+        </p>
+        {% endif %}
+        <p class="np-source">{{ d.source_name }}
+          <a class="card-permalink" href="{{ post.url | url }}" title="Open on Positron Today" aria-label="Open on Positron Today"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#np-atom"/></svg></a>
+        </p>
+      </div>
+    </article>
+  {% endmacro %}
+  {% macro npStories(posts, kind) %}{% for post in posts %}{{ npStory(post, kind) }}{% endfor %}{% endmacro %}
+
+  {% set front = collections.newspaperFront %}
+  <div class="np-home">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="np-atom" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="8"><ellipse cx="50" cy="50" rx="46" ry="16"/><ellipse cx="50" cy="50" rx="46" ry="16" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="46" ry="16" transform="rotate(120 50 50)"/></g><circle cx="50" cy="50" r="12" fill="currentColor"/></symbol></svg>
+    <div class="np-front">
+      <div class="np-main">
+        {{ npStories(front.lead, 'lead') }}
+        <div class="np-pair">{{ npStories(front.underLead, 'text') }}</div>
+      </div>
+      <div class="np-aside">
+        {% if collections.editorials.length %}
+        <section class="np-editorials">
+          <h2>
+            <span class="t-en">Editorials</span>
+            <span class="t-nl" style="display:none">Columns</span>
+            <span class="t-fr" style="display:none">Éditoriaux</span>
+          </h2>
+          {% for ed in collections.editorials | limit(3) %}
+          <article>
+            <h3><a href="{{ ed.url | url }}">
+              <span class="t-en">{{ ed.data.title }}</span>
+              <span class="t-nl" style="display:none">{{ ed.data.title_nl or ed.data.title }}</span>
+              <span class="t-fr" style="display:none">{{ ed.data.title_fr or ed.data.title }}</span>
+            </a></h3>
+            {% if loop.first and ed.data.summary %}
+            <p class="np-ed-summary">
+              <span class="t-en">{{ ed.data.summary | plainText | firstSentence }}</span>
+              <span class="t-nl" style="display:none">{{ (ed.data.summary_nl or ed.data.summary) | plainText | firstSentence }}</span>
+              <span class="t-fr" style="display:none">{{ (ed.data.summary_fr or ed.data.summary) | plainText | firstSentence }}</span>
+            </p>
+            {% endif %}
+            <p class="np-ed-by">{% if loop.first %}<strong>Rik Van Bruggen</strong>, {% endif %}<span class="t-en">{{ ed.date | dayMonth('en-GB') }}</span><span class="t-nl" style="display:none">{{ ed.date | dayMonth('nl-BE') }}</span><span class="t-fr" style="display:none">{{ ed.date | dayMonth('fr-BE') }}</span></p>
+          </article>
+          {% endfor %}
+          <a class="np-ed-all" href="/editorials/">
+            <span class="t-en">All editorials</span>
+            <span class="t-nl" style="display:none">Alle columns</span>
+            <span class="t-fr" style="display:none">Tous les éditoriaux</span>
+          </a>
+        </section>
+        {% endif %}
+        {{ npStories(front.aside, 'photo') }}
+      </div>
+      <div class="np-side">{{ npStories(front.side, 'text') }}</div>
+    </div>
+    <div class="np-feature">{{ npStories(front.feature, 'photo') }}</div>
+    <div class="np-row">{{ npStories(front.row, 'photo') }}</div>
+    <div class="np-more">{{ npStories(front.more, 'text') }}</div>
+  </div>
+
   <div class="home-layout">
     <section class="home-top-featured">
       {% for post in collections.homeTopFeatured %}
@@ -700,6 +784,9 @@ title: Home
     var searchInp = document.getElementById('search-input');
     if (searchInp) searchInp.classList.toggle('has-value', searchInp.value.length > 0);
 
+    // Newspaper theme: swap the front page for the filtered list
+    document.documentElement.classList.toggle('np-filtering', activeTags.size > 0 || activeDateRange !== 'all');
+
     // Clear button
     var hasFilter = activeTags.size > 0 || activeDateRange !== 'all' || (searchInp && searchInp.value.length > 0);
     if (clear) clear.style.display = hasFilter ? '' : 'none';
@@ -771,6 +858,7 @@ title: Home
     var noMatch = document.getElementById('no-match');
     var archiveLink = document.querySelector('.home-layout ~ p[style*="text-align:center"]');
     var lang = document.documentElement.getAttribute('data-lang') || 'en';
+    document.documentElement.classList.toggle('np-searching', !!document.getElementById('search-input')?.value.trim());
 
     if (!results || results.length === 0) {
       container.style.display = 'none';
@@ -879,6 +967,19 @@ title: Home
     });
   })();
 
+  // Newspaper theme: the search button in the top bar opens the search and
+  // filter bar here. From other pages it arrives as /#search.
+  function openNewspaperSearch(toggle) {
+    var root = document.documentElement;
+    var open = root.classList.toggle('np-search-open', toggle ? undefined : true);
+    if (open) document.getElementById('search-input')?.focus();
+  }
+  document.querySelector('.np-search-btn')?.addEventListener('click', function(e) {
+    e.preventDefault();
+    openNewspaperSearch(true);
+  });
+  if (window.location.hash === '#search') openNewspaperSearch(false);
+
   // Translate select + search placeholder to whatever language is already active
   var activeLang = document.documentElement.getAttribute('data-lang') || 'en';
   translateDateSelect(activeLang);
@@ -929,6 +1030,21 @@ title: Home
       msnry.layout();
       trimRailToFeed();
     });
+    // Re-layout whenever a card changes size. Masonry positions cards
+    // absolutely from the heights it last measured, so switching theme or
+    // language (different borders / text length) would otherwise leave cards
+    // touching or overlapping.
+    if (window.ResizeObserver) {
+      var _sizeTimer = null;
+      var cardObserver = new ResizeObserver(function() {
+        clearTimeout(_sizeTimer);
+        _sizeTimer = setTimeout(function() {
+          msnry.layout();
+          trimRailToFeed();
+        }, 50);
+      });
+      grid.querySelectorAll('.card').forEach(function(c) { cardObserver.observe(c); });
+    }
     // Re-layout after filters hide/show cards
     var _baseApply = window.applyFilters;
     window.applyFilters = function() {

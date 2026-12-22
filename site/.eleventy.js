@@ -113,6 +113,27 @@ module.exports = function (eleventyConfig) {
     .replace(/`([^`]*)`/g, "$1")
     .trim());
 
+  // First sentence of a summary, for the Newspaper theme's short standfirsts.
+  // Drops a chatty "So," opening and does not stop at abbreviations or
+  // initials ("Dr. Smith", "U.S. Navy").
+  eleventyConfig.addFilter("firstSentence", (str) => {
+    let s = String(str ?? "").replace(/\s+/g, " ").trim().replace(/^So[,:]\s+/, "");
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    const ends = /[.!?]["”’»)]*(?=\s+["“‘«(]?[A-ZÀ-Þ0-9])/g;
+    let m;
+    while ((m = ends.exec(s))) {
+      const word = s.slice(0, m.index).split(" ").pop();
+      const abbreviation = s[m.index] === "."
+        && (/^(?:[A-Za-z]|Dr|Mr|Mrs|Ms|Prof|St|Sr|Jr|vs|No|nr|ca|approx)$/.test(word) || /\w\.\w/.test(word));
+      if (m.index >= 40 && !abbreviation) return s.slice(0, m.index + m[0].length);
+    }
+    return s;
+  });
+
+  // "12 December" / "12 december" / "12 décembre"
+  eleventyConfig.addFilter("dayMonth", (date, locale) => new Date(date)
+    .toLocaleDateString(locale || "en-GB", { day: "numeric", month: "long" }));
+
   // "13 Apr 2026, at 08:30" — compact date+time for card meta.
   // If the time component is midnight (00:00) the article predates timed publishing,
   // so we omit the time to avoid showing a confusing "at 00:00".
@@ -227,6 +248,36 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addCollection("homeMainFeedItems", function (api) {
     return computeHomepageBuckets(api).mainFeedItems;
   });
+
+  // Slots for the Newspaper theme's front page (see .np-home in index.njk).
+  // Slots that are built around a photo take the newest post that has one;
+  // everything else simply follows in the usual order.
+  eleventyConfig.addCollection("newspaperFront", function (api) {
+    const { topFeatured, mainFeedItems } = computeHomepageBuckets(api);
+    // Announcements of our own editorials are left out: the editorials block
+    // already shows those.
+    const queue = topFeatured.concat(mainFeedItems.slice(0, 58))
+      .filter((p) => p.data.source_name !== "Positron Today");
+    const next = () => queue.shift();
+    const photo = () => {
+      const i = queue.findIndex((p) => p.data.image_url);
+      return i === -1 ? queue.shift() : queue.splice(i, 1)[0];
+    };
+    const take = (n, pick) => Array.from({ length: n }, pick).filter(Boolean);
+    const lead = take(1, photo);
+    const underLead = take(4, next);
+    const aside = take(1, photo);
+    const side = take(4, next);
+    const feature = take(1, photo);
+    const row = take(4, photo);
+    return { lead, underLead, aside, side, feature, row, more: queue.slice(0, 24) };
+  });
+
+  // The ten topics with the most posts — the Newspaper theme's topic bar.
+  eleventyConfig.addFilter("topTopics", (tagCounts, n) => Object.entries(tagCounts || {})
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, n)
+    .map(([tag]) => tag));
 
   // Paths of rest-featured posts so index.njk can tag their dup'd renders
   // in the main feed with .feed-dup-featured (hidden on desktop).

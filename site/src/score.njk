@@ -154,9 +154,9 @@ title: Positivity Score
 
 <div class="page-header">
   <h1>
-    <span class="t-en">Positivity Score 📊</span>
-    <span class="t-nl" style="display:none">Positiviteitsscore 📊</span>
-    <span class="t-fr" style="display:none">Score de positivité 📊</span>
+    <span class="t-en">Positivity Score<span class="title-emoji"> 📊</span></span>
+    <span class="t-nl" style="display:none">Positiviteitsscore<span class="title-emoji"> 📊</span></span>
+    <span class="t-fr" style="display:none">Score de positivité<span class="title-emoji"> 📊</span></span>
   </h1>
   <p>
     <span class="t-en">How positive is your news source? Enter the URL of any news website, and an AI will scan its current headlines, classify each one as positive, negative, or neutral, and calculate a positivity score.</span>
@@ -456,8 +456,8 @@ title: Positivity Score
 
     // Theme-aware colors for chart axes
     var theme = document.documentElement.getAttribute('data-theme') || 'classic';
-    var gridColor = theme === 'mono' ? '#e5e5e5' : (theme === 'mondrian' || theme === 'modern') ? '#e5e5e5' : '#fde68a';
-    var labelColor = theme === 'mono' ? '#555555' : (theme === 'mondrian' || theme === 'modern') ? '#111111' : '#b45309';
+    var gridColor = (theme === 'mono' || theme === 'newspaper') ? '#e5e5e5' : (theme === 'mondrian' || theme === 'modern') ? '#e5e5e5' : '#fde68a';
+    var labelColor = (theme === 'mono' || theme === 'newspaper') ? '#555555' : (theme === 'mondrian' || theme === 'modern') ? '#111111' : '#b45309';
 
     // Y axis (dynamic, rounded to nearest 10)
     var yStep = yMax <= 30 ? 5 : 10;
