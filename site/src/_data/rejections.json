@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-23T07:48:20.655Z",
-  "total_rejected": 249176,
+  "exported_at": "2026-12-23T07:48:40.828Z",
+  "total_rejected": 249177,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4498
+      "count": 4499
     },
     {
       "category": "climate-environment",
@@ -91,8 +91,8 @@
     },
     {
       "source": "VRT Nws",
-      "negative": 11139,
-      "total": 11424
+      "negative": 11140,
+      "total": 11425
     },
     {
       "source": "Politiken.dk",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "VRT Nws",
+      "title": "Primeur in ruimtevaart: SpaceX vangt bovenste én onderste trap Starshipraket op na vlucht in ruimte",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://vrtnws.be/p.7nXxEym53",
+      "date": "2026-12-23 08:48",
+      "positivity_score": null
+    },
     {
       "source": "De Standaard Buitenland",
       "title": "Mijlpaal voor de ruimtevaart: SpaceX slaagt erin volledige raket intact op te vangen na baan rond de aarde",
@@ -9406,15 +9415,6 @@
       "url": "https://www.lemonde.fr/international/live/2026/12/22/en-direct-guerre-en-ukraine-la-russie-a-lance-plus-de-750-frappes-sur-la-region-de-zaporijia-lundi-selon-les-autorites-ukrainiennes_6823647_3210.html",
       "date": "2026-12-22 10:26",
       "positivity_score": 1
-    },
-    {
-      "source": "Le Monde",
-      "title": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
-      "reason": "Trade restrictions and threatened retaliation - escalating conflict news.",
-      "category": "economic-doom",
-      "url": "https://www.lemonde.fr/international/article/2026/12/22/le-congres-americain-approuve-des-restrictions-sur-l-exportation-de-puces-informatiques-pekin-promet-une-reponse-vigoureuse_6824140_3210.html",
-      "date": "2026-12-22 10:26",
-      "positivity_score": 2
     }
   ]
 }
