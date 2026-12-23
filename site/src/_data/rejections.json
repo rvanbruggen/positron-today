@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-23T07:49:43.173Z",
-  "total_rejected": 249181,
+  "exported_at": "2026-12-23T07:49:49.831Z",
+  "total_rejected": 249182,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4503
+      "count": 4504
     },
     {
       "category": "climate-environment",
@@ -71,8 +71,8 @@
   "source_breakdown": [
     {
       "source": "Gazet van Antwerpen",
-      "negative": 19007,
-      "total": 19495
+      "negative": 19008,
+      "total": 19496
     },
     {
       "source": "Het Laatste Nieuws",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "Gazet van Antwerpen",
+      "title": "SpaceX schrijft geschiedenis door volledige raket intact op te vangen",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.gva.be/buitenland/spacex-schrijft-geschiedenis-door-volledige-raket-intact-op-te-vangen/166659247.html",
+      "date": "2026-12-23 08:49",
+      "positivity_score": null
+    },
     {
       "source": "Dagens Nyheter",
       "title": "Mosaik hittad i antik skola – här undervisades Alexander den store av Aristoteles",
@@ -9406,15 +9415,6 @@
       "url": "https://www.euronews.com/video/2026/12/22/latest-news-bulletin-december-22nd-2026-morning",
       "date": "2026-12-22 10:26",
       "positivity_score": 1
-    },
-    {
-      "source": "Le Monde",
-      "title": "LFI et la police : une guerre des mots et un programme de réforme « de la cave au grenier » pour l’élection présidentielle de 2027",
-      "reason": "Partisan political conflict over policing ahead of elections.",
-      "category": "political-conflict",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/22/lfi-et-la-police-une-guerre-des-mots-et-un-programme-de-reforme-de-la-cave-au-grenier-pour-l-election-presidentielle-de-2027_6824404_3224.html",
-      "date": "2026-12-22 10:26",
-      "positivity_score": 2
     }
   ]
 }
