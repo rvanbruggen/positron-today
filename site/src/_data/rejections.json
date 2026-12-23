@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-23T07:49:21.368Z",
-  "total_rejected": 249179,
+  "exported_at": "2026-12-23T07:49:30.174Z",
+  "total_rejected": 249180,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4501
+      "count": 4502
     },
     {
       "category": "climate-environment",
@@ -276,8 +276,8 @@
     },
     {
       "source": "Scientific American",
-      "negative": 728,
-      "total": 976
+      "negative": 729,
+      "total": 977
     },
     {
       "source": "The Washington Post",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "Scientific American",
+      "title": "SpaceX catches the entire Starship on Flight 16, sparking a new era for spaceflight",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.scientificamerican.com/article/spacex-catches-the-entire-starship-on-flight-16-sparking-a-new-era-for-spaceflight/",
+      "date": "2026-12-23 08:49",
+      "positivity_score": null
+    },
     {
       "source": "La Libre Belgique",
       "title": "SpaceX réalise un exploit historique avec sa mégafusée Starship (VIDÉO)",
@@ -9406,15 +9415,6 @@
       "url": "https://www.lemonde.fr/idees/article/2026/12/22/garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-deux-finalistes-favoris-de-poutine-pour-la-presidentielle-j-en-suis-convaincu_6824406_3232.html",
       "date": "2026-12-22 10:26",
       "positivity_score": 2
-    },
-    {
-      "source": "Le Monde",
-      "title": "Liban : Emmanuel Macron attendu à Beyrouth pour apporter son soutien au président libanais, qui subit la pression du Hezbollah",
-      "reason": "Geopolitical diplomacy amid Hezbollah pressure and security vacuum concerns.",
-      "category": "political-conflict",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/22/liban-emmanuel-macron-attendu-a-beyrouth-pour-apporter-son-soutien-au-president-libanais-qui-subit-la-pression-du-hezbollah_6824474_823448.html",
-      "date": "2026-12-22 10:26",
-      "positivity_score": 3
     }
   ]
 }
