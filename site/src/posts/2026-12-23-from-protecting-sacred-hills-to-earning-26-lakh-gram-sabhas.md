@@ -1,0 +1,20 @@
+---
+title: "From protecting sacred hills to earning ₹26 lakh, gram sabhas are exercising their legal rights"
+title_nl: "Van heilige heuvels beschermen tot ₹26 lakh verdienen: gram sabha’s benutten hun wettelijke rechten"
+title_fr: "Protéger des collines sacrées et gagner 26 lakh ₹ : les gram sabhas exercent leurs droits légaux"
+date: 2026-12-23T18:31:00
+source_pub_date: 2026-12-23
+fetched_date: 2026-12-23
+source_url: "https://thebetterindia.com/governance/gram-sabha-powers-odisha-telangana-mining-forest-rights-12939781"
+source_name: "The Better India"
+topic: "Economy"
+tags: ["Economy","Environment","Society"]
+emoji: "🌳"
+summary: "Here’s the thing: Gram Sabhas are showing how community rights can shape decisions about forests and local resources. In Odisha’s Niyamgiri Hills, 12 village assemblies unanimously rejected a proposed bauxite mine in 2013 after the Supreme Court asked them to assess its impact on their religious, cultural and forest rights. In Telangana, Sirsanapaali used community forest rights to manage and auction bamboo, raising ₹26.10 lakh after receiving a forest title in 2014. Together, these stories highlight the power of local participation under PESA and the Forest Rights Act, while showing that these legal powers have specific limits and do not amount to a blanket veto over every project."
+summary_nl: "Kijk, Gram Sabha’s laten zien hoe gemeenschapsrechten beslissingen over bossen en lokale hulpbronnen kunnen beïnvloeden. In de Niyamgiri-heuvels in Odisha wezen 12 dorpsvergaderingen in 2013 unaniem een voorgestelde bauxietmijn af, nadat het Hooggerechtshof hun had gevraagd de gevolgen voor hun religieuze, culturele en bosrechten te beoordelen. In Telangana gebruikte Sirsanapaali gemeenschapsrechten op het bos om bamboe te beheren en te veilen, waarmee het dorp ₹26,10 lakh ophaalde na het verkrijgen van een bostitel in 2014. Samen tonen deze verhalen de kracht van lokale inspraak onder PESA en de Forest Rights Act, maar ook dat deze wettelijke bevoegdheden duidelijke grenzen hebben en geen algemeen veto over elk project vormen."
+summary_fr: "Voici ce qui est remarquable : les gram sabhas montrent comment les droits des communautés peuvent influencer les décisions concernant les forêts et les ressources locales. Dans les collines de Niyamgiri, en Odisha, 12 assemblées villageoises ont rejeté à l’unanimité un projet de mine de bauxite en 2013, après que la Cour suprême leur a demandé d’en évaluer les effets sur leurs droits religieux, culturels et forestiers. Au Telangana, Sirsanapaali s’est appuyé sur les droits forestiers communautaires pour gérer et vendre aux enchères du bambou, récoltant 26,10 lakh ₹ après avoir obtenu un titre forestier en 2014. Ces deux exemples illustrent la force de la participation locale prévue par la loi PESA et la loi sur les droits forestiers, tout en montrant que ces pouvoirs légaux ont des limites et ne constituent pas un droit de veto général sur chaque projet."
+image_url: "https://img-cdn.publive.online/fit-in/1200x675/english-betterindia/media/media_files/2026/12/23/1-2026-12-23-15-26-46.png"
+layout: post.njk
+---
+
+Here’s the thing: Gram Sabhas are showing how community rights can shape decisions about forests and local resources. In Odisha’s Niyamgiri Hills, 12 village assemblies unanimously rejected a proposed bauxite mine in 2013 after the Supreme Court asked them to assess its impact on their religious, cultural and forest rights. In Telangana, Sirsanapaali used community forest rights to manage and auction bamboo, raising ₹26.10 lakh after receiving a forest title in 2014. Together, these stories highlight the power of local participation under PESA and the Forest Rights Act, while showing that these legal powers have specific limits and do not amount to a blanket veto over every project.
