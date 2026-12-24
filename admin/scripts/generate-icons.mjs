@@ -16,10 +16,13 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const publicDir = join(__dirname, "..", "public");
 const icoPath = join(__dirname, "..", "app", "favicon.ico");
 
+// Chrome treats the icon URLs of installed apps as immutable: when the artwork
+// changes, bump the -vN suffix here, in the manifest and in the page <head>,
+// or installed apps keep the old icon.
 const targets = [
-  [join(publicDir, "icon-192.png"), 192],
-  [join(publicDir, "icon-512.png"), 512],
-  [join(publicDir, "apple-touch-icon.png"), 180],
+  [join(publicDir, "icon-192-v2.png"), 192],
+  [join(publicDir, "icon-512-v2.png"), 512],
+  [join(publicDir, "apple-touch-icon-v2.png"), 180],
   [join(publicDir, "favicon.png"), 32],
 ];
 
