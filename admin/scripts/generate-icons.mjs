@@ -19,6 +19,8 @@ const icoPath = join(__dirname, "..", "app", "favicon.ico");
 // Chrome treats the icon URLs of installed apps as immutable: when the artwork
 // changes, bump the -vN suffix here, in the manifest and in the page <head>,
 // or installed apps keep the old icon.
+// Keep the files under the previous names: a browser holding an older cached
+// manifest still asks for them, and Chrome refuses to install without them.
 const targets = [
   [join(publicDir, "icon-192-v2.png"), 192],
   [join(publicDir, "icon-512-v2.png"), 512],
