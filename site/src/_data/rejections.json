@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-24T05:17:23.795Z",
-  "total_rejected": 250212,
+  "exported_at": "2026-12-24T05:36:22.168Z",
+  "total_rejected": 250213,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4521
+      "count": 4522
     },
     {
       "category": "climate-environment",
@@ -330,6 +330,11 @@
       "total": 85
     },
     {
+      "source": "Smithsonian Magazine",
+      "negative": 62,
+      "total": 83
+    },
+    {
       "source": "Microsoft Research",
       "negative": 61,
       "total": 63
@@ -338,11 +343,6 @@
       "source": "Reasons to be Cheerful",
       "negative": 61,
       "total": 126
-    },
-    {
-      "source": "Smithsonian Magazine",
-      "negative": 61,
-      "total": 82
     },
     {
       "source": "Quanta Magazine",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "Smithsonian Magazine",
+      "title": "Archaeologists in Greece Unearthed a Pebble Mosaic Floor of Blooming Flowers and Nymphs at the Gymnasium Where Aristotle Tutored Alexander the Great",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.smithsonianmag.com/smart-news/archaeologists-in-greece-unearthed-a-pebble-mosaic-floor-of-blooming-flowers-and-nymphs-at-the-gymnasium-where-aristotle-tutored-alexander-the-great-180990113/",
+      "date": "2026-12-24 06:36",
+      "positivity_score": null
+    },
     {
       "source": "Global News (Canada)",
       "title": "Moe says Sask. using its relationships to help Ottawa ‘find way’ to U.S. trade deal",
@@ -9406,15 +9415,6 @@
       "url": "https://www.lefigaro.fr/sports/autres-sports/caddie-de-golf-a-l-adolescence-boxe-invictus-clint-eastwood-cet-immense-passionne-de-sport-20261223",
       "date": "2026-12-23 10:26",
       "positivity_score": 3
-    },
-    {
-      "source": "Le Figaro",
-      "title": "Quel est votre film préféré de Clint Eastwood, acteur ou réalisateur ?",
-      "reason": "Reader-quiz listicle about a celebrity - pure interactive filler.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.lefigaro.fr/cinema/quel-est-votre-film-prefere-de-clint-eastwood-acteur-ou-realisateur-20261223",
-      "date": "2026-12-23 10:26",
-      "positivity_score": 1
     }
   ]
 }
