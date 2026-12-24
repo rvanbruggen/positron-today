@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-24T09:27:57.963Z",
-  "total_rejected": 250384,
+  "exported_at": "2026-12-24T09:48:42.658Z",
+  "total_rejected": 250385,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "category": "human-discarded",
-      "count": 4526
+      "count": 4527
     },
     {
       "category": "climate-environment",
@@ -156,8 +156,8 @@
     },
     {
       "source": "Le Soir",
-      "negative": 6091,
-      "total": 6145
+      "negative": 6092,
+      "total": 6146
     },
     {
       "source": "The Guardian",
@@ -416,6 +416,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "Le Soir",
+      "title": "Divisé, le Conseil de sécurité nomme une gestionnaire pour prendre temporairement la tête de l’ONU",
+      "reason": "Discarded on human review",
+      "category": "human-discarded",
+      "url": "https://www.lesoir.be/789749/article/2026-12-21/divise-le-conseil-de-securite-nomme-une-gestionnaire-pour-prendre-temporairement",
+      "date": "2026-12-24 10:48",
+      "positivity_score": null
+    },
     {
       "source": "MercoPress",
       "title": "Chilean cargo ship Danstar, set to reopen Falklands route, carries a debt lien",
@@ -9406,15 +9415,6 @@
       "url": "https://www.hln.be/buitenlands-voetbal/oh-ironie-vechtersbaas-leandro-paredes-ondanks-megaschorsing-uitgeroepen-tot-argentijns-sportman-van-het-jaar~a4db3262/",
       "date": "2026-12-23 14:25",
       "positivity_score": 3
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Ruim 8 op 10 gemeenten verbieden particulier vuurwerk, in één provincie mogen opvallend meer pijlen de lucht in: ontdek hier waar het is toegestaan",
-      "reason": "Flemish municipal fireworks rules, local-only relevance.",
-      "category": "soft-news-filler",
-      "url": "https://www.hln.be/regio/ruim-8-op-10-gemeenten-verbieden-particulier-vuurwerk-in-een-provincie-mogen-opvallend-meer-pijlen-de-lucht-in-ontdek-hier-waar-het-is-toegestaan~a1ae4923/",
-      "date": "2026-12-23 14:25",
-      "positivity_score": 4
     }
   ]
 }
