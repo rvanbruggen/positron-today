@@ -1,15 +1,15 @@
 {
-  "exported_at": "2026-12-25T20:22:30.143Z",
-  "total_rejected": 251755,
+  "exported_at": "2026-12-25T20:36:52.177Z",
+  "total_rejected": 251764,
   "sources_count": 69,
   "category_breakdown": [
     {
       "category": "political-conflict",
-      "count": 59527
+      "count": 59528
     },
     {
       "category": "soft-news-filler",
-      "count": 35604
+      "count": 35606
     },
     {
       "category": "sports-negative",
@@ -21,7 +21,7 @@
     },
     {
       "category": "celebrity-entertainment",
-      "count": 17625
+      "count": 17628
     },
     {
       "category": "war-conflict",
@@ -33,15 +33,15 @@
     },
     {
       "category": "disaster-accident",
-      "count": 14999
+      "count": 15000
     },
     {
       "category": "other-negative",
-      "count": 13389
+      "count": 13390
     },
     {
       "category": "health-scare",
-      "count": 7492
+      "count": 7493
     },
     {
       "category": "tech-ai-concern",
@@ -71,13 +71,13 @@
   "source_breakdown": [
     {
       "source": "Gazet van Antwerpen",
-      "negative": 19171,
-      "total": 19659
+      "negative": 19172,
+      "total": 19660
     },
     {
       "source": "Het Laatste Nieuws",
-      "negative": 19044,
-      "total": 19365
+      "negative": 19045,
+      "total": 19366
     },
     {
       "source": "Rzeczpospolita Poland",
@@ -86,8 +86,8 @@
     },
     {
       "source": "Dagens Nyheter",
-      "negative": 11527,
-      "total": 11641
+      "negative": 11529,
+      "total": 11643
     },
     {
       "source": "VRT Nws",
@@ -96,8 +96,8 @@
     },
     {
       "source": "Politiken.dk",
-      "negative": 10182,
-      "total": 10279
+      "negative": 10184,
+      "total": 10281
     },
     {
       "source": "Le Figaro",
@@ -146,8 +146,8 @@
     },
     {
       "source": "The Journal (Ireland)",
-      "negative": 6228,
-      "total": 6290
+      "negative": 6229,
+      "total": 6291
     },
     {
       "source": "Global News (Canada)",
@@ -166,13 +166,13 @@
     },
     {
       "source": "Neue Zürcher Zeitung",
-      "negative": 5192,
-      "total": 5218
+      "negative": 5193,
+      "total": 5219
     },
     {
       "source": "DR (Danish Public broadcaster)",
-      "negative": 4547,
-      "total": 4583
+      "negative": 4548,
+      "total": 4584
     },
     {
       "source": "RNZ (New Zealand)",
@@ -416,6 +416,87 @@
     }
   ],
   "articles": [
+    {
+      "source": "Dagens Nyheter",
+      "title": "Fynden i Minninge: Tors hammare, pärlor och en kattå",
+      "reason": "A photo roundup of artefacts from a single local excavation in Minninge - its significance is tied to one site and holds no broad, uplifting news value for a global reader.",
+      "category": "soft-news-filler",
+      "url": "https://www.dn.se/sverige/fynden-i-minninge-tors-hammare-parlor-och-en-katta/",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 3
+    },
+    {
+      "source": "The Journal (Ireland)",
+      "title": "In the German version of Die Hard, are the villains… Irish? It’s complicated",
+      "reason": "Entertainment trivia about a film's dubbing, not positive news.",
+      "category": "celebrity-entertainment",
+      "url": "https://www.thejournal.ie/die-hard-german-dubbing-irish-christmas-7262005-Dec2026/",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 4
+    },
+    {
+      "source": "Dagens Nyheter",
+      "title": "Överraskande fynd grävs fram ur jorden: ”Unik plats”",
+      "reason": "Archaeological finds during a Swedish infrastructure project tied to one specific road/railworks; the significance is local excavation coverage with no universal, confirmed breakthrough, and the appeal is vague 'surprising finds' without substance.",
+      "category": "soft-news-filler",
+      "url": "https://www.dn.se/sverige/overraskande-fynd-gravs-fram-ur-jorden-unik-plats/",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 4
+    },
+    {
+      "source": "DR (Danish Public broadcaster)",
+      "title": "Udbrud af fugleinfluenza: Kvart million kyllinger skal aflives i Tyskland",
+      "reason": "The article reports an outbreak of avian influenza requiring the culling of a quarter million chickens - a negative disease/disaster event, not positive news.",
+      "category": "health-scare",
+      "url": "https://www.dr.dk/nyheder/seneste/udbrud-af-fugleinfluenza-kvart-million-kyllinger-skal-aflives-i-tyskland",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Politiken.dk",
+      "title": "Anmelder: Det er længe siden, jeg har set ham være så god",
+      "reason": "This is a celebrity/entertainment piece: a review or profile of Javier Bardem's performance in a film, covered only because a famous actor is involved. It is cultural review content with no universal positive-news substance.",
+      "category": "celebrity-entertainment",
+      "url": "https://politiken.dk/kultur/film_og_tv/filmanmeldelser/art11073198/Det-er-l%C3%A6nge-siden-jeg-har-set-ham-v%C3%A6re-s%C3%A5-god",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Politiken.dk",
+      "title": "Regeringspartier åbner for EU-folkeafstemning",
+      "reason": "Danish domestic politics: a possible future referendum on EU/Europol matters is political process news, hedged and not yet happened, with relevance only to Denmark.",
+      "category": "political-conflict",
+      "url": "https://politiken.dk/danmark/politik/art11088566/Regeringspartier-%C3%A5bner-for-EU-folkeafstemning",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Neue Zürcher Zeitung",
+      "title": "Wie gut ist die «Harry Potter»-Serie auf HBO Max?",
+      "reason": "A review of the new Harry Potter TV series is entertainment-industry coverage (rule 3/11), not positive news with universal substance.",
+      "category": "celebrity-entertainment",
+      "url": "https://www.nzz.ch/feuilleton/kino-fernsehen-streaming/wie-gut-ist-die-harry-potter-serie-auf-hbo-max-ld.10099837",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 3
+    },
+    {
+      "source": "Gazet van Antwerpen",
+      "title": "Auto belandt onder trein in Destelbergen: chauffeur overleden, wrak zit gekneld onder trein",
+      "reason": "Fatal local accident report.",
+      "category": "disaster-accident",
+      "url": "https://www.gva.be/binnenland/auto-belandt-onder-trein-in-destelbergen-chauffeur-overleden-wrak-zit-gekneld-onder-trein/166748928.html",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 1
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "Meer dan 60 meldingen van vuurwerk op kerstavond: nazorgcentrum voor mensen met brandwonden Oscare vzw spreekt over “het topje van de ijsberg”",
+      "reason": "Negative news story about dangerous fireworks injuries and complaints on Christmas Eve.",
+      "category": "other-negative",
+      "url": "https://www.hln.be/binnenland/meer-dan-60-meldingen-van-vuurwerk-op-kerstavond-nazorgcentrum-voor-mensen-met-brandwonden-oscare-vzw-spreekt-over-het-topje-van-de-ijsberg~a2273c22/",
+      "date": "2026-12-25 21:36",
+      "positivity_score": 2
+    },
     {
       "source": "Scientias",
       "title": "Suikerwater na The Shining: muizen verklappen hoe snel de hersenschors kan leren",
@@ -9334,87 +9415,6 @@
       "url": "https://www.gva.be/buitenland/russische-tegenhanger-van-google-maps-verbergt-ruim-230-militaire-sites-onder-nepbossen/166733678.html",
       "date": "2026-12-24 18:25",
       "positivity_score": 2
-    },
-    {
-      "source": "BBC Top Stories",
-      "title": "Tube strike on New Year's Eve called off",
-      "reason": "London transport strike called off - local municipal/transport news only relevant to that city.",
-      "category": "soft-news-filler",
-      "url": "https://www.bbc.co.uk/news/articles/cmx22dwlgl5qo?at_medium=RSS&at_campaign=rss",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 3
-    },
-    {
-      "source": "The Verge",
-      "title": "Aqara’s feature-rich smart thermostat is 25 percent off for today only",
-      "reason": "Gadget discount deal - commercial product promotion.",
-      "category": "soft-news-filler",
-      "url": "https://www.theverge.com/gadgets/1062381/aqara-thermostat-hub-w200-lego-plum-blossom-deal-sale",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 2
-    },
-    {
-      "source": "De Standaard Buitenland",
-      "title": "SpaceX geeft toe dat het Oekraïne de toegang tot Starlink heeft beperkt wegens “ongeoorloofd dronegebruik”",
-      "reason": "War-related story about Starlink being restricted for drone use in Ukraine - conflict news, not positive.",
-      "category": "war-conflict",
-      "url": "https://www.standaard.be/buitenland/spacex-geeft-toe-dat-het-oekrane-de-toegang-tot-starlink-heeft-beperkt-wegens-ongeoorloofd-dronegebruik/166716436.html",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 2
-    },
-    {
-      "source": "De Standaard Economie",
-      "title": "Europese en Amerikaanse beurs zetten kerstavond goed in",
-      "reason": "Financial markets liveblog filler with no uplifting substance.",
-      "category": "soft-news-filler",
-      "url": "https://www.standaard.be/economie/europese-en-amerikaanse-beurs-zetten-kerstavond-goed-in/35145140.html",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 3
-    },
-    {
-      "source": "De Standaard Economie",
-      "title": "Na verbod op Russisch gas: VS willen voor 45 miljard dollar lng verkopen aan Europa",
-      "reason": "Business/geopolitics news about LNG sales, not positive news.",
-      "category": "other-negative",
-      "url": "https://www.standaard.be/economie/na-verbod-op-russisch-gas-vs-willen-voor-45-miljard-dollar-lng-verkopen-aan-europa/166696976.html",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 3
-    },
-    {
-      "source": "De Standaard Economie",
-      "title": "Nederlandse rechtbank verbiedt de verkoop van Meta-brillen met camera",
-      "reason": "Court ruling against a tech company over an ongoing appeal; regulatory conflict news rather than unambiguously positive.",
-      "category": "tech-ai-concern",
-      "url": "https://www.standaard.be/economie/technologie/nederlandse-rechtbank-verbiedt-de-verkoop-van-meta-brillen-met-camera/166727603.html",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 4
-    },
-    {
-      "source": "VRT Nws",
-      "title": "8.743.360 euro opbrengst, 5.096 acties en 1 project al gerealiseerd: dit was De Warmste Week 2026",
-      "reason": "National Belgian charity campaign roundup whose significance rests on local participation figures.",
-      "category": "soft-news-filler",
-      "url": "https://vrtnws.be/p.43pGoLYov",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 5
-    },
-    {
-      "source": "VRT Nws",
-      "title": "\"Echt immens veel\": 16 keer meer inschrijvingen voor infossessies pleegzorg dankzij De Warmste Week",
-      "reason": "Foster-care info session signups tied to a Belgian fundraising campaign; relevance does not travel beyond that country.",
-      "category": "soft-news-filler",
-      "url": "https://vrtnws.be/p.mRJMKV6NE",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 5
-    },
-    {
-      "source": "VRT Nws",
-      "title": "Frankrijk hoopt veelbelovend medicijn tegen pancreaskanker al volgende maand te gebruiken",
-      "reason": "Hedged future payoff - a promising drug hoped to be used next month, not a confirmed treatment outcome.",
-      "category": "health-scare",
-      "url": "https://vrtnws.be/p.RaJW0bx1d",
-      "date": "2026-12-24 18:25",
-      "positivity_score": 6
     }
   ]
 }
