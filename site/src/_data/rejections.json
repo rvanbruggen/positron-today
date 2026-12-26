@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-26T12:50:47.008Z",
-  "total_rejected": 252217,
+  "exported_at": "2026-12-26T12:54:02.009Z",
+  "total_rejected": 252223,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -9,19 +9,19 @@
     },
     {
       "category": "soft-news-filler",
-      "count": 35712
+      "count": 35714
     },
     {
       "category": "sports-negative",
-      "count": 25034
+      "count": 25035
     },
     {
       "category": "crime-violence",
-      "count": 22403
+      "count": 22404
     },
     {
       "category": "celebrity-entertainment",
-      "count": 17669
+      "count": 17670
     },
     {
       "category": "war-conflict",
@@ -33,7 +33,7 @@
     },
     {
       "category": "disaster-accident",
-      "count": 15038
+      "count": 15039
     },
     {
       "category": "other-negative",
@@ -76,8 +76,8 @@
     },
     {
       "source": "Het Laatste Nieuws",
-      "negative": 19081,
-      "total": 19403
+      "negative": 19082,
+      "total": 19404
     },
     {
       "source": "Rzeczpospolita Poland",
@@ -101,8 +101,8 @@
     },
     {
       "source": "Le Figaro",
-      "negative": 10034,
-      "total": 10108
+      "negative": 10035,
+      "total": 10109
     },
     {
       "source": "Le Monde",
@@ -141,13 +141,13 @@
     },
     {
       "source": "BBC Top Stories",
-      "negative": 7321,
-      "total": 7495
+      "negative": 7322,
+      "total": 7496
     },
     {
       "source": "The Journal (Ireland)",
-      "negative": 6245,
-      "total": 6307
+      "negative": 6246,
+      "total": 6308
     },
     {
       "source": "Global News (Canada)",
@@ -196,8 +196,8 @@
     },
     {
       "source": "Euronews",
-      "negative": 4076,
-      "total": 4187
+      "negative": 4078,
+      "total": 4189
     },
     {
       "source": "Wired",
@@ -416,6 +416,60 @@
     }
   ],
   "articles": [
+    {
+      "source": "BBC Top Stories",
+      "title": "Police investigating double murderer Simon Levy over nine new sexual assault reports",
+      "reason": "Crime story about a double murderer and new sexual assault allegations.",
+      "category": "crime-violence",
+      "url": "https://www.bbc.co.uk/news/articles/cj4ggx43ek5po?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-26 13:53",
+      "positivity_score": 1
+    },
+    {
+      "source": "Euronews",
+      "title": "Ecuador floods and landslides linked to El Niño leave at least 17 dead",
+      "reason": "Disaster news about deadly floods and landslides.",
+      "category": "disaster-accident",
+      "url": "https://www.euronews.com/2026/12/26/ecuador-floods-and-landslides-linked-to-el-nino-leave-at-least-17-dead",
+      "date": "2026-12-26 13:53",
+      "positivity_score": 1
+    },
+    {
+      "source": "Euronews",
+      "title": "Latest news bulletin | December 26th, 2026 – Midday",
+      "reason": "General news bulletin roundup, not a substantive positive story.",
+      "category": "soft-news-filler",
+      "url": "https://www.euronews.com/video/2026/12/26/latest-news-bulletin-december-26th-2026-midday",
+      "date": "2026-12-26 13:53",
+      "positivity_score": 2
+    },
+    {
+      "source": "The Journal (Ireland)",
+      "title": "Kellie Harrington announces birth of first baby with wife Mandy ",
+      "reason": "Celebrity personal milestone - a famous boxer's baby announcement only matters because of who she is.",
+      "category": "celebrity-entertainment",
+      "url": "https://www.thejournal.ie/kellie-harrington-child-7269205-Dec2026/",
+      "date": "2026-12-26 13:53",
+      "positivity_score": 4
+    },
+    {
+      "source": "Le Figaro",
+      "title": "«Tour Eiffel des Pyrénées» : ce site français pourrait être classé à l’Unesco en 2027",
+      "reason": "The UNESCO listing is a hope for 2027, not yet an achieved outcome, making the central claim prospective.",
+      "category": "soft-news-filler",
+      "url": "https://www.lefigaro.fr/culture/patrimoine/tour-eiffel-des-pyrenees-ce-site-francais-pourrait-etre-classe-a-l-unesco-en-2027-20261226",
+      "date": "2026-12-26 13:53",
+      "positivity_score": 4
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "LIVE. Eerste échte kans is voor Charleroi! Sommer moet plat op poging Scheidler",
+      "reason": "Routine live football match coverage, ordinary sports content.",
+      "category": "sports-negative",
+      "url": "https://www.hln.be/jupiler-pro-league/live-eerste-echte-kans-is-voor-charleroi-sommer-moet-plat-op-poging-scheidler~aec226ce/",
+      "date": "2026-12-26 13:53",
+      "positivity_score": 2
+    },
     {
       "source": "Al Jazeera English",
       "title": "As the US threatens Cuba, what are the possible scenarios?",
@@ -9359,60 +9413,6 @@
       "reason": "Report on maintained criminal threat levels against defence companies in Belgium.",
       "category": "crime-violence",
       "url": "https://www.lalibre.be/belgique/societe/2026/12/25/menaces-dincendies-criminels-contre-les-entreprises-de-defense-en-belgique-locam-maintient-le-niveau-de-la-menace-Y6C3J4QQZVDATPKB6EMN5MUJNU/",
-      "date": "2026-12-25 10:28",
-      "positivity_score": 2
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Pluies diluviennes en RDC : au moins 115 morts et 12 disparus à Kinshasa",
-      "reason": "Disaster news: deadly floods and building collapses in Kinshasa.",
-      "category": "disaster-accident",
-      "url": "https://www.lalibre.be/international/afrique/2026/12/25/pluies-diluviennes-en-rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-CFZIGH4W4BFKZMXWB42HC5X6NQ/",
-      "date": "2026-12-25 10:28",
-      "positivity_score": 1
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Cédric Doumbé met Jake Paul KO lors du très médiatisé gala de boxe de Dubaï",
-      "reason": "Celebrity boxing match involving YouTube star Jake Paul, pure entertainment coverage.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.lalibre.be/sports/omnisports/2026/12/25/cedric-doumbe-met-jake-paul-k-o-lors-du-tres-mediatise-gala-de-boxe-de-dubai-M2KERBY6IVGK7PDQFJGJSCAJ64/",
-      "date": "2026-12-25 10:28",
-      "positivity_score": 3
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Noël perturbé aux États-Unis : des centaines de vols annulés à cause des intempéries",
-      "reason": "Weather disruption cancelling flights and cutting power in the US.",
-      "category": "disaster-accident",
-      "url": "https://www.lalibre.be/international/amerique/2026/12/25/noel-perturbe-aux-etats-unis-des-centaines-de-vols-annules-a-cause-des-intemperies-M6BZI5MLO5DHPEVG4MBQ5S3UIE/",
-      "date": "2026-12-25 10:28",
-      "positivity_score": 2
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "\"Sortons de notre indifférence\" : l'archevêque Terlinden appelle à la paix et à la solidarité lors de la messe de Noël",
-      "reason": "Church ceremony homily about peace and migrants, religious event coverage.",
-      "category": "soft-news-filler",
-      "url": "https://www.lalibre.be/belgique/societe/2026/12/25/sortons-de-notre-indifference-larcheveque-luc-terlinden-appelle-a-la-paix-et-a-la-solidarite-lors-de-la-messe-de-noel-N4Z2QWYYLJHBTFPN4ENS7BUEYE/",
-      "date": "2026-12-25 10:28",
-      "positivity_score": 3
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Deux marins portés disparus après une attaque contre un pétrolier au large d'Oman",
-      "reason": "Missing sailors after tanker attack, ongoing negative event.",
-      "category": "war-conflict",
-      "url": "https://www.lalibre.be/international/moyen-orient/2026/12/25/deux-marins-portes-disparus-apres-une-attaque-contre-un-petrolier-au-large-doman-UULZNLIBL5EYPAWIJH5FJE3M2Q/",
-      "date": "2026-12-25 10:28",
-      "positivity_score": 2
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Météo: le Père Noël nous a apporté de la douceur, mais a oublié la neige",
-      "reason": "Local weather forecast for one country, not positive news.",
-      "category": "soft-news-filler",
-      "url": "https://www.lalibre.be/belgique/societe/2026/12/25/meteo-le-pere-noel-nous-a-apporte-de-la-douceur-mais-a-oublie-la-neige-NBBZY4UAW5BCRB6YXYVGITWIXE/",
       "date": "2026-12-25 10:28",
       "positivity_score": 2
     }
