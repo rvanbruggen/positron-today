@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-27T17:18:33.633Z",
-  "total_rejected": 253141,
+  "exported_at": "2026-12-27T17:25:23.627Z",
+  "total_rejected": 253153,
   "sources_count": 69,
   "category_breakdown": [
     {
@@ -9,23 +9,23 @@
     },
     {
       "category": "soft-news-filler",
-      "count": 35908
+      "count": 35910
     },
     {
       "category": "sports-negative",
-      "count": 25155
+      "count": 25158
     },
     {
       "category": "crime-violence",
-      "count": 22456
+      "count": 22457
     },
     {
       "category": "celebrity-entertainment",
-      "count": 17749
+      "count": 17750
     },
     {
       "category": "war-conflict",
-      "count": 16294
+      "count": 16296
     },
     {
       "category": "economic-doom",
@@ -33,7 +33,7 @@
     },
     {
       "category": "disaster-accident",
-      "count": 15109
+      "count": 15111
     },
     {
       "category": "other-negative",
@@ -45,7 +45,7 @@
     },
     {
       "category": "tech-ai-concern",
-      "count": 7448
+      "count": 7449
     },
     {
       "category": "divisive-social",
@@ -71,13 +71,13 @@
   "source_breakdown": [
     {
       "source": "Gazet van Antwerpen",
-      "negative": 19273,
-      "total": 19762
+      "negative": 19275,
+      "total": 19764
     },
     {
       "source": "Het Laatste Nieuws",
-      "negative": 19151,
-      "total": 19474
+      "negative": 19155,
+      "total": 19478
     },
     {
       "source": "Rzeczpospolita Poland",
@@ -86,8 +86,8 @@
     },
     {
       "source": "Dagens Nyheter",
-      "negative": 11592,
-      "total": 11706
+      "negative": 11593,
+      "total": 11707
     },
     {
       "source": "VRT Nws",
@@ -96,8 +96,8 @@
     },
     {
       "source": "Politiken.dk",
-      "negative": 10237,
-      "total": 10335
+      "negative": 10238,
+      "total": 10336
     },
     {
       "source": "Le Figaro",
@@ -131,8 +131,8 @@
     },
     {
       "source": "La Libre Belgique",
-      "negative": 7442,
-      "total": 7527
+      "negative": 7443,
+      "total": 7528
     },
     {
       "source": "The New York Times",
@@ -141,8 +141,8 @@
     },
     {
       "source": "BBC Top Stories",
-      "negative": 7347,
-      "total": 7521
+      "negative": 7350,
+      "total": 7524
     },
     {
       "source": "The Journal (Ireland)",
@@ -416,6 +416,114 @@
     }
   ],
   "articles": [
+    {
+      "source": "Dagens Nyheter",
+      "title": "Svenska rallyts vd: ”Är för viktigt för Sverige för att förlora”",
+      "reason": "Sports-business news about the Swedish Rally's financial troubles and the CEO defending the event — caught by rule 1 (sports business, not exceptional) and it is defensive/controversy coverage, not positive news.",
+      "category": "sports-negative",
+      "url": "https://www.dn.se/sport/svenska-rallyts-vd-ar-for-viktigt-for-sverige-for-att-forlora/",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 2
+    },
+    {
+      "source": "La Libre Belgique",
+      "title": "Comment s’habiller pour le Nouvel An ? Voici les conseils d’une experte pour faire la différence ",
+      "reason": "Lifestyle fashion-advice filler, not positive news with substance.",
+      "category": "soft-news-filler",
+      "url": "https://www.lalibre.be/lifestyle/mode/2026/12/27/comment-shabiller-pour-le-nouvel-an-voici-les-conseils-dune-experte-pour-faire-la-difference-AEYOY5W7ZRAEPHA67LCKZYIMDE/",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 3
+    },
+    {
+      "source": "Politiken.dk",
+      "title": "Drab på Hizbollah-leder sætter Libanon i en klemme",
+      "reason": "This is a negative news analysis about an assassination and its geopolitical fallout — conflict and political violence, not positive news.",
+      "category": "war-conflict",
+      "url": "https://politiken.dk/internationalt/art11112859/Drab-p%C3%A5-Hizbollah-leder-s%C3%A6tter-Libanon-i-en-klemme",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 2
+    },
+    {
+      "source": "Gazet van Antwerpen",
+      "title": "LIVE CYBERAANVALLEN. Noodwebsite van KU Leuven “af en toe” onbereikbaar door “zeer hoge” bezoekcijfers",
+      "reason": "Live coverage of cyberattacks on institutions; negative tech/security news.",
+      "category": "tech-ai-concern",
+      "url": "https://www.gva.be/binnenland/live-cyberaanvallen.-noodwebsite-van-ku-leuven-af-en-toe-onbereikbaar-door-zeer-hoge-bezoekcijfers/166556659.html",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 2
+    },
+    {
+      "source": "Gazet van Antwerpen",
+      "title": "Zes doden en drie vermisten bij schipbreuk door El Niño in Ecuador",
+      "reason": "Shipwreck deaths and missing persons from El Niño weather; disaster news.",
+      "category": "disaster-accident",
+      "url": "https://www.gva.be/buitenland/zes-doden-en-drie-vermisten-bij-schipbreuk-door-el-nino-in-ecuador/166779292.html",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 1
+    },
+    {
+      "source": "BBC Top Stories",
+      "title": "Man charged with murder of teen stabbed in Eltham",
+      "reason": "Murder charge and court coverage; crime news.",
+      "category": "crime-violence",
+      "url": "https://www.bbc.co.uk/news/articles/cv8eedpjkle5o?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 1
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "Menigte verzamelt in Beiroet voor begrafenisstoet van militaire stafchef Hezbollah",
+      "reason": "Conflict-related funeral coverage of a Hezbollah military chief; war/-conflict news, not positive.",
+      "category": "war-conflict",
+      "url": "https://www.hln.be/buitenland/menigte-verzamelt-in-beiroet-voor-begrafenisstoet-van-militaire-stafchef-hezbollah~a99e0324/",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 2
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "LIVE. Ondanks de vele kansen voor Manchester United: Senne Lammens en Youri Tielemans gaan met brilscore rusten",
+      "reason": "Routine live sports match coverage with league-standings stakes.",
+      "category": "sports-negative",
+      "url": "https://www.hln.be/voetbal/live-ondanks-de-vele-kansen-voor-manchester-united-senne-lammens-en-youri-tielemans-gaan-met-brilscore-rusten~affc2dca/",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 3
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "Ruth Beeckmans over liefde na verlies, in ‘Single Bells’ en haar eigen leven: “Hoe donker het leven soms ook is, er zijn altijd lichtpuntjes”",
+      "reason": "Celebrity/entertainment profile of a TV actress promoting her series.",
+      "category": "celebrity-entertainment",
+      "url": "https://www.hln.be/tv/ruth-beeckmans-over-liefde-na-verlies-in-single-bells-en-haar-eigen-leven-hoe-donker-het-leven-soms-ook-is-er-zijn-altijd-lichtpuntjes~ab496e6a/",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 4
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "“Moeilijker dan verwacht, want het is echt heel zwaar”: dit is dé nieuwe winterrage op de kerstmarkt van Gent",
+      "reason": "Local lifestyle filler about a game at the Ghent Christmas market.",
+      "category": "soft-news-filler",
+      "url": "https://www.hln.be/gent/moeilijker-dan-verwacht-want-het-is-echt-heel-zwaar-dit-is-de-nieuwe-winterrage-op-de-kerstmarkt-van-gent~affb9720/",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 3
+    },
+    {
+      "source": "BBC Top Stories",
+      "title": "El Niño-linked heatwave in Bolivia kills 13, president says",
+      "reason": "Heatwave deaths reported; negative disaster news, not positive.",
+      "category": "disaster-accident",
+      "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 1
+    },
+    {
+      "source": "BBC Top Stories",
+      "title": "Atkinson keeps England alive in gripping Test",
+      "reason": "Routine sports match report, non-exceptional result.",
+      "category": "sports-negative",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cm4ggxdxr5rpo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-27 18:25",
+      "positivity_score": 4
+    },
     {
       "source": "ScienceAlert",
       "title": "Scientists Figured Out How Much Alcohol You're Going to Drink This Holiday Season",
@@ -9307,114 +9415,6 @@
       "url": "https://www.lemonde.fr/societe/article/2026/12/26/un-avis-de-recherche-national-a-ete-depose-pour-retrouver-joy-valentin-une-adolescente-de-15-ans-portee-disparue-en-meurthe-et-moselle_6825486_3224.html",
       "date": "2026-12-26 13:49",
       "positivity_score": 2
-    },
-    {
-      "source": "Le Monde",
-      "title": "Ebola en République démocratique du Congo : l’épidémie a fait plus de 7 000 morts, malgré des « signes positifs » dans quatre provinces",
-      "reason": "Ongoing Ebola epidemic death toll; predominantly negative health news despite positive signs.",
-      "category": "health-scare",
-      "url": "https://www.lemonde.fr/afrique/article/2026/12/26/ebola-en-republique-democratique-du-congo-l-epidemie-a-fait-plus-de-7-000-morts-malgre-des-signes-positifs-dans-quatre-provinces_6825496_3212.html",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 2
-    },
-    {
-      "source": "Le Monde",
-      "title": "Le Boxing Day, une institution au Royaume-Uni qui peine à séduire les autres grands championnats européens de football",
-      "reason": "Sports scheduling/business news about Boxing Day Premier League fixtures.",
-      "category": "sports-negative",
-      "url": "https://www.lemonde.fr/sport/article/2026/12/26/le-boxing-day-une-institution-au-royaume-uni-qui-peine-a-seduire-les-autres-grands-championnats-europeens-de-football_6825485_3242.html",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 3
-    },
-    {
-      "source": "Le Monde",
-      "title": "Trois recettes pour recycler les restes de Noël",
-      "reason": "Recipe roundup, lifestyle content.",
-      "category": "soft-news-filler",
-      "url": "https://www.lemonde.fr/m-styles/article/2026/12/26/trois-recettes-pour-recycler-les-restes-de-noel_6825475_4497319.html",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 3
-    },
-    {
-      "source": "Neue Zürcher Zeitung",
-      "title": "Die Atempause ist schon wieder vorbei: Unmittelbar nach Ablauf der Waffenruhe greift Russland Kiew an",
-      "reason": "War news about Russia attacking Kiev after the ceasefire expired.",
-      "category": "war-conflict",
-      "url": "https://www.nzz.ch/international/die-atempause-ist-schon-wieder-vorbei-unmittelbar-nach-ablauf-der-waffenruhe-greift-russland-kiew-an-ld.10101111",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 1
-    },
-    {
-      "source": "Neue Zürcher Zeitung",
-      "title": "S-400 gegen F-35: warum der türkische Verzicht das strategische Kalkül von Athen bis Peking verändert",
-      "reason": "Geopolitical/military analysis of the Turkey S-400/F-35 dispute.",
-      "category": "war-conflict",
-      "url": "https://www.nzz.ch/pro/tuerkei-verzichtet-auf-s-400-und-soll-dafuer-wieder-f-35-erhalten-ld.10099835",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 4
-    },
-    {
-      "source": "Neue Zürcher Zeitung",
-      "title": "«Ich möchte, dass jemand mich zitiert»: Was haben Taylor Swift und Sylvia Plath gemeinsam? Einen kolossalen Durst nach Ruhm",
-      "reason": "Celebrity/entertainment culture piece about Taylor Swift and Sylvia Plath.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.nzz.ch/feuilleton/buecher/ich-moechte-dass-jemand-mich-zitiert-was-haben-taylor-swift-und-sylvia-plath-gemeinsam-einen-kolossalen-durst-nach-ruhm-ld.10093439",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 3
-    },
-    {
-      "source": "Neue Zürcher Zeitung",
-      "title": "Die DDR hatte eine geheime Einkaufszentrale in der Schweiz",
-      "reason": "Historical revelation about DDR secret Cold War-era shopping operation; not positive news and past-event history filler.",
-      "category": "soft-news-filler",
-      "url": "https://www.nzz.ch/pro/die-ddr-hatte-eine-geheime-einkaufszentrale-in-der-schweiz-ld.10087317",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 4
-    },
-    {
-      "source": "Politiken.dk",
-      "title": "Forbrugerråd vil midlertidigt forbyde omstridte smartbriller",
-      "reason": "The story is about a consumer council calling for a ban on Meta smartglasses - tech controversy/anxiety driven by a political or regulatory debate, not established positive news. Nothing uplifting has happened; it is a policy call to restrict a product.",
-      "category": "tech-ai-concern",
-      "url": "https://politiken.dk/danmark/art11112627/Forbrugerr%C3%A5d-vil-midlertidigt-forbyde-omstridte-smartbriller",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 2
-    },
-    {
-      "source": "Politiken.dk",
-      "title": "Nu vil Italien også åbne et modtagecenter for afviste asylansøgere i Rwanda",
-      "reason": "This is political/asylum-policy news about deportation reception centres, which is divisive political content and not uplifting positive news. It concerns rejected asylum seekers being sent to Rwanda — a contested, negative policy story.",
-      "category": "political-conflict",
-      "url": "https://politiken.dk/internationalt/art11108765/Nu-vil-Italien-ogs%C3%A5-%C3%A5bne-et-modtagecenter-for-afviste-asylans%C3%B8gere-i-Rwanda",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 2
-    },
-    {
-      "source": "Gazet van Antwerpen",
-      "title": "Grote zoekactie naar vermiste Joy Valentin (15) in Frankrijk: step en e-sigaret gevonden, maar van meisje ontbreekt na twee dagen elk spoor",
-      "reason": "Missing-person search — alarming negative news, not positive.",
-      "category": "other-negative",
-      "url": "https://www.gva.be/buitenland/grote-zoekactie-naar-vermiste-joy-valentin-15-in-frankrijk-step-en-e-sigaret-gevonden-maar-van-meisje-ontbreekt-na-twee-dagen-elk-spoor/166755582.html",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 2
-    },
-    {
-      "source": "Gazet van Antwerpen",
-      "title": "Als een held onthaald: Wout van Aert bij aankomst in Gavere luid toegezongen door dolenthousiaste fans",
-      "reason": "Sports coverage: fan reception of a cyclist at a cyclocross race.",
-      "category": "sports-negative",
-      "url": "https://www.gva.be/sport/wielrennen/als-een-held-onthaald-wout-van-aert-bij-aankomst-in-gavere-luid-toegezongen-door-dolenthousiaste-fans/166754932.html",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 4
-    },
-    {
-      "source": "Gazet van Antwerpen",
-      "title": "Deze prijs had hij nog nooit gewonnen: Tadej Pogacar verkozen tot Europees Sportman van het Jaar",
-      "reason": "Sports award for athlete of the year — routine sports recognition, not exceptional.",
-      "category": "sports-negative",
-      "url": "https://www.gva.be/sport/wielrennen/deze-prijs-had-hij-nog-nooit-gewonnen-tadej-pogacar-verkozen-tot-europees-sportman-van-het-jaar/166754735.html",
-      "date": "2026-12-26 13:49",
-      "positivity_score": 5
     }
   ]
 }
