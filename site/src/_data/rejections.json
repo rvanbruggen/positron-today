@@ -1,43 +1,43 @@
 {
-  "exported_at": "2026-12-28T20:22:54.936Z",
-  "total_rejected": 254318,
+  "exported_at": "2026-12-28T21:37:10.643Z",
+  "total_rejected": 254367,
   "sources_count": 69,
   "category_breakdown": [
     {
       "category": "political-conflict",
-      "count": 59904
+      "count": 59912
     },
     {
       "category": "soft-news-filler",
-      "count": 36108
+      "count": 36112
     },
     {
       "category": "sports-negative",
-      "count": 25247
+      "count": 25252
     },
     {
       "category": "crime-violence",
-      "count": 22526
+      "count": 22530
     },
     {
       "category": "celebrity-entertainment",
-      "count": 17819
+      "count": 17822
     },
     {
       "category": "war-conflict",
-      "count": 16604
+      "count": 16617
     },
     {
       "category": "economic-doom",
-      "count": 15343
+      "count": 15347
     },
     {
       "category": "disaster-accident",
-      "count": 15197
+      "count": 15200
     },
     {
       "category": "other-negative",
-      "count": 13485
+      "count": 13487
     },
     {
       "category": "health-scare",
@@ -45,7 +45,7 @@
     },
     {
       "category": "tech-ai-concern",
-      "count": 7481
+      "count": 7484
     },
     {
       "category": "divisive-social",
@@ -71,33 +71,33 @@
   "source_breakdown": [
     {
       "source": "Gazet van Antwerpen",
-      "negative": 19353,
-      "total": 19842
+      "negative": 19356,
+      "total": 19845
     },
     {
       "source": "Het Laatste Nieuws",
-      "negative": 19233,
-      "total": 19556
+      "negative": 19238,
+      "total": 19561
     },
     {
       "source": "Rzeczpospolita Poland",
-      "negative": 14095,
-      "total": 14337
+      "negative": 14098,
+      "total": 14340
     },
     {
       "source": "Dagens Nyheter",
-      "negative": 11640,
-      "total": 11754
+      "negative": 11643,
+      "total": 11757
     },
     {
       "source": "VRT Nws",
-      "negative": 11358,
-      "total": 11647
+      "negative": 11360,
+      "total": 11649
     },
     {
       "source": "Politiken.dk",
-      "negative": 10286,
-      "total": 10385
+      "negative": 10291,
+      "total": 10390
     },
     {
       "source": "Le Figaro",
@@ -111,53 +111,53 @@
     },
     {
       "source": "Frankfurter Allgemeine Zeitung",
-      "negative": 9715,
-      "total": 9771
+      "negative": 9718,
+      "total": 9774
     },
     {
       "source": "Al Jazeera English",
-      "negative": 9592,
-      "total": 9700
+      "negative": 9596,
+      "total": 9704
     },
     {
       "source": "NRC",
-      "negative": 8774,
-      "total": 8936
+      "negative": 8776,
+      "total": 8938
     },
     {
       "source": "De Morgen",
-      "negative": 8102,
-      "total": 8237
+      "negative": 8103,
+      "total": 8238
     },
     {
       "source": "La Libre Belgique",
-      "negative": 7495,
-      "total": 7580
+      "negative": 7498,
+      "total": 7583
     },
     {
       "source": "The New York Times",
-      "negative": 7436,
-      "total": 7512
+      "negative": 7437,
+      "total": 7513
     },
     {
       "source": "BBC Top Stories",
-      "negative": 7375,
-      "total": 7549
+      "negative": 7376,
+      "total": 7550
     },
     {
       "source": "The Journal (Ireland)",
-      "negative": 6314,
-      "total": 6376
+      "negative": 6316,
+      "total": 6378
     },
     {
       "source": "Le Soir",
-      "negative": 6243,
-      "total": 6297
+      "negative": 6246,
+      "total": 6300
     },
     {
       "source": "Global News (Canada)",
-      "negative": 6218,
-      "total": 6307
+      "negative": 6220,
+      "total": 6309
     },
     {
       "source": "The Guardian",
@@ -166,8 +166,8 @@
     },
     {
       "source": "Neue Zürcher Zeitung",
-      "negative": 5249,
-      "total": 5275
+      "negative": 5250,
+      "total": 5276
     },
     {
       "source": "DR (Danish Public broadcaster)",
@@ -176,8 +176,8 @@
     },
     {
       "source": "RNZ (New Zealand)",
-      "negative": 4562,
-      "total": 4660
+      "negative": 4566,
+      "total": 4664
     },
     {
       "source": "De Standaard Buitenland",
@@ -216,8 +216,8 @@
     },
     {
       "source": "Knack",
-      "negative": 2796,
-      "total": 2826
+      "negative": 2797,
+      "total": 2827
     },
     {
       "source": "De Standaard Binnenland",
@@ -267,7 +267,7 @@
     {
       "source": "Good News Network",
       "negative": 907,
-      "total": 1507
+      "total": 1508
     },
     {
       "source": "ScienceDaily",
@@ -416,6 +416,447 @@
     }
   ],
   "articles": [
+    {
+      "source": "RNZ (New Zealand)",
+      "title": "One critical after Ruapehu incident",
+      "reason": "Person critically injured in an incident is negative news.",
+      "category": "disaster-accident",
+      "url": "https://www.rnz.co.nz/news/regional/3379479/one-critical-after-ruapehu-incident",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 1
+    },
+    {
+      "source": "RNZ (New Zealand)",
+      "title": "Post-Sinlaku power prices hitting Marianas businesses",
+      "reason": "Post-storm power price hikes hurting businesses is negative economic news.",
+      "category": "economic-doom",
+      "url": "https://www.rnz.co.nz/news/pacific/3379406/post-sinlaku-power-prices-hitting-marianas-businesses",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "Al Jazeera English",
+      "title": "Yemeni army commander leading troops against Houthis killed in Taiz",
+      "reason": "Death of a military commander in an ongoing conflict is war news, not positive.",
+      "category": "war-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "RNZ (New Zealand)",
+      "title": "'The girl from Tahiti': how Jeffrey Epstein's network reached the Pacific",
+      "reason": "Coverage of the Epstein abuse network is negative crime reporting.",
+      "category": "crime-violence",
+      "url": "https://www.rnz.co.nz/news/pacific/586904/the-girl-from-tahiti-pacific-islands-in-the-epstein-files",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 1
+    },
+    {
+      "source": "RNZ (New Zealand)",
+      "title": "Rain brings relief for West Melton firefighters",
+      "reason": "Relief for firefighters on an ongoing blaze is a negative-event update, not positive news.",
+      "category": "disaster-accident",
+      "url": "https://www.rnz.co.nz/news/regional/3379540/rain-brings-relief-for-west-melton-firefighters",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "Dagens Nyheter",
+      "title": "Hånet efter krossen: ”HV åker ur – tja la la la”",
+      "reason": "Professional sports match coverage with mockery after a loss — routine league results, squarely rejected by rule 1.",
+      "category": "sports-negative",
+      "url": "https://www.dn.se/sport/hanet-efter-krossen-hv-aker-ur-tja-la-la-la/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "La Libre Belgique",
+      "title": "Le mensonge à 9 milliards de dollars d'Elizabeth Holmes",
+      "reason": "Documentary coverage of the Elizabeth Holmes fraud scandal - crime/entertainment story.",
+      "category": "crime-violence",
+      "url": "https://www.lalibre.be/economie/placements/2026/12/28/une-goutte-de-sang-a-9-milliards-de-dollars-FFOL4IJKPNHWFJ3OYIWIYATIGQ/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "La Libre Belgique",
+      "title": "Bart De Wever tente, à nouveau, de relancer l’Arizona",
+      "reason": "Domestic budget negotiations by the Belgian PM - routine politics.",
+      "category": "political-conflict",
+      "url": "https://www.lalibre.be/belgique/politique-belge/2026/12/28/bart-de-wever-tente-a-nouveau-de-relancer-larizona-35DBFHLAKBEYNHOYFT2V2OEQIA/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "La Libre Belgique",
+      "title": "A Bruxelles, le cinéma Palace évacué : que s'est-il passé? ",
+      "reason": "Police evacuation of a Brussels cinema - local incident, not positive news.",
+      "category": "other-negative",
+      "url": "https://www.lalibre.be/regions/bruxelles/2026/12/28/a-bruxelles-le-cinema-palace-evacue-que-sest-il-passe-XLUF473BR5BUZHJ76D64IZ4DUA/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "Global News (Canada)",
+      "title": "Canadian Blood Services urges walk-ins amid cyberattack online bookings outage",
+      "reason": "Positive only as a workaround following a cyberattack - recovery-from-negative update.",
+      "category": "other-negative",
+      "url": "https://globalnews.ca/news/12208438/canadian-blood-services-walk-in-donors-needed-cybersecurity-incident/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 3
+    },
+    {
+      "source": "Global News (Canada)",
+      "title": "Man fatally shot by police outside west Edmonton bar, ASIRT investigating",
+      "reason": "Fatal police shooting under investigation - crime news.",
+      "category": "crime-violence",
+      "url": "https://globalnews.ca/news/12208426/west-edmonton-fatal-police-shooting-asirt-december-2026/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 1
+    },
+    {
+      "source": "The Journal (Ireland)",
+      "title": "From room-temperature Guinness to signs as Gaeilge, new Irish pubs are going old-fashioned",
+      "reason": "Lifestyle feature about Irish pub trends - cultural/lifestyle content.",
+      "category": "soft-news-filler",
+      "url": "https://www.thejournal.ie/irish-pub-design-7257953-Dec2026/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 3
+    },
+    {
+      "source": "The Journal (Ireland)",
+      "title": "Life with disability: My body may be injured and in pain, but my desire is very much alive",
+      "reason": "Personal human-interest essay without universal significance beyond one individual's life.",
+      "category": "soft-news-filler",
+      "url": "https://www.thejournal.ie/readme/living-with-disability-7242946-Dec2026/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 4
+    },
+    {
+      "source": "Al Jazeera English",
+      "title": "Who are January’s top 10 transfer window targets? Vinicius, Nusa, Rashford?",
+      "reason": "Football transfer window speculation - routine sports business news.",
+      "category": "sports-negative",
+      "url": "https://www.aljazeera.com/sports/2026/12/28/who-are-the-top-ten-transfer-targets-in-the-january-transfer-window?traffic_source=rss",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 3
+    },
+    {
+      "source": "Al Jazeera English",
+      "title": "What difficulties does Sheikh Hasina pose for Bangladesh and India?",
+      "reason": "Political conflict over an ousted leader facing a death sentence - not positive news.",
+      "category": "political-conflict",
+      "url": "https://www.aljazeera.com/video/inside-story/2026/12/28/what-difficulties-does-sheikh-hasina-pose-for-bangladesh-and-india?traffic_source=rss",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "Al Jazeera English",
+      "title": "Six injured in ‘targeted’ attack at a Sikh temple in California",
+      "reason": "Shooting at a Sikh temple injuring six - violent crime news.",
+      "category": "crime-violence",
+      "url": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california?traffic_source=rss",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 1
+    },
+    {
+      "source": "Dagens Nyheter",
+      "title": "Världsmästaren: ”Något för historieböckerna”",
+      "reason": "Sports coverage of a darts world championship run and upcoming quarterfinal match — routine competition news, not an exceptional human-interest story. Also largely anticipatory (upcoming match) rather than a completed landmark result.",
+      "category": "sports-negative",
+      "url": "https://www.dn.se/sport/varldsmastaren-nagot-for-historiebockerna/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 3
+    },
+    {
+      "source": "Dagens Nyheter",
+      "title": "Anna-Lena Laurén: Putin vill inte ha någon eskalering med Finland",
+      "reason": "Geopolitical commentary about Russia-Finland tensions after a missile was shot down; this is conflict/politics news, and its positivity depends on the prior negative event.",
+      "category": "war-conflict",
+      "url": "https://www.dn.se/varlden/anna-lena-lauren-putin-vill-inte-ha-nagon-eskalering-med-finland/",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 3
+    },
+    {
+      "source": "Rzeczpospolita Poland",
+      "title": "Ktoś wiedział o ataku USA na Kubę? Podejrzane zakłady na platformie Polymarket",
+      "reason": "The story centres on a US military attack on Cuba and suspected insider trading of classified military information — war/conflict and crime content, not positive news. It is also speculative, built on unproven suspicions.",
+      "category": "war-conflict",
+      "url": "https://www.rp.pl/finanse/art45692281-ktos-wiedzial-o-ataku-usa-na-kube-podejrzane-zaklady-na-platformie-polymarket",
+      "date": "2026-12-28 22:37",
+      "positivity_score": 2
+    },
+    {
+      "source": "Rzeczpospolita Poland",
+      "title": "Kubańczycy protestują przeciwko atakom USA i wyrażają poparcie dla władz",
+      "reason": "This is political-conflict coverage: a protest against US attacks and a government mobilization speech in Havana. It is not positive news and falls under rule 6/political conflict.",
+      "category": "political-conflict",
+      "url": "https://www.rp.pl/polityka/art45692301-kubanczycy-protestuja-przeciwko-atakom-usa-i-wyrazaja-poparcie-dla-wladz",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Rzeczpospolita Poland",
+      "title": "Atak na dostawcę Instytutu Łączności. W kopii bazy mogły być dane o wynagrodzeniach",
+      "reason": "The article reports a ransomware/cyberattack on a data processor exposing personal and salary data — a security breach story, not positive news. Even the absence of confirmed theft leaves it a negative-event update.",
+      "category": "tech-ai-concern",
+      "url": "https://cyfrowa.rp.pl/bezpieczenstwo/art45692321-atak-na-dostawce-instytutu-lacznosci-w-kopii-bazy-mogly-byc-dane-o-wynagrodzeniach",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Neue Zürcher Zeitung",
+      "title": "BILDSTRECKE - Havanna am Tag danach – die Bilder zu den amerikanischen Angriffen auf Kuba",
+      "reason": "The article covers US military strikes on Havana, showing residents inspecting damage - this is war/conflict news with damage assessment, entirely negative and not positive news by any standard.",
+      "category": "war-conflict",
+      "url": "https://www.nzz.ch/international/havanna-am-tag-danach-die-bilder-zu-den-amerikanischen-angriffen-auf-kuba-ld.10102742",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 1
+    },
+    {
+      "source": "Politiken.dk",
+      "title": "Frygten breder sig hos syge borgere: Tør ikke at gå i haven og slå græs",
+      "reason": "This is a negative story about Danish welfare legislation creating fear among disability pensioners — it's political conflict and anxiety, not positive news.",
+      "category": "political-conflict",
+      "url": "https://politiken.dk/danmark/politik/art11100660/Frygten-breder-sig-hos-syge-borgere-T%C3%B8r-ikke-at-g%C3%A5-i-haven-og-sl%C3%A5-gr%C3%A6s",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Politiken.dk",
+      "title": "Han flyttede grænserne for R&B. Nu er han tilbage med nyt nummer",
+      "reason": "Celebrity music-news: an artist returning with a new single only matters because a famous person is involved, and it is entertainment-industry coverage with no universal substance.",
+      "category": "celebrity-entertainment",
+      "url": "https://politiken.dk/kultur/art11113185/Han-flyttede-gr%C3%A6nserne-for-RB.-Nu-er-han-tilbage-med-nyt-nummer",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 3
+    },
+    {
+      "source": "Politiken.dk",
+      "title": "Trump-regeringen advarede om Europas »civilisatoriske forfald«. Har den mon set sig selv i spejlet?",
+      "reason": "Political commentary about US neoimperialism and tensions over Venezuela, Cuba and Greenland; caught by rule 6 and entirely non-positive.",
+      "category": "political-conflict",
+      "url": "https://politiken.dk/internationalt/art11113125/Trump-regeringen-advarede-om-Europas-%C2%BBcivilisatoriske-forfald%C2%AB.-Har-den-mon-set-sig-selv-i-spejlet",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Politiken.dk",
+      "title": "Derfor er Mr. Darcy det mest sexede, der nogensinde er sket",
+      "reason": "A cultural profile of the fictional character Mr Darcy is celebrity/entertainment and lifestyle content, not positive news.",
+      "category": "celebrity-entertainment",
+      "url": "https://politiken.dk/kultur/film_og_tv/art11054445/Derfor-er-Mr.-Darcy-det-mest-sexede-der-nogensinde-er-sket",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Politiken.dk",
+      "title": "Stor guide: Her er 12 fester, du kan crashe nytårsaften",
+      "reason": "A guide to New Year's Eve parties is lifestyle/event-listing content with no uplifting news substance, and it is local to Copenhagen readers only.",
+      "category": "soft-news-filler",
+      "url": "https://politiken.dk/ibyen/guider/art11080213/Stor-guide-Her-er-12-fester-du-kan-crashe-nyt%C3%A5rsaften",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Frankfurter Allgemeine Zeitung",
+      "title": "Textildiscounter in der Krise: Warum die Billigstrategie von KiK an ihre Grenzen stößt",
+      "reason": "This is a business story about a discount retailer's stagnating sales, rising costs, and store closures - negative corporate/economic news with no uplifting substance, and it falls under routine business coverage rather than positive news.",
+      "category": "economic-doom",
+      "url": "https://www.faz.net/aktuell/wirtschaft/unternehmen/kik-schliesst-filialen-warum-die-billigstrategie-an-ihre-grenzen-stoesst-201771119.html",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Frankfurter Allgemeine Zeitung",
+      "title": "USA unter Trump: Dringlichkeitssitzung des UN-Sicherheitsrats am Dienstag",
+      "reason": "This is political-conflict news: an emergency UN Security Council session on US politics under Trump is geopolitics/government coverage, not uplifting positive news, and it is also a live-ticker roundup of political events.",
+      "category": "political-conflict",
+      "url": "https://www.faz.net/aktuell/politik/usa-unter-trump/liveticker-usa-unter-trump-dringlichkeitssitzung-des-un-sicherheitsrats-am-dienstag-faz-19444916.html",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Frankfurter Allgemeine Zeitung",
+      "title": "Sparprogramme: Jetzt müssen die Manager um ihren Job fürchten",
+      "reason": "A business/economy story about German companies flattening hierarchies and managers fearing for their jobs - it is anxiety-framed corporate restructuring news, not uplifting positive news.",
+      "category": "economic-doom",
+      "url": "https://www.faz.net/aktuell/wirtschaft/unternehmen/jetzt-muessen-die-manager-um-ihren-job-fuerchten-201796246.html",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "BBC Top Stories",
+      "title": "Trump said Cuba's drones and weapons were a threat - what do analysts believe? ",
+      "reason": "Geopolitical conflict analysis about US-Cuba military threats, not positive news.",
+      "category": "war-conflict",
+      "url": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Knack",
+      "title": "Moskou en Peking vragen spoedzitting van VN-Veiligheidsraad",
+      "reason": "Political conflict news about a UN Security Council emergency session over US actions.",
+      "category": "political-conflict",
+      "url": "https://www.knack.be/nieuws/wereld/live/amerikaanse-verkiezingen-2024/moskou-en-peking-vragen-spoedzitting-van-vn-veiligheidsraad-1391035/",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Gazet van Antwerpen",
+      "title": "Euro beleeft slechtste jaar sinds 2015, maar misschien is het eerlijker om te spreken van dollarsterkte dan van eurozwakte",
+      "reason": "Economic news about the euro's worst year since 2015, not positive.",
+      "category": "economic-doom",
+      "url": "https://www.gva.be/economie/euro-beleeft-slechtste-jaar-sinds-2015-maar-misschien-is-het-eerlijker-om-te-spreken-van-dollarsterkte-dan-van-eurozwakte/166826874.html",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 3
+    },
+    {
+      "source": "Gazet van Antwerpen",
+      "title": "LIVE CUBA. Democraten willen Trumps militaire bevoegdheden beperken - VN-Veiligheidsraad dinsdag bijeen voor spoedzitting",
+      "reason": "Live coverage of a US military precision attack on Cuba - war and conflict.",
+      "category": "war-conflict",
+      "url": "https://www.gva.be/buitenland/live-cuba.-democraten-willen-trumps-militaire-bevoegdheden-beperken-vn-veiligheidsraad-dinsdag-bijeen-voor-spoedzitting/166787636.html",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 1
+    },
+    {
+      "source": "Gazet van Antwerpen",
+      "title": "Lorenzo Musetti voorbij Carlos Alcaraz naar Six Kings Slam-finale tegen Novak Djokovic",
+      "reason": "Professional tennis results and tournament coverage, routine sports news.",
+      "category": "sports-negative",
+      "url": "https://www.gva.be/sport/tennis/lorenzo-musetti-voorbij-carlos-alcaraz-naar-six-kings-slam-finale-tegen-novak-djokovic/166826462.html",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 3
+    },
+    {
+      "source": "De Morgen",
+      "title": "Live - Cuba zal niet ‘onder druk’ van VS in dialoog gaan • VN-Veiligheidsraad houdt dinsdag spoedzitting over Cuba",
+      "reason": "War/geopolitics liveblog about US pressure on Cuba — conflict news, not positive.",
+      "category": "war-conflict",
+      "url": "https://www.demorgen.be/nieuws/live-cuba-zal-niet-onder-druk-van-vs-in-dialoog-gaan-vn-veiligheidsraad-houdt-dinsdag-spoedzitting-over-cuba~b4378a07/",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Le Soir",
+      "title": "Bart De Wever tente une nouvelle proposition pour sauver l’Arizona",
+      "reason": "Domestic Belgian coalition politics, of no universal positive significance.",
+      "category": "political-conflict",
+      "url": "https://www.lesoir.be/790694/article/2026-12-28/bart-de-wever-tente-une-nouvelle-proposition-pour-sauver-larizona",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Le Soir",
+      "title": "Thomas Posado : « Trump veut une victoire symbolique : le renversement du gouvernement cubain »",
+      "reason": "War and geopolitical analysis of US strikes on Cuba — negative conflict coverage.",
+      "category": "war-conflict",
+      "url": "https://www.lesoir.be/790657/article/2026-12-28/thomas-posado-trump-veut-une-victoire-symbolique-le-renversement-du-gouvernement",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Le Soir",
+      "title": "Frappes américaines à Cuba : Trump s’en prend à Macron",
+      "reason": "Political spat between Trump and Macron over military strikes — conflict news.",
+      "category": "war-conflict",
+      "url": "https://www.lesoir.be/790690/article/2026-12-28/frappes-americaines-cuba-trump-sen-prend-macron",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "Cubaanse president ontkent elke dialoog met VS: “Dwang of intimidatie werkt niet bij ons” - Democraten willen bevoegdheid Trump inperken",
+      "reason": "Liveblog on a US military attack on Cuba — negative conflict news.",
+      "category": "war-conflict",
+      "url": "https://www.hln.be/buitenland/cubaanse-president-ontkent-elke-dialoog-met-vs-dwang-of-intimidatie-werkt-niet-bij-ons-democraten-willen-bevoegdheid-trump-inperken~a79c6d94/",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "LIVE. Luke Humphries maakt brandhout van Ritchie Edhouse, zo meteen is Gian van Veen nog aan zet",
+      "reason": "Professional darts championship liveblog — routine sports coverage.",
+      "category": "sports-negative",
+      "url": "https://www.hln.be/darts/live-luke-humphries-maakt-brandhout-van-ritchie-edhouse-zo-meteen-is-gian-van-veen-nog-aan-zet~a579ba6f/",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 3
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "Het zijn de laatste loodjes voor Kristel Hubeny, Lize Feryn en Aster Nzeyimana zijn met dochtertje Zaza op vakantie",
+      "reason": "Celebrity gossip roundup about Flemish TV personalities.",
+      "category": "celebrity-entertainment",
+      "url": "https://www.hln.be/bv/het-zijn-de-laatste-loodjes-voor-kristel-hubeny-lize-feryn-en-aster-nzeyimana-zijn-met-dochtertje-zaza-op-vakantie~a9f180fb/",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "Franse jongeman (17) komt om het leven bij botsing met vrachtwagen op N8",
+      "reason": "Local fatal traffic accident — tragedy, not positive news.",
+      "category": "disaster-accident",
+      "url": "https://www.hln.be/alveringem/franse-jongeman-17-komt-om-het-leven-bij-botsing-met-vrachtwagen-op-n8~ad1da20a/",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 1
+    },
+    {
+      "source": "Het Laatste Nieuws",
+      "title": "Ook bij land- en tuinbouworganisatie Inagro contactgegevens gelekt",
+      "reason": "Cyberattack wave disrupting institutions — negative news.",
+      "category": "tech-ai-concern",
+      "url": "https://www.hln.be/binnenland/ook-bij-land-en-tuinbouworganisatie-inagro-contactgegevens-gelekt~a2c440ea/",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "The New York Times",
+      "title": "Marco Rubio’s Goal of Remaking Cuba Is Bolstered by U.S. Strikes",
+      "reason": "Political analysis of US strikes and Marco Rubio's ambitions — conflict/politics.",
+      "category": "war-conflict",
+      "url": "https://www.nytimes.com/2026/12/28/us/politics/us-strike-cuba-marco-rubio.html",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "VRT Nws",
+      "title": "\"Prikactie om regime weg te krijgen\": 5 vragen over \"volledig illegale\" Amerikaanse aanval op Cuba ",
+      "reason": "Coverage of a 'completely illegal' US attack on Cuba — conflict news.",
+      "category": "war-conflict",
+      "url": "https://vrtnws.be/p.xZYeM8A7N",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "VRT Nws",
+      "title": "Land- en tuinbouworganisatie Inagro uit Roeselare meldt cyberincident",
+      "reason": "Local cyberincident report at a Belgian agriculture organization — negative, no broader significance.",
+      "category": "tech-ai-concern",
+      "url": "https://vrtnws.be/p.43pWjQYYv",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "NRC",
+      "title": "A rare chance to rescue Haiti from rule by gangsters ",
+      "reason": "Opinion piece on gang rule in Haiti following crisis — conflict/recovery framing, not achieved positive news.",
+      "category": "war-conflict",
+      "url": "https://www.nrc.nl/nieuws/2026/12/28/a-rare-chance-to-rescue-haiti-from-rule-by-gangsters-a4944543",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
+    {
+      "source": "NRC",
+      "title": "Liefhebber Sven mocht voor 2.500 euro vuurwerk kopen voor zijn dorp – en de prijzen zijn &#8216;gestoord&#8217; ",
+      "reason": "Local fireworks purchase in one Dutch village — soft local filler.",
+      "category": "soft-news-filler",
+      "url": "https://www.nrc.nl/nieuws/2026/12/28/liefhebber-sven-mocht-voor-2-500-euro-vuurwerk-kopen-voor-zijn-dorp-en-de-prijzen-zijn-gestoord-a4944748",
+      "date": "2026-12-28 22:36",
+      "positivity_score": 2
+    },
     {
       "source": "Scientias",
       "title": "Hoe bevers de spreiding van taal indirect beïnvloedden",
@@ -8974,447 +9415,6 @@
       "url": "https://www.lefigaro.fr/international/des-elus-americains-mettent-en-garde-donald-trump-contre-une-intervention-militaire-a-cuba-20261227",
       "date": "2026-12-28 06:15",
       "positivity_score": 1
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Mbappé deelt voor het eerst liefdesfoto met vriendin",
-      "reason": "Celebrity relationship photo sharing - only matters because a famous person is involved.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.hln.be/buitenland/mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Japan executeert moordenaar van 19 mensen met beperking",
-      "reason": "Execution of a mass murderer is crime and punishment news, not positive.",
-      "category": "crime-violence",
-      "url": "https://www.hln.be/buitenland/japan-executeert-moordenaar-van-19-mensen-met-beperking~a29b7c4e/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 1
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Israëlische premier grijpt in na rellen bij regeringsprotesten - Hezbollah wijt explosies in Beiroet aan chemische reactie in fabriek",
-      "reason": "Middle East conflict liveblog about riots and explosions.",
-      "category": "war-conflict",
-      "url": "https://www.hln.be/buitenland/israelische-premier-grijpt-in-na-rellen-bij-regeringsprotesten-hezbollah-wijt-explosies-in-beiroet-aan-chemische-reactie-in-fabriek~a99e0324/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 1
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Frank Ocean deelt na zes jaar weer nieuwe muziek",
-      "reason": "Celebrity entertainment news - a musician releasing music only matters because of his fame.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.hln.be/showbizz/frank-ocean-deelt-na-zes-jaar-weer-nieuwe-muziek~aa862e7c/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 3
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Trump ziet “kans om Cuba te bevrijden” en waarschuwt voor raketten en drones, Cuba heeft volgens minister“legitiem recht” zich te verdedigen tegen VS",
-      "reason": "Geopolitical conflict and threats of military action against Cuba.",
-      "category": "war-conflict",
-      "url": "https://www.hln.be/buitenland/trump-ziet-kans-om-cuba-te-bevrijden-en-waarschuwt-voor-raketten-en-drones-cuba-heeft-volgens-ministerlegitiem-recht-zich-te-verdedigen-tegen-vs~a79c6d94/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 1
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Auto rijdt woning binnen in Nederland: bestuurder met steekwonden overleden, link met incident bij voetbalclub",
-      "reason": "Local crime story about a fatal stabbing incident near Rotterdam.",
-      "category": "crime-violence",
-      "url": "https://www.hln.be/buitenland/auto-rijdt-woning-binnen-in-nederland-bestuurder-met-steekwonden-overleden-link-met-incident-bij-voetbalclub~adce3842/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 1
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Gouverneurs vaardigen dertigtal vorderingen uit door staking in gevangenissen",
-      "reason": "Prison staff strike and emergency measures in Belgian prisons - negative domestic news.",
-      "category": "other-negative",
-      "url": "https://www.hln.be/binnenland/gouverneurs-vaardigen-dertigtal-vorderingen-uit-door-staking-in-gevangenissen~a486da7c/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "The New York Times",
-      "title": "Vance and Bessent Sent Letter to Iran’s Leaders Seeking Direct Talks",
-      "reason": "Diplomatic maneuvering amid ongoing US-Iran conflict - geopolitics, not an achieved breakthrough.",
-      "category": "war-conflict",
-      "url": "https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 3
-    },
-    {
-      "source": "The New York Times",
-      "title": "Trump Says He Will Not Sign A.I. Chip Bill",
-      "reason": "Political news about legislation and a presidential decision on AI chips.",
-      "category": "political-conflict",
-      "url": "https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "The New York Times",
-      "title": "Lawmakers Warn Trump Against Military Action in Cuba",
-      "reason": "Political conflict over potential US military action against Cuba.",
-      "category": "political-conflict",
-      "url": "https://www.nytimes.com/2026/12/27/us/politics/congress-cuba-war.html",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "The New York Times",
-      "title": "The Best Styles Photos of 2026",
-      "reason": "Fashion/lifestyle photo roundup - entertainment filler.",
-      "category": "soft-news-filler",
-      "url": "https://www.nytimes.com/2026/12/27/style/best-photos-2026-nyt-styles.html",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "De Morgen",
-      "title": "Japan executeert moordenaar van 19 mensen met beperking",
-      "reason": "Execution of a prisoner - crime/punishment news, negative and grim.",
-      "category": "crime-violence",
-      "url": "https://www.demorgen.be/snelnieuws/japan-executeert-moordenaar-van-19-mensen-met-beperking~b29b7c4e/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 1
-    },
-    {
-      "source": "De Morgen",
-      "title": "Obama: ‘De huidige verlamming heeft een bijtend cynisme gevoed bij het Amerikaanse volk’",
-      "reason": "Political commentary by a political figure on American cynicism.",
-      "category": "political-conflict",
-      "url": "https://www.demorgen.be/nieuws/obama-de-huidige-verlamming-heeft-een-bijtend-cynisme-gevoed-bij-het-amerikaanse-volk~be93d899/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "De Morgen",
-      "title": "Een vakantie met een reukje aan? Bill White verbleef op het poepchique jacht van een Russische kunstmestgigant",
-      "reason": "Celebrity travel piece about staying on a Russian tycoon's yacht.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.demorgen.be/nieuws/een-vakantie-met-een-reukje-aan-bill-white-verbleef-op-het-poepchique-jacht-van-een-russische-kunstmestgigant~b99195a2/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "De Morgen",
-      "title": "Taxichauffeurs zuchten onder station Gent-Sint-Pieters: ‘Werkdagen van veertien uur en amper omzet’",
-      "reason": "Local taxi drivers' economic hardship at Ghent station - negative local-interest story.",
-      "category": "economic-doom",
-      "url": "https://www.demorgen.be/nieuws/taxichauffeurs-zuchten-onder-station-gent-sint-pieters-werkdagen-van-veertien-uur-en-amper-omzet~bfc92e35/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "De Morgen",
-      "title": "‘Trump heeft geen duidelijke strategie’: Anne Applebaum ziet kanteljaar voor Oekraïne en Europa",
-      "reason": "Geopolitical analysis of Trump's Ukraine strategy - political conflict news.",
-      "category": "war-conflict",
-      "url": "https://www.demorgen.be/nieuws/trump-heeft-geen-duidelijke-strategie-anne-applebaum-ziet-kanteljaar-voor-oekraine-en-europa~bdb59bf9/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "Le Soir",
-      "title": "Présidentielle en Serbie : le mouvement étudiant confirme",
-      "reason": "Election result and student political movement in Serbia - political news, not qualifying positive breakthrough.",
-      "category": "political-conflict",
-      "url": "https://www.lesoir.be/790563/article/2026-12-27/presidentielle-en-serbie-le-mouvement-etudiant-confirme",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 4
-    },
-    {
-      "source": "Le Soir",
-      "title": "En Ukraine, la trêve a fait long feu, Moscou et Kiev se livrent un duel balistique",
-      "reason": "War news: truce collapsed and bombardments resumed.",
-      "category": "war-conflict",
-      "url": "https://www.lesoir.be/790540/article/2026-12-27/en-ukraine-la-treve-fait-long-feu-moscou-et-kiev-se-livrent-un-duel-balistique",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 1
-    },
-    {
-      "source": "Le Soir",
-      "title": "L’engin volant abattu par la Finlande était bien un missile russe",
-      "reason": "Confirmed Russian missile shot down over Finland - military/security incident.",
-      "category": "war-conflict",
-      "url": "https://www.lesoir.be/790553/article/2026-12-27/lengin-volant-abattu-par-la-finlande-etait-bien-un-missile-russe",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 1
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Marktleider Engie verliest terrein en twee kleinere spelers gaan stevig vooruit: welke energieleveranciers zijn de winnaars en verliezers van 2026?",
-      "reason": "Energy supplier market-share statistics for Flanders - market/business news with local-only relevance.",
-      "category": "economic-doom",
-      "url": "https://www.hln.be/mijn-geld/marktleider-engie-verliest-terrein-en-twee-kleinere-spelers-gaan-stevig-vooruit-welke-energieleveranciers-zijn-de-winnaars-en-verliezers-van-2026~a3e0cc65/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 3
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "Recordaantal klachten over zwartrijboetes bij De Lijn. “Mijn dochter (13) had een geldig abonnement, maar kreeg toch een boete”",
-      "reason": "Consumer complaints about De Lijn fines - local consumer grievance story.",
-      "category": "soft-news-filler",
-      "url": "https://www.hln.be/binnenland/recordaantal-klachten-over-zwartrijboetes-bij-de-lijn-mijn-dochter-13-had-een-geldig-abonnement-maar-kreeg-toch-een-boete~a4130183/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 3
-    },
-    {
-      "source": "Het Laatste Nieuws",
-      "title": "‘Dancing With The Stars’ gebruikt AI-muziek, producer OSKI roept VTM op om te stoppen. “Zo eindigen we met rijke computers en arme muzikanten”",
-      "reason": "Celebrity TV show and producer conflict over AI music - entertainment industry news.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.hln.be/tv/dancing-with-the-stars-gebruikt-ai-muziek-producer-oski-roept-vtm-op-om-te-stoppen-zo-eindigen-we-met-rijke-computers-en-arme-muzikanten~ac282a58/",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 3
-    },
-    {
-      "source": "De Standaard Binnenland",
-      "title": "Gevangenispersoneel staakt maandag en dinsdag ",
-      "reason": "Prison staff strikes and government conflict - negative labour/political news, not positive.",
-      "category": "other-negative",
-      "url": "https://www.standaard.be/binnenland/gevangenispersoneel-staakt-maandag-en-dinsdag/166783161.html",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "De Standaard Binnenland",
-      "title": "Twee reddingsacties in twee dagen: waarom is wandelen in het Verdronken Land van Saeftinghe zo riskant?",
-      "reason": "Rescues and explanation of why hiking is dangerous - risk-focused soft news, not positive news.",
-      "category": "soft-news-filler",
-      "url": "https://www.standaard.be/binnenland/twee-reddingsacties-in-twee-dagen-waarom-is-wandelen-in-het-verdronken-land-van-saeftinghe-zo-riskant/166779092.html",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 2
-    },
-    {
-      "source": "De Standaard Binnenland",
-      "title": "Wetenschappers ontdekken manier om halfgeleiders te ‘kweken’: “Dit opent een heel nieuw tijdperk voor materiaalontwerp”",
-      "reason": "The confirmed achievement is a lab material; the celebrated payoff (lab-grown semiconductors for chips) is prospective - 'willen gebruiken', hedged future benefit.",
-      "category": "tech-ai-concern",
-      "url": "https://www.standaard.be/natuur-en-wetenschap/wetenschappers-ontdekken-manier-om-halfgeleiders-te-kweken-dit-opent-een-heel-nieuw-tijdperk-voor-materiaalontwerp/166753604.html",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 5
-    },
-    {
-      "source": "De Standaard Binnenland",
-      "title": "Metro-ongelijkheid zit de Brusselaars dwars: “De nieuwste metrostellen rijden naar de Europese instellingen”",
-      "reason": "Complaints about unequal metro rolling stock in Brussels - local municipal grievance news.",
-      "category": "soft-news-filler",
-      "url": "https://www.standaard.be/binnenland/metro-ongelijkheid-zit-de-brusselaars-dwars-de-nieuwste-metrostellen-rijden-naar-de-europese-instellingen/166620903.html",
-      "date": "2026-12-28 06:15",
-      "positivity_score": 3
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Un incident majeur de cybersécurité touche la Fédération Wallonie-Bruxelles : certains services sont perturbés ou indisponibles",
-      "reason": "Cyberattack disruption of services is negative news, not positive.",
-      "category": "tech-ai-concern",
-      "url": "https://www.lalibre.be/belgique/societe/2026/12/27/un-incident-majeur-de-cybersecurite-touche-la-federation-wallonie-bruxelles-certains-services-sont-perturbes-ou-indisponibles-7O6NXE6A4RAOHPXU5MSPC62W74/",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Serbie : le candidat des étudiants Radomir Saicic élu président ",
-      "reason": "Election results are political news; also a duplicate/second coverage of a single election.",
-      "category": "political-conflict",
-      "url": "https://www.lalibre.be/international/europe/2026/12/27/serbie-le-candidat-des-etudiants-radomir-saicic-elu-president-Q2LYZM646RAJ7DGVAAGCNPEBHM/",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 4
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Accident tragique en France : une fillette de 6 ans décède dans un accident de manège dans l'Hérault",
-      "reason": "A child's death in an accident is tragedy news, not positive.",
-      "category": "disaster-accident",
-      "url": "https://www.lalibre.be/international/europe/2026/12/27/accident-tragique-en-france-une-fillette-de-6-ans-decede-dans-un-accident-de-manege-dans-lherault-RSF4CDDFKBCDLKO3FW54GQ6CLA/",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 1
-    },
-    {
-      "source": "La Libre Belgique",
-      "title": "Finlande: l'engin volant abattu était bien un missile russe Kh-101 ",
-      "reason": "Confirmed Russian missile over Finland is conflict/security news.",
-      "category": "war-conflict",
-      "url": "https://www.lalibre.be/international/europe/2026/12/27/finlande-lengin-volant-abattu-etait-bien-un-missile-russe-kh-101-GN34XR5J2VAZFPPGKVOO3R6ZQM/",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "Global News (Canada)",
-      "title": "Nor’easter set to bring flood risks, high winds to 14 states",
-      "reason": "Storm warnings with flood risks are disaster threat news, not positive.",
-      "category": "disaster-accident",
-      "url": "https://globalnews.ca/news/12207745/noreaster-set-to-bring-flood-risks-high-winds-to-14-states/",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "Global News (Canada)",
-      "title": "Congo’s Ebola outbreak surpasses 14K cases, government says",
-      "reason": "Ebola outbreak death toll is a health crisis report, not positive news.",
-      "category": "health-scare",
-      "url": "https://globalnews.ca/news/12207746/ebola-congo-outbreak-surges/",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 1
-    },
-    {
-      "source": "The Journal (Ireland)",
-      "title": "Mary Lou McDonald backs calls for a permanent memorial to comedian PJ Gallagher",
-      "reason": "Celebrity memorial story that only matters because a known figure is involved.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.thejournal.ie/pj-gallagher-memorial-mary-lou-mcdonald-7265604-Dec2026/",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 3
-    },
-    {
-      "source": "Al Jazeera English",
-      "title": "Serbia’s student-backed Saicic projected to win presidential election",
-      "reason": "Election projection is political news, duplicating article 2's story.",
-      "category": "political-conflict",
-      "url": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election?traffic_source=rss",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 4
-    },
-    {
-      "source": "Al Jazeera English",
-      "title": "Trump threatens US remittance ban to stop alleged Somali ‘scammers’",
-      "reason": "Threats and anti-immigrant allegations are divisive political conflict.",
-      "category": "divisive-social",
-      "url": "https://www.aljazeera.com/news/2026/12/27/trump-threatens-us-remittance-ban-to-stop-alleged-somali-scammers?traffic_source=rss",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "Al Jazeera English",
-      "title": "Houthis launch 14 ballistic missiles, drones towards Yemen’s Taiz",
-      "reason": "Ballistic missile attacks on a besieged city are war news.",
-      "category": "war-conflict",
-      "url": "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz?traffic_source=rss",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 1
-    },
-    {
-      "source": "Al Jazeera English",
-      "title": "Can Iraq’s PM bring armed factions under government control?",
-      "reason": "Political analysis of disarmament pledge; a plan, not a confirmed achievement.",
-      "category": "political-conflict",
-      "url": "https://www.aljazeera.com/video/inside-story/2026/12/27/can-iraqs-pm-bring-armed-factions-under-government-control?traffic_source=rss",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 3
-    },
-    {
-      "source": "RNZ (New Zealand)",
-      "title": "Weather: Last week of 2026 brings the heat, cloud and rain",
-      "reason": "Routine weather forecast is filler with no universal significance.",
-      "category": "soft-news-filler",
-      "url": "https://www.rnz.co.nz/news/weather/3376560/weather-last-week-of-2026-brings-the-heat-cloud-and-rain",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 3
-    },
-    {
-      "source": "RNZ (New Zealand)",
-      "title": "Four hurt in head-on crash in Canterbury",
-      "reason": "Serious injuries in a crash are accident news, not positive.",
-      "category": "disaster-accident",
-      "url": "https://www.rnz.co.nz/news/regional/3375937/four-hurt-in-head-on-crash-in-canterbury",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 1
-    },
-    {
-      "source": "RNZ (New Zealand)",
-      "title": "Live: Animals euthanised, winds forecast as blaze battle continues",
-      "reason": "Wildfire with euthanised animals is ongoing disaster news.",
-      "category": "disaster-accident",
-      "url": "https://www.rnz.co.nz/news/regional/3374138/live-animals-euthanised-winds-forecast-as-blaze-battle-continues",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "DR (Danish Public broadcaster)",
-      "title": "Brand i elbil udvikler farlig røg",
-      "reason": "This is a safety warning about fires in electric cars producing dangerous smoke — a risk alert, not positive news, and likely based on preliminary findings.",
-      "category": "disaster-accident",
-      "url": "https://www.dr.dk/nyheder/seneste/brand-i-elbil-udvikler-farlig-roeg",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "DR (Danish Public broadcaster)",
-      "title": "Anmeldelser om ulovlig affyring af fyrværkeri tikker ind",
-      "reason": "Complaints about illegal fireworks are a local, quasi-crime story with no uplifting substance, and relevance stops at the town boundary.",
-      "category": "crime-violence",
-      "url": "https://www.dr.dk/nyheder/seneste/anmeldelser-om-ulovlig-affyring-af-fyrvaerkeri-tikker-ind",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "DR (Danish Public broadcaster)",
-      "title": "Thomas Franks Crystal Palace tager point mod Arsenal",
-      "reason": "Routine football match result (Crystal Palace taking points off Arsenal) — professional sports league coverage, explicitly excluded by rule 1 and not exceptionally emotional or unique.",
-      "category": "sports-negative",
-      "url": "https://www.dr.dk/sporten/fodbold/seneste-og-vigtigste-nyt-om-fodbold?focusId=13110698#liveblog-embed",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "Rzeczpospolita Poland",
-      "title": "Radosław Sikorski po incydencie z rosyjskim dronem: Nie pozostanie to bez odpowiedzi",
-      "reason": "A Russian drone violated Polish airspace, prompting a retaliatory threat from a government official - this is geopolitical conflict news, not positive news.",
-      "category": "war-conflict",
-      "url": "https://www.rp.pl/bezpieczenstwo/art45686701-radoslaw-sikorski-po-incydencie-z-rosyjskim-dronem-nie-pozostanie-to-bez-odpowiedzi",
-      "date": "2026-12-27 22:37",
-      "positivity_score": 2
-    },
-    {
-      "source": "Rzeczpospolita Poland",
-      "title": "Nieoficjalnie: Studenci biorą wszystko w Serbii. Ich kandydat na prezydenta zdobył ponad 83 proc. głosów",
-      "reason": "Election results and political change are covered by rule 6 (politics), and the title itself is unconfirmed ('nieoficjalnie' - unofficially, 'najprawdopodobniej' - most likely), failing Gate 1's proven-not-prospective requirement.",
-      "category": "political-conflict",
-      "url": "https://www.rp.pl/polityka/art45686751-nieoficjalnie-studenci-biora-wszystko-w-serbii-ich-kandydat-na-prezydenta-zdobyl-ponad-83-proc-glosow",
-      "date": "2026-12-27 22:36",
-      "positivity_score": 4
-    },
-    {
-      "source": "Rzeczpospolita Poland",
-      "title": "Rosjanie informują o samolocie NATO na granicy Polski z Ukrainą. „Rzadka misja”",
-      "reason": "Military reconnaissance flight reporting tied to the Russia-Ukraine war and NATO tension is conflict news, not positive news, and would feel ominous rather than uplifting to any reader.",
-      "category": "war-conflict",
-      "url": "https://www.rp.pl/konflikty-zbrojne/art45686851-rosjanie-informuja-o-samolocie-nato-na-granicy-polski-z-ukraina-rzadka-misja",
-      "date": "2026-12-27 22:36",
-      "positivity_score": 2
-    },
-    {
-      "source": "Rzeczpospolita Poland",
-      "title": "Niezbędnik przedsiębiorcy: ulgi w 2027 r. * koszty firmy wg skarbówki * prawo pracy, ubezpieczenia - orzecznictwo SN z 2026 r. * ZUS za cudzoziemców",
-      "reason": "This is a routine Polish business-tax and legal newsletter covering tax reliefs, court rulings and ZUS contributions — regulatory/political content with local-only relevance and no uplifting universal story.",
-      "category": "other-negative",
-      "url": "https://pro.rp.pl/niezbednik-przedsiebiorcy/art45686541-niezbednik-przedsiebiorcy-ulgi-w-2027-r-koszty-firmy-wg-skarbowki-prawo-pracy-ubezpieczenia-orzecznictwo-sn-z-2026-r-zus-za-cudzoziemcow",
-      "date": "2026-12-27 22:36",
-      "positivity_score": 2
-    },
-    {
-      "source": "Rzeczpospolita Poland",
-      "title": "Wojna z Iranem ujawniła słabości armii USA. Tajny raport ostrzega przed Chinami",
-      "reason": "This is a negative military/geopolitical story about US defense weaknesses and a classified war report - not positive news, and it touches war-conflict and military competition themes.",
-      "category": "war-conflict",
-      "url": "https://www.rp.pl/konflikty-zbrojne/art45686811-wojna-z-iranem-ujawnila-slabosci-armii-usa-tajny-raport-ostrzega-przed-chinami",
-      "date": "2026-12-27 22:36",
-      "positivity_score": 2
-    },
-    {
-      "source": "Dagens Nyheter",
-      "title": "Karin Eriksson: Därför kan drottning Mette-Marit inte vända blad",
-      "reason": "Royal-family gossip about a crisis in Norway's royal house; negative celebrity coverage with no positive substance.",
-      "category": "celebrity-entertainment",
-      "url": "https://www.dn.se/varlden/karin-eriksson-darfor-kan-drottning-mette-marit-inte-vanda-blad/",
-      "date": "2026-12-27 22:36",
-      "positivity_score": 2
     }
   ]
 }
