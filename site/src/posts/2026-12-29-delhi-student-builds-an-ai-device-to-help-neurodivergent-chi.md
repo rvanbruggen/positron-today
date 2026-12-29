@@ -1,0 +1,20 @@
+---
+title: "Delhi student builds an AI device to help neurodivergent children communicate"
+title_nl: "Student uit Delhi bouwt AI-apparaat dat neurodivergente kinderen helpt communiceren"
+title_fr: "Un étudiant de Delhi conçoit un appareil d’IA pour aider les enfants neurodivergents à communiquer"
+date: 2026-12-29T18:36:00
+source_pub_date: 2026-12-29
+fetched_date: 2026-12-29
+source_url: "https://thebetterindia.com/innovation/ai-device-neurodivergent-children-dtu-student-kush-garg-innovation-12960203"
+source_name: "The Better India"
+topic: "Health"
+tags: ["Health","Society","Technology"]
+emoji: "🤖"
+summary: "So, a visit to a child development centre got DTU student Kush Garg thinking about how neurodivergent children could communicate more independently in everyday situations. He built a pocket-sized AI device with one button and a small display that learns a child’s routines and preferences to offer personalised help. It can suggest what a child might be feeling, show reminders and provide text prompts for conversations, whether they’re ordering a drink or getting around on the Metro. The device stores conversations as text rather than audio, and its assistance can be tailored to each child. Garg’s thoughtful innovation won the 2026 IET India Scholarship Award, selected from more than 48,000 applications."
+summary_nl: "Een bezoek aan een centrum voor kinderontwikkeling zette DTU-student Kush Garg aan het denken over hoe neurodivergente kinderen in alledaagse situaties zelfstandiger kunnen communiceren. Hij bouwde een klein AI-apparaat met één knop en een schermpje dat de routines en voorkeuren van een kind leert kennen en persoonlijke hulp biedt. Het apparaat kan helpen inschatten wat een kind mogelijk voelt, herinneringen tonen en tekstsuggesties geven voor gesprekken, bijvoorbeeld bij het bestellen van een drankje of tijdens een rit met de metro. Gesprekken worden als tekst bewaard in plaats van als audio, en de hulp kan op elk kind worden afgestemd. Garg won met zijn doordachte innovatie de IET India Scholarship Award van 2026, waarvoor meer dan 48.000 aanvragen binnenkwamen."
+summary_fr: "Une visite dans un centre de développement de l’enfant a amené Kush Garg, étudiant à la DTU, à réfléchir à la manière dont les enfants neurodivergents pourraient communiquer plus facilement et de façon plus autonome au quotidien. Il a conçu un appareil compact doté d’un seul bouton et d’un petit écran, qui apprend les routines et les préférences de l’enfant afin de lui offrir une aide personnalisée. L’appareil peut suggérer ce que l’enfant ressent peut-être, afficher des rappels et proposer des messages pour faciliter les conversations, par exemple pour commander une boisson ou prendre le métro. Les conversations sont conservées sous forme de texte plutôt que d’enregistrements audio, et l’aide peut être adaptée à chaque enfant. Cette innovation bien pensée a valu à Garg le prix national IET India Scholarship Award 2026, choisi parmi plus de 48 000 candidatures."
+image_url: "https://img-cdn.publive.online/fit-in/1200x675/english-betterindia/media/media_files/2026/12/29/dtu-innovation-2026-12-29-16-09-44.png"
+layout: post.njk
+---
+
+So, a visit to a child development centre got DTU student Kush Garg thinking about how neurodivergent children could communicate more independently in everyday situations. He built a pocket-sized AI device with one button and a small display that learns a child’s routines and preferences to offer personalised help. It can suggest what a child might be feeling, show reminders and provide text prompts for conversations, whether they’re ordering a drink or getting around on the Metro. The device stores conversations as text rather than audio, and its assistance can be tailored to each child. Garg’s thoughtful innovation won the 2026 IET India Scholarship Award, selected from more than 48,000 applications.
